@@ -353,6 +353,10 @@
   .chip .cnt{font-family:var(--latin);font-size:10.5px;letter-spacing:.1em;margin-left:6px;opacity:.7}
   .chip:hover{border-color:var(--ink);color:var(--ink)}
   .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  @media (max-width:600px){
+    .filters{flex-wrap:wrap;overflow:visible;gap:7px;margin:20px 0 22px}
+    .chip{padding:8px 14px 7px;font-size:12px}
+  }
 
   .cards{
     display:grid;gap:clamp(10px,1.8vw,20px);
