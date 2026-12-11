@@ -123,6 +123,8 @@
     line-height:1.75;
     letter-spacing:-.01em;
     -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+    overflow-wrap:break-word;
     overflow-x:hidden;
   }
   img{display:block;max-width:100%}
@@ -155,7 +157,7 @@
 
   /* ── 브랜드 락업 (명함 앞면 구성) ──────────────────────── */
   .lockup{display:flex;flex-direction:column;align-items:center;width:max-content}
-  .lockup .sym{width:24px;height:46px;stroke-width:1.7;color:var(--taupe);margin-bottom:15px}
+  .lockup .sym{width:28px;height:54px;stroke-width:1.7;color:var(--taupe);margin-bottom:16px}
   .lockup .kr{
     font-family:var(--serif);font-weight:500;
     font-size:clamp(19px,2.1vw,23px);line-height:1;
@@ -181,7 +183,7 @@
     height:66px;
   }
   .brand{display:inline-flex;align-items:center;gap:11px;margin-right:auto}
-  .brand .sym{width:13px;height:25px;stroke-width:1.2;color:var(--taupe)}
+  .brand .sym{width:14px;height:27px;stroke-width:1.2;color:var(--taupe)}
   .brand .txt{display:block}
   .brand .name{
     display:block;font-family:var(--serif);font-weight:500;
@@ -204,6 +206,10 @@
   }
   .nav .tel:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
   a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+  @media (max-width:460px){
+    .eyebrow{font-size:9.5px;letter-spacing:.2em}
+    .hero .eyebrow{max-width:none}
+  }
   @media (max-width:720px){
     .nav a.link{display:none}
     .nav{height:58px}
@@ -294,7 +300,7 @@
     .hero-media .frame{aspect-ratio:4/5}
     .hero-media .frame::before{top:-12px;left:-12px;width:38%;height:26%}
     .hero-media .frame::after{right:-12px;bottom:-12px;width:38%;height:26%}
-    .hero .lockup .sym{width:20px;height:38px;margin-bottom:13px}
+    .hero .lockup .sym{width:24px;height:46px;margin-bottom:14px}
   }
 
   /* ── 브랜드 한 줄 ──────────────────────────────────────── */
@@ -311,10 +317,11 @@
   .strip .inner span + span{border-left:1px solid var(--hair);padding-left:22px}
   .strip .inner b{font-weight:500;color:var(--ink)}
   @media (max-width:760px){
-    .strip .inner{display:grid;grid-template-columns:1fr 1fr;gap:11px 0;font-size:11.5px;padding-block:14px}
-    .strip .inner span{padding-right:0;gap:7px;line-height:1.5}
+    .strip .inner{display:grid;grid-template-columns:1fr 1fr;gap:14px 0;font-size:11.5px;padding-block:16px}
+    .strip .inner span{display:block;padding-right:12px;line-height:1.55}
+    .strip .inner span b{display:block;margin-bottom:2px}
     .strip .inner span + span{border-left:0;padding-left:0}
-    .strip .inner span:nth-child(2n){border-left:1px solid var(--hair);padding-left:14px}
+    .strip .inner span:nth-child(2n){border-left:1px solid var(--hair);padding-left:16px}
   }
 
   /* ── 섹션 공통 ─────────────────────────────────────────── */
@@ -423,16 +430,22 @@
     position:relative;
   }
   .step .n{
-    font-family:var(--latin);font-size:clamp(19px,2.4vw,24px);line-height:1;color:var(--hair-strong);
+    font-family:var(--latin);font-size:clamp(19px,2.4vw,24px);line-height:1;color:var(--stone);opacity:.8;
     padding-top:2px;transition:color .4s;
   }
-  .step:hover .n{color:var(--taupe)}
+  .step:hover .n{color:var(--taupe);opacity:1}
   .step h3{font-size:clamp(16px,2vw,19px);letter-spacing:-.015em}
   .step .step-en{
     font-family:var(--latin);font-size:9.5px;letter-spacing:.26em;color:var(--stone);
     margin-top:5px;text-transform:uppercase;
   }
   .step p:last-child{margin-top:8px;color:var(--ink-soft);font-size:13.5px;max-width:52ch}
+  @media (max-width:600px){
+    .step{grid-template-columns:minmax(0,1fr);gap:0;padding:20px 0}
+    .step .n{font-size:11px;letter-spacing:.2em;color:var(--stone);margin-bottom:9px}
+    .step .step-en{margin-top:4px}
+    .step p:last-child{max-width:none;margin-top:7px}
+  }
   @media (min-width:860px){
     .steps{grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--hair)}
     .step{
@@ -446,9 +459,7 @@
   }
 
   .creed{
-    margin-top:clamp(36px,4.8vw,56px);
-    padding-top:clamp(22px,3vw,32px);
-    border-top:1px solid var(--hair);
+    margin-top:clamp(34px,4.6vw,52px);
     display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(18px,3vw,38px);
     align-items:center;
   }
