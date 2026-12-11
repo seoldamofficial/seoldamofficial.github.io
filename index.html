@@ -125,6 +125,7 @@
     -webkit-font-smoothing:antialiased;
     word-break:keep-all;
     overflow-wrap:break-word;
+    text-wrap:pretty;
     overflow-x:hidden;
   }
   img{display:block;max-width:100%}
@@ -161,11 +162,11 @@
   .lockup .kr{
     font-family:var(--serif);font-weight:500;
     font-size:clamp(19px,2.1vw,23px);line-height:1;
-    letter-spacing:.62em;margin-right:-.62em;
+    letter-spacing:.62em;padding-left:.62em;
   }
   .lockup .en{
     font-family:var(--latin);font-size:9.5px;line-height:1;
-    letter-spacing:.52em;margin-right:-.52em;
+    letter-spacing:.52em;padding-left:.52em;
     text-transform:uppercase;color:var(--taupe);
     margin-top:9px;
   }
@@ -701,155 +702,157 @@
   </div>
 
   <!-- ── 시공 사례 ──────────────────────────────────────── -->
-  <section class="portfolio wrap" id="work">
-    <div class="sec-head">
-      <div class="txt">
-        <p class="num">01 <span class="eyebrow">Portfolio</span></p>
-        <h2>시공 사례</h2>
-        <p class="desc">최근 3개월, 아산·천안 현장에서 마무리한 작업입니다. 사진을 누르면 시공 포인트를 볼 수 있습니다.</p>
+  <section class="portfolio" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="txt">
+          <p class="num">01 <span class="eyebrow">Portfolio</span></p>
+          <h2>시공 사례</h2>
+          <p class="desc">최근 3개월, 아산·천안 현장에서 마무리한 작업입니다. 사진을 누르면 시공 포인트를 볼 수 있습니다.</p>
+        </div>
       </div>
+
+      <div class="filters" role="group" aria-label="시공 사례 분류">
+        <button class="chip" data-filter="all" aria-pressed="true">전체 <span class="cnt">08</span></button>
+        <button class="chip" data-filter="kitchen" aria-pressed="false">주방·싱크대 <span class="cnt">04</span></button>
+        <button class="chip" data-filter="wood" aria-pressed="false">맞춤 가구·목공 <span class="cnt">03</span></button>
+        <button class="chip" data-filter="space" aria-pressed="false">구조 변경 <span class="cnt">01</span></button>
+      </div>
+
+      <div class="cards" id="cards">
+
+        <!-- 01 -->
+        <button class="card rv" data-cat="kitchen"
+          data-title="오크 천장과 아일랜드 주방"
+          data-cat-label="주방·싱크대"
+          data-meta="천안·아산 · 2026. 09"
+          data-img="img/hero-oak-kitchen.jpg"
+          data-alt="오크 천장과 아일랜드로 마감한 주방"
+          data-points="바닥에서 천장까지 이어지는 오크 마감|상부장과 벽면을 같은 면으로 맞춘 무몰딩 마감|아일랜드 하부 간접조명으로 띄운 바닥선">
+          <div class="ph"><img src="img/hero-oak-kitchen.jpg" alt="오크 천장과 아일랜드로 마감한 주방" loading="lazy" decoding="async" width="1200" height="2131"><span class="plus" aria-hidden="true">+</span></div>
+          <div class="cap">
+            <span class="cat">Kitchen · <b>주방·싱크대</b></span>
+            <h3>오크 천장과 아일랜드 주방</h3>
+            <p class="meta">천안·아산 · 2026. 09</p>
+          </div>
+        </button>
+
+        <!-- 02 -->
+        <button class="card rv" data-cat="kitchen"
+          data-title="거울 마감으로 넓어진 주방"
+          data-cat-label="주방·싱크대"
+          data-meta="천안·아산 · 2026. 09"
+          data-img="img/kitchen-mirror-island.jpg"
+          data-alt="거울 마감과 아일랜드 수납이 있는 주방"
+          data-points="아일랜드 옆면을 거울로 마감해 시야를 넓힘|손잡이 없는 도어와 일정한 줄눈|천장 조명을 낮게 떨어뜨린 간접 라인">
+          <div class="ph"><img src="img/kitchen-mirror-island.jpg" alt="거울 마감과 아일랜드 수납이 있는 주방" loading="lazy" decoding="async" width="1200" height="2131"><span class="plus" aria-hidden="true">+</span></div>
+          <div class="cap">
+            <span class="cat">Kitchen · <b>주방·싱크대</b></span>
+            <h3>거울 마감으로 넓어진 주방</h3>
+            <p class="meta">천안·아산 · 2026. 09</p>
+          </div>
+        </button>
+
+        <!-- 03 -->
+        <button class="card rv" data-cat="kitchen"
+          data-title="싱크볼과 오븐 타워"
+          data-cat-label="주방·싱크대"
+          data-meta="천안·아산 · 2026. 09"
+          data-img="img/kitchen-sink-wall.jpg"
+          data-alt="창가 싱크볼과 빌트인 오븐 타워"
+          data-points="창가로 배치한 싱크볼과 고정식 수전|빌트인 오븐을 한 면에 모은 타워 수납|블라인드와 창틀까지 맞춘 마감선">
+          <div class="ph"><img src="img/kitchen-sink-wall.jpg" alt="창가 싱크볼과 빌트인 오븐 타워" loading="lazy" decoding="async" width="1200" height="2131"><span class="plus" aria-hidden="true">+</span></div>
+          <div class="cap">
+            <span class="cat">Kitchen · <b>주방·싱크대</b></span>
+            <h3>싱크볼과 오븐 타워</h3>
+            <p class="meta">천안·아산 · 2026. 09</p>
+          </div>
+        </button>
+
+        <!-- 04 -->
+        <button class="card rv" data-cat="kitchen"
+          data-title="월넛 아일랜드"
+          data-cat-label="주방·싱크대"
+          data-meta="천안·아산 · 2026. 11"
+          data-img="img/kitchen-walnut-island.jpg"
+          data-alt="월넛 아일랜드와 하부 조명"
+          data-points="결 방향을 맞춰 이어 붙인 월넛 도어|아일랜드 하부를 띄워 만든 조명선|화이트 상부장과 대비를 준 투톤 구성">
+          <div class="ph"><img src="img/kitchen-walnut-island.jpg" alt="월넛 아일랜드와 하부 조명" loading="lazy" decoding="async" width="1200" height="2131"><span class="plus" aria-hidden="true">+</span></div>
+          <div class="cap">
+            <span class="cat">Kitchen · <b>주방·싱크대</b></span>
+            <h3>월넛 아일랜드</h3>
+            <p class="meta">천안·아산 · 2026. 11</p>
+          </div>
+        </button>
+
+        <!-- 05 -->
+        <button class="card rv" data-cat="wood"
+          data-title="오크 붙박이장과 황동 인레이"
+          data-cat-label="맞춤 가구·목공"
+          data-meta="천안·아산 · 2026. 10"
+          data-img="img/wood-wardrobe-oak.jpg"
+          data-alt="황동 인레이를 넣은 오크 붙박이장"
+          data-points="천장까지 이어지는 키큰 도어|도어 사이로 떨어지는 황동 인레이 라인|문선과 가구를 같은 목재로 통일">
+          <div class="ph"><img src="img/wood-wardrobe-oak.jpg" alt="황동 인레이를 넣은 오크 붙박이장" loading="lazy" decoding="async" width="1200" height="2131"><span class="plus" aria-hidden="true">+</span></div>
+          <div class="cap">
+            <span class="cat">Woodwork · <b>맞춤 가구·목공</b></span>
+            <h3>오크 붙박이장과 황동 인레이</h3>
+            <p class="meta">천안·아산 · 2026. 10</p>
+          </div>
+        </button>
+
+        <!-- 06 -->
+        <button class="card rv" data-cat="wood"
+          data-title="화이트 수납장과 월넛 하부장"
+          data-cat-label="맞춤 가구·목공"
+          data-meta="천안·아산 · 2026. 11"
+          data-img="img/wood-storage-white-walnut.jpg"
+          data-alt="화이트 상부 수납장과 월넛 하부장"
+          data-points="냉장고 자리에 맞춰 그린 키큰 수납|상부 화이트·하부 월넛의 투톤 배색|하부장 아래로 이어지는 간접조명">
+          <div class="ph"><img src="img/wood-storage-white-walnut.jpg" alt="화이트 상부 수납장과 월넛 하부장" loading="lazy" decoding="async" width="1200" height="2131"><span class="plus" aria-hidden="true">+</span></div>
+          <div class="cap">
+            <span class="cat">Woodwork · <b>맞춤 가구·목공</b></span>
+            <h3>화이트 수납장과 월넛 하부장</h3>
+            <p class="meta">천안·아산 · 2026. 11</p>
+          </div>
+        </button>
+
+        <!-- 07 -->
+        <button class="card rv" data-cat="wood"
+          data-title="오크 도어와 카운터 엣지"
+          data-cat-label="맞춤 가구·목공"
+          data-meta="천안·아산 · 2026. 10"
+          data-img="img/wood-detail-oak.jpg"
+          data-alt="오크 도어 결, 검정 카운터 엣지 디테일"
+          data-points="도어마다 결을 이어 맞춘 오크 마감|상판 앞면을 검정으로 잡아 준 엣지|도어 사이 간격을 일정하게 맞춘 줄눈">
+          <div class="ph"><img src="img/wood-detail-oak.jpg" alt="오크 도어 결, 검정 카운터 엣지 디테일" loading="lazy" decoding="async" width="1200" height="2131"><span class="plus" aria-hidden="true">+</span></div>
+          <div class="cap">
+            <span class="cat">Woodwork · <b>맞춤 가구·목공</b></span>
+            <h3>오크 도어와 카운터 엣지</h3>
+            <p class="meta">천안·아산 · 2026. 10</p>
+          </div>
+        </button>
+
+        <!-- 08 -->
+        <button class="card rv" data-cat="space"
+          data-title="상업공간 카운터와 글라스 파티션"
+          data-cat-label="구조 변경"
+          data-meta="천안·아산 · 2026. 09"
+          data-img="img/space-counter-terrazzo.jpg"
+          data-alt="테라조 바닥과 일체형 카운터, 글라스 파티션"
+          data-points="테라조 바닥 위에 앉힌 일체형 카운터|유리 파티션으로 나눈 공간 동선|천장 라인조명과 맞춘 마감">
+          <div class="ph"><img src="img/space-counter-terrazzo.jpg" alt="테라조 바닥과 일체형 카운터, 글라스 파티션" loading="lazy" decoding="async" width="1200" height="2131"><span class="plus" aria-hidden="true">+</span></div>
+          <div class="cap">
+            <span class="cat">Space · <b>구조 변경</b></span>
+            <h3>상업공간 카운터와 글라스 파티션</h3>
+            <p class="meta">천안·아산 · 2026. 09</p>
+          </div>
+        </button>
+
+      </div>
+
+      <p class="more-note">사진은 현장에서 직접 찍은 실제 시공 사진입니다.</p>
     </div>
-
-    <div class="filters" role="group" aria-label="시공 사례 분류">
-      <button class="chip" data-filter="all" aria-pressed="true">전체 <span class="cnt">08</span></button>
-      <button class="chip" data-filter="kitchen" aria-pressed="false">주방·싱크대 <span class="cnt">04</span></button>
-      <button class="chip" data-filter="wood" aria-pressed="false">맞춤 가구·목공 <span class="cnt">03</span></button>
-      <button class="chip" data-filter="space" aria-pressed="false">구조 변경 <span class="cnt">01</span></button>
-    </div>
-
-    <div class="cards" id="cards">
-
-      <!-- 01 -->
-      <button class="card rv" data-cat="kitchen"
-        data-title="오크 천장과 아일랜드 주방"
-        data-cat-label="주방·싱크대"
-        data-meta="천안·아산 · 2026. 09"
-        data-img="img/hero-oak-kitchen.jpg"
-        data-alt="오크 천장과 아일랜드로 마감한 주방"
-        data-points="바닥에서 천장까지 이어지는 오크 마감|상부장과 벽면을 같은 면으로 맞춘 무몰딩 마감|아일랜드 하부 간접조명으로 띄운 바닥선">
-        <div class="ph"><img src="img/hero-oak-kitchen.jpg" alt="오크 천장과 아일랜드로 마감한 주방" loading="lazy" decoding="async" width="1200" height="2131"><span class="plus" aria-hidden="true">+</span></div>
-        <div class="cap">
-          <span class="cat">Kitchen · <b>주방·싱크대</b></span>
-          <h3>오크 천장과 아일랜드 주방</h3>
-          <p class="meta">천안·아산 · 2026. 09</p>
-        </div>
-      </button>
-
-      <!-- 02 -->
-      <button class="card rv" data-cat="kitchen"
-        data-title="거울 마감으로 넓어진 주방"
-        data-cat-label="주방·싱크대"
-        data-meta="천안·아산 · 2026. 09"
-        data-img="img/kitchen-mirror-island.jpg"
-        data-alt="거울 마감과 아일랜드 수납이 있는 주방"
-        data-points="아일랜드 옆면을 거울로 마감해 시야를 넓힘|손잡이 없는 도어와 일정한 줄눈|천장 조명을 낮게 떨어뜨린 간접 라인">
-        <div class="ph"><img src="img/kitchen-mirror-island.jpg" alt="거울 마감과 아일랜드 수납이 있는 주방" loading="lazy" decoding="async" width="1200" height="2131"><span class="plus" aria-hidden="true">+</span></div>
-        <div class="cap">
-          <span class="cat">Kitchen · <b>주방·싱크대</b></span>
-          <h3>거울 마감으로 넓어진 주방</h3>
-          <p class="meta">천안·아산 · 2026. 09</p>
-        </div>
-      </button>
-
-      <!-- 03 -->
-      <button class="card rv" data-cat="kitchen"
-        data-title="싱크볼과 오븐 타워"
-        data-cat-label="주방·싱크대"
-        data-meta="천안·아산 · 2026. 09"
-        data-img="img/kitchen-sink-wall.jpg"
-        data-alt="창가 싱크볼과 빌트인 오븐 타워"
-        data-points="창가로 배치한 싱크볼과 고정식 수전|빌트인 오븐을 한 면에 모은 타워 수납|블라인드와 창틀까지 맞춘 마감선">
-        <div class="ph"><img src="img/kitchen-sink-wall.jpg" alt="창가 싱크볼과 빌트인 오븐 타워" loading="lazy" decoding="async" width="1200" height="2131"><span class="plus" aria-hidden="true">+</span></div>
-        <div class="cap">
-          <span class="cat">Kitchen · <b>주방·싱크대</b></span>
-          <h3>싱크볼과 오븐 타워</h3>
-          <p class="meta">천안·아산 · 2026. 09</p>
-        </div>
-      </button>
-
-      <!-- 04 -->
-      <button class="card rv" data-cat="kitchen"
-        data-title="월넛 아일랜드"
-        data-cat-label="주방·싱크대"
-        data-meta="천안·아산 · 2026. 11"
-        data-img="img/kitchen-walnut-island.jpg"
-        data-alt="월넛 아일랜드와 하부 조명"
-        data-points="결 방향을 맞춰 이어 붙인 월넛 도어|아일랜드 하부를 띄워 만든 조명선|화이트 상부장과 대비를 준 투톤 구성">
-        <div class="ph"><img src="img/kitchen-walnut-island.jpg" alt="월넛 아일랜드와 하부 조명" loading="lazy" decoding="async" width="1200" height="2131"><span class="plus" aria-hidden="true">+</span></div>
-        <div class="cap">
-          <span class="cat">Kitchen · <b>주방·싱크대</b></span>
-          <h3>월넛 아일랜드</h3>
-          <p class="meta">천안·아산 · 2026. 11</p>
-        </div>
-      </button>
-
-      <!-- 05 -->
-      <button class="card rv" data-cat="wood"
-        data-title="오크 붙박이장과 황동 인레이"
-        data-cat-label="맞춤 가구·목공"
-        data-meta="천안·아산 · 2026. 10"
-        data-img="img/wood-wardrobe-oak.jpg"
-        data-alt="황동 인레이를 넣은 오크 붙박이장"
-        data-points="천장까지 이어지는 키큰 도어|도어 사이로 떨어지는 황동 인레이 라인|문선과 가구를 같은 목재로 통일">
-        <div class="ph"><img src="img/wood-wardrobe-oak.jpg" alt="황동 인레이를 넣은 오크 붙박이장" loading="lazy" decoding="async" width="1200" height="2131"><span class="plus" aria-hidden="true">+</span></div>
-        <div class="cap">
-          <span class="cat">Woodwork · <b>맞춤 가구·목공</b></span>
-          <h3>오크 붙박이장과 황동 인레이</h3>
-          <p class="meta">천안·아산 · 2026. 10</p>
-        </div>
-      </button>
-
-      <!-- 06 -->
-      <button class="card rv" data-cat="wood"
-        data-title="화이트 수납장과 월넛 하부장"
-        data-cat-label="맞춤 가구·목공"
-        data-meta="천안·아산 · 2026. 11"
-        data-img="img/wood-storage-white-walnut.jpg"
-        data-alt="화이트 상부 수납장과 월넛 하부장"
-        data-points="냉장고 자리에 맞춰 그린 키큰 수납|상부 화이트·하부 월넛의 투톤 배색|하부장 아래로 이어지는 간접조명">
-        <div class="ph"><img src="img/wood-storage-white-walnut.jpg" alt="화이트 상부 수납장과 월넛 하부장" loading="lazy" decoding="async" width="1200" height="2131"><span class="plus" aria-hidden="true">+</span></div>
-        <div class="cap">
-          <span class="cat">Woodwork · <b>맞춤 가구·목공</b></span>
-          <h3>화이트 수납장과 월넛 하부장</h3>
-          <p class="meta">천안·아산 · 2026. 11</p>
-        </div>
-      </button>
-
-      <!-- 07 -->
-      <button class="card rv" data-cat="wood"
-        data-title="오크 도어와 카운터 엣지"
-        data-cat-label="맞춤 가구·목공"
-        data-meta="천안·아산 · 2026. 10"
-        data-img="img/wood-detail-oak.jpg"
-        data-alt="오크 도어 결, 검정 카운터 엣지 디테일"
-        data-points="도어마다 결을 이어 맞춘 오크 마감|상판 앞면을 검정으로 잡아 준 엣지|도어 사이 간격을 일정하게 맞춘 줄눈">
-        <div class="ph"><img src="img/wood-detail-oak.jpg" alt="오크 도어 결, 검정 카운터 엣지 디테일" loading="lazy" decoding="async" width="1200" height="2131"><span class="plus" aria-hidden="true">+</span></div>
-        <div class="cap">
-          <span class="cat">Woodwork · <b>맞춤 가구·목공</b></span>
-          <h3>오크 도어와 카운터 엣지</h3>
-          <p class="meta">천안·아산 · 2026. 10</p>
-        </div>
-      </button>
-
-      <!-- 08 -->
-      <button class="card rv" data-cat="space"
-        data-title="상업공간 카운터와 글라스 파티션"
-        data-cat-label="구조 변경"
-        data-meta="천안·아산 · 2026. 09"
-        data-img="img/space-counter-terrazzo.jpg"
-        data-alt="테라조 바닥과 일체형 카운터, 글라스 파티션"
-        data-points="테라조 바닥 위에 앉힌 일체형 카운터|유리 파티션으로 나눈 공간 동선|천장 라인조명과 맞춘 마감">
-        <div class="ph"><img src="img/space-counter-terrazzo.jpg" alt="테라조 바닥과 일체형 카운터, 글라스 파티션" loading="lazy" decoding="async" width="1200" height="2131"><span class="plus" aria-hidden="true">+</span></div>
-        <div class="cap">
-          <span class="cat">Space · <b>구조 변경</b></span>
-          <h3>상업공간 카운터와 글라스 파티션</h3>
-          <p class="meta">천안·아산 · 2026. 09</p>
-        </div>
-      </button>
-
-    </div>
-
-    <p class="more-note">사진은 현장에서 직접 찍은 실제 시공 사진입니다.</p>
   </section>
 
   <!-- ── 설담의 기준 ────────────────────────────────────── -->
