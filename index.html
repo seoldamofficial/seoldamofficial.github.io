@@ -463,6 +463,7 @@
     .about .quote .wm{width:52px;height:100px;top:-12px}
   }
   @media (max-width:640px){
+    .about .quote .wm{display:none}
     .about .principles{grid-template-columns:1fr;gap:0}
     .about .principles div{border-left:0;border-top:1px solid var(--hair);padding:12px 0 0;margin-top:12px}
     .about .principles div:first-child{border-top:0;margin-top:0;padding-top:0}
@@ -705,8 +706,8 @@
     }
     .step:first-child{border-left:0;padding-left:0}
     .step .n{font-size:22px;margin-bottom:16px;display:block}
+    .step h3{font-size:15.5px;min-height:3em}
     .step p:last-child{font-size:12.3px;max-width:none}
-    .step h3{font-size:15.5px}
   }
 
   /* 무상 A/S 강조 블록 */
@@ -1567,7 +1568,7 @@
             <span class="qt">부분 교체나 리폼도 가능한가요?</span>
             <span class="ic" aria-hidden="true"></span>
           </button>
-          <div class="a" id="faq-a1"><div><p class="in">
+          <div class="a" id="faq-a1" aria-hidden="true"><div><p class="in">
             네. 도어만 바꾸거나 상판·싱크볼만 교체하는 부분 시공도 합니다.
             전체 교체와 비교해 어느 쪽이 나은지, 비용과 기간을 함께 놓고 상담드립니다.
             지금 상태에서 남길 부분과 바꿀 부분을 나누는 것부터 시작합니다.
@@ -1580,7 +1581,7 @@
             <span class="qt">가전 모델명은 언제 알려드려야 하나요?</span>
             <span class="ic" aria-hidden="true"></span>
           </button>
-          <div class="a" id="faq-a2"><div><p class="in">
+          <div class="a" id="faq-a2" aria-hidden="true"><div><p class="in">
             실측 전후로 알려 주시면 가장 정확합니다. 냉장고·식세기·인덕션은 빌트인 치수와 환기, 전원 위치가
             도면에 영향을 주기 때문에, 모델명을 먼저 받아 자리를 잡고 제작에 들어갑니다.
             아직 정하지 않으셨다면 후보 모델의 치수만으로도 진행할 수 있습니다.
@@ -1593,7 +1594,7 @@
             <span class="qt">실측부터 시공까지 얼마나 걸리나요?</span>
             <span class="ic" aria-hidden="true"></span>
           </button>
-          <div class="a" id="faq-a3"><div><p class="in">
+          <div class="a" id="faq-a3" aria-hidden="true"><div><p class="in">
             현장 규모와 자재 수급, 공정 순서에 따라 달라집니다. 상담과 실측, 설계 확정을 거친 뒤
             제작 기간을 포함한 공정표를 드리고 그 날짜로 시공을 진행합니다.
             정확한 일정은 실측 후에 말씀드리는 것이 가장 정확합니다.
@@ -1606,7 +1607,7 @@
             <span class="qt">출장 가능한 지역은 어디까지인가요?</span>
             <span class="ic" aria-hidden="true"></span>
           </button>
-          <div class="a" id="faq-a4"><div><p class="in">
+          <div class="a" id="faq-a4" aria-hidden="true"><div><p class="in">
             천안·아산을 중심으로 시공합니다. 일정이 맞으면 경기·충남·충북 전역도 가능하며,
             거리에 따라 실측 일정을 먼저 조율합니다. 방문 전에 현장 사진을 보내 주시면 상담이 더 빠릅니다.
           </p></div></div>
@@ -1618,7 +1619,7 @@
             <span class="qt">무상 A/S 2년은 어디까지 봐 주시나요?</span>
             <span class="ic" aria-hidden="true"></span>
           </button>
-          <div class="a" id="faq-a5"><div><p class="in">
+          <div class="a" id="faq-a5" aria-hidden="true"><div><p class="in">
             설담이 시공한 부분을 기준으로, 경첩·레일의 유격 조절과 도어·서랍 처짐, 마감재와 실리콘 들뜸 등을
             준공 후 2년 동안 무상으로 점검합니다. 가전이나 조명처럼 설담이 공급하지 않은 제품은
             해당 제조사 서비스로 안내드립니다.
@@ -1631,7 +1632,7 @@
             <span class="qt">견적 상담은 어떻게 받나요?</span>
             <span class="ic" aria-hidden="true"></span>
           </button>
-          <div class="a" id="faq-a6"><div><p class="in">
+          <div class="a" id="faq-a6" aria-hidden="true"><div><p class="in">
             전화 <b>010-4900-8923</b> 또는 인스타그램 <b>@seoldam_home</b> DM으로 문의 주세요.
             평수와 원하시는 범위, 현장 사진을 함께 보내 주시면 상담이 빠릅니다. 문자도 같은 번호로 받습니다.
           </p></div></div>
@@ -1807,16 +1808,18 @@
   var items = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
   items.forEach(function(item){
     var btn = item.querySelector('.q');
+    var panel = item.querySelector('.a');
     btn.addEventListener('click', function(){
       var wasOpen = item.dataset.open === 'true';
       items.forEach(function(o){
         o.dataset.open = 'false';
-        var b = o.querySelector('.q');
-        b.setAttribute('aria-expanded', 'false');
+        o.querySelector('.q').setAttribute('aria-expanded', 'false');
+        o.querySelector('.a').setAttribute('aria-hidden', 'true');
       });
       if (!wasOpen){
         item.dataset.open = 'true';
         btn.setAttribute('aria-expanded', 'true');
+        panel.setAttribute('aria-hidden', 'false');
       }
     });
   });
