@@ -433,8 +433,8 @@
 
   /* 뷰어 */
   .v-stage{position:relative;background:var(--paper-2);border-bottom:1px solid var(--hair);touch-action:pan-y}
-  .v-frame{position:relative;overflow:hidden;display:grid;place-items:center;aspect-ratio:4/5;max-height:62vh;background:var(--paper-2)}
-  .v-frame img,.v-frame video{width:100%;height:100%;object-fit:contain;background:var(--paper-3);transition:opacity .35s ease}
+  .v-frame{position:relative;overflow:hidden;aspect-ratio:4/5;max-height:62vh;background:var(--paper-2)}
+  .v-frame img,.v-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s ease}
   .v-frame.swap img,.v-frame.swap video{opacity:.15}
   .v-arrow{
     position:absolute;top:50%;transform:translateY(-50%);z-index:2;
