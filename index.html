@@ -710,6 +710,7 @@
     }
     .step:first-child{border-left:0;padding-left:0}
     .step .n{font-size:22px;margin-bottom:16px;display:block}
+    .step .step-en{min-height:3.6em}
     .step h3{font-size:15.5px;min-height:3em}
     .step p:last-child{font-size:12.3px;max-width:none}
   }
@@ -915,6 +916,122 @@
     .foot .plate .en{font-size:8px}
   }
 
+
+  /* ── 상담 신청서 ──────────────────────────────────────── */
+  .sent-note{
+    margin-top:clamp(20px,2.8vw,26px);
+    border:1px solid var(--hair-strong);background:var(--panel-bg);
+    padding:13px 17px;font-size:12.5px;line-height:1.8;color:var(--ink-soft);
+  }
+  .sent-note b{color:var(--ink);font-weight:500}
+  .apply{
+    margin-top:clamp(24px,3.4vw,34px);
+    border:1px solid var(--hair-strong);
+    padding:clamp(18px,2.8vw,28px) clamp(18px,2.6vw,32px);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 26px;
+    background:var(--paper);
+  }
+  .apply h3{font-size:clamp(17px,2.1vw,21px);letter-spacing:.05em;margin-top:8px}
+  .apply .d{margin-top:8px;font-size:12.8px;line-height:1.82;color:var(--ink-soft);max-width:46ch}
+  .apply .a-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+  .apply .tel-l{font-family:var(--latin);font-size:13.5px;letter-spacing:.14em;border-bottom:1px solid var(--hair-strong);padding-bottom:2px}
+  .apply .tel-l:hover{border-color:var(--ink);color:var(--taupe)}
+  .nav-cta{
+    font-size:12.5px;letter-spacing:.06em;
+    background:var(--ink);color:var(--paper);
+    border:1px solid var(--ink);border-radius:999px;
+    padding:7px 16px 6px;white-space:nowrap;
+    transition:background .25s,border-color .25s,color .25s;
+  }
+  .nav-cta:hover{background:var(--taupe);border-color:var(--taupe)}
+  .menu-cta{
+    margin-top:clamp(18px,4vw,26px);width:100%;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--ink);color:var(--paper);
+    padding:15px 18px;font-size:13.5px;letter-spacing:.04em;text-align:left;
+  }
+  .menu-cta em{font-style:normal;font-family:var(--latin);font-size:11px;letter-spacing:.2em;opacity:.75}
+  @media (max-width:980px){ .nav-cta{display:none} }
+
+  /* 상담 신청 모달 */
+  .sheet.wide{max-width:860px}
+  .cf-lead{font-size:13px;color:var(--ink-soft);margin-top:9px;line-height:1.85;max-width:62ch}
+  .cform{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:clamp(14px,2vw,20px) clamp(16px,2.4vw,26px);
+    margin-top:clamp(16px,2.4vw,22px);
+  }
+  .fld{min-width:0;border:0;padding:0;margin:0}
+  .fld.wide{grid-column:1 / -1}
+  .fld > label,.fld > legend{
+    display:block;font-size:11.5px;letter-spacing:.05em;color:var(--taupe);
+    margin:0 0 6px;padding:0;
+  }
+  .fld > label i{font-style:normal;color:var(--stone);margin-left:2px}
+  .fld > label em,.fld > legend em{font-style:normal;font-size:10.5px;color:var(--stone);margin-left:6px;letter-spacing:.02em}
+  .fld input[type=text],.fld input[type=tel],.fld input[type=date]{
+    width:100%;font:inherit;font-size:14px;color:var(--ink);
+    background:transparent;border:0;border-bottom:1px solid var(--hair-strong);
+    padding:7px 2px 8px;border-radius:0;
+  }
+  .fld textarea{
+    width:100%;font:inherit;font-size:13.5px;color:var(--ink);line-height:1.75;
+    background:transparent;border:1px solid var(--hair-strong);
+    padding:10px 12px;resize:vertical;
+  }
+  .fld input[type=date]{font-family:var(--latin);letter-spacing:.06em}
+  .fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
+  .fld input::placeholder,.fld textarea::placeholder{color:var(--stone);opacity:.8}
+  .fld.err input[type=text],.fld.err input[type=tel]{border-bottom-color:#A8503F}
+  .fld .sub{display:block;font-size:11.5px;letter-spacing:.05em;color:var(--taupe);margin:12px 0 6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .fchip{position:relative;display:inline-flex;margin:0}
+  .fchip input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+  .fchip span{
+    display:inline-flex;align-items:center;
+    border:1px solid var(--hair-strong);border-radius:999px;
+    padding:7px 14px 6px;font-size:12px;letter-spacing:.03em;color:var(--taupe);
+    cursor:pointer;transition:background .22s,color .22s,border-color .22s;
+  }
+  .fchip span:hover{border-color:var(--ink);color:var(--ink)}
+  .fchip input:checked + span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .fchip input:focus-visible + span{outline:1px solid var(--ink);outline-offset:2px}
+  .fld input[type=file]{
+    width:100%;font:inherit;font-size:12px;color:var(--ink-soft);
+    border-bottom:1px solid var(--hair);padding:8px 0 9px;
+  }
+  .fld input[type=file]::file-selector-button{
+    font:inherit;font-size:11.5px;letter-spacing:.03em;
+    border:1px solid var(--hair-strong);border-radius:999px;
+    background:transparent;color:var(--ink);
+    padding:5px 12px 4px;margin-right:10px;cursor:pointer;
+  }
+  .fld input[type=file]::file-selector-button:hover{border-color:var(--ink)}
+  .f-note{font-size:10.5px;color:var(--stone);margin-top:7px;line-height:1.7}
+  .cf-actions{
+    grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    margin-top:clamp(4px,1vw,8px);
+  }
+  .cf-actions .btn{height:46px;padding:0 22px;font-size:13px}
+  .cf-note{grid-column:1 / -1;font-size:10.8px;color:var(--stone);line-height:1.78;margin-top:2px}
+  .cf-result{
+    grid-column:1 / -1;margin-top:6px;border-top:1px solid var(--hair);padding-top:14px;
+  }
+  .cf-result-t{font-family:var(--latin);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone);margin-bottom:8px}
+  .cf-result textarea{
+    width:100%;font:inherit;font-size:12.5px;line-height:1.8;color:var(--ink);
+    background:var(--paper-2);border:1px solid var(--hair);padding:12px 14px;resize:vertical;
+  }
+  .cf-result-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .cf-result-a .btn{height:42px;padding:0 18px;font-size:12.5px}
+  .cf-done{font-size:11.5px;color:var(--taupe)}
+  @media (max-width:700px){
+    .cform{grid-template-columns:1fr}
+    .apply{padding:18px 16px}
+    .apply .a-act{width:100%}
+    .apply .a-act .btn{flex:1 1 auto}
+  }
+
   /* ── 모달 ─────────────────────────────────────────────── */
   .modal{
     position:fixed;inset:0;z-index:80;
@@ -1017,6 +1134,7 @@
     <a class="link" href="#process">절차·A/S</a>
     <a class="link" href="#faq">FAQ</a>
     <a class="tel" href="tel:01049008923">010-4900-8923</a>
+    <button class="nav-cta" type="button" data-open-consult>상담 신청</button>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">
       <span class="bars" aria-hidden="true"><i></i><i></i></span>
       <span>Menu</span>
@@ -1040,6 +1158,7 @@
     <a href="#faq"><span class="n">06</span>자주 묻는 질문</a>
     <a href="#contact"><span class="n">07</span>상담 문의</a>
   </nav>
+  <button class="menu-cta" type="button" data-open-consult>인테리어 상담 신청서 작성 <em>Apply →</em></button>
   <div class="m-foot">
     <div>
       <span class="k">Call</span>
@@ -1072,7 +1191,7 @@
         <p class="en-line">Change your space. Change your life.</p>
         <div class="cta">
           <a class="btn solid" href="#work">시공 사례 보기</a>
-          <a class="btn ghost" href="tel:01049008923">전화 상담</a>
+          <button class="btn ghost" type="button" data-open-consult>상담 신청</button>
         </div>
       </div>
       <figure class="hero-media">
@@ -1658,6 +1777,20 @@
         </div>
       </div>
 
+      <p class="sent-note" id="sent-note" hidden><b>상담 신청이 접수되었습니다.</b> 확인 후 설담이 직접 연락드립니다. 급하시면 010-4900-8923으로 전화 주세요.</p>
+
+      <div class="apply" id="apply">
+        <div>
+          <p class="eyebrow">Consultation Request</p>
+          <h3>인테리어 상담 신청</h3>
+          <p class="d">예정지와 평수, 원하시는 범위를 적어 주시면 설담이 직접 확인하고 연락드립니다. 현장 사진이 있으면 함께 보내 주세요.</p>
+        </div>
+        <div class="a-act">
+          <button class="btn solid" type="button" data-open-consult>상담 신청서 작성하기</button>
+          <a class="tel-l" href="tel:01049008923">010-4900-8923</a>
+        </div>
+      </div>
+
       <a class="big" href="tel:01049008923">010-4900-8923</a>
 
       <div class="rows">
@@ -1726,6 +1859,91 @@
         <a class="btn solid" href="tel:01049008923">전화 상담</a>
         <a class="btn ghost" href="https://instagram.com/seoldam_home" target="_blank" rel="noopener">인스타그램으로 문의</a>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 상담 신청 모달 ────────────────────────────────────── -->
+<div class="modal" id="consult" data-open="false" role="dialog" aria-modal="true" aria-labelledby="cf-title">
+  <div class="sheet wide" role="document">
+    <div class="bar">
+      <span class="t">Seoldam · Consultation</span>
+      <button class="close" id="cf-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="body">
+      <h3 id="cf-title">인테리어 상담 신청</h3>
+      <p class="cf-lead">필수 항목 세 가지만 적으셔도 상담이 가능합니다. 나머지는 비워 두셔도 되고, 상담하며 함께 정리해 드립니다.</p>
+
+      <form class="cform" id="consult-form" action="https://formsubmit.co/seoldam.official@gmail.com" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="[설담 홈페이지] 인테리어 상담 신청">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://seoldamofficial.github.io/?sent=1#apply">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+        <div class="fld">
+          <label for="cf-name">성함 <i>*</i></label>
+          <input id="cf-name" name="성함" type="text" autocomplete="name" placeholder="홍길동" required>
+        </div>
+        <div class="fld">
+          <label for="cf-tel">연락처 <i>*</i></label>
+          <input id="cf-tel" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
+        </div>
+        <div class="fld wide">
+          <label for="cf-addr">인테리어 예정지 주소 <i>*</i></label>
+          <input id="cf-addr" name="예정지 주소" type="text" placeholder="예: 충남 천안시 불당동 ○○아파트 101동 1203호" required>
+        </div>
+        <div class="fld">
+          <label for="cf-size">평수</label>
+          <input id="cf-size" name="평수" type="text" inputmode="decimal" placeholder="예: 24평 · 84㎡">
+        </div>
+        <div class="fld">
+          <label for="cf-budget">가용 예산</label>
+          <input id="cf-budget" name="가용 예산" type="text" placeholder="만원 단위로 적어 주세요 (예: 1,500만원)">
+        </div>
+
+        <fieldset class="fld wide">
+          <legend>설담을 알게 된 경로</legend>
+          <div class="chips">
+            <label class="fchip"><input type="radio" name="알게 된 경로" value="인스타그램"><span>인스타그램</span></label>
+            <label class="fchip"><input type="radio" name="알게 된 경로" value="블로그"><span>블로그</span></label>
+            <label class="fchip"><input type="radio" name="알게 된 경로" value="유튜브"><span>유튜브</span></label>
+            <label class="fchip"><input type="radio" name="알게 된 경로" value="핀터레스트"><span>핀터레스트</span></label>
+            <label class="fchip"><input type="radio" name="알게 된 경로" value="지인 추천"><span>지인 추천</span></label>
+            <label class="fchip"><input type="radio" name="알게 된 경로" value="검색"><span>검색</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fld wide">
+          <legend>인테리어 플랜 <em>복수 선택 가능</em></legend>
+          <div class="chips">
+            <label class="fchip"><input type="checkbox" name="인테리어 플랜" value="싱크대"><span>싱크대</span></label>
+            <label class="fchip"><input type="checkbox" name="인테리어 플랜" value="냉장고장"><span>냉장고장</span></label>
+            <label class="fchip"><input type="checkbox" name="인테리어 플랜" value="드레스룸"><span>드레스룸</span></label>
+            <label class="fchip"><input type="checkbox" name="인테리어 플랜" value="도어"><span>도어</span></label>
+            <label class="fchip"><input type="checkbox" name="인테리어 플랜" value="상가"><span>상가</span></label>
+            <label class="fchip"><input type="checkbox" name="인테리어 플랜" value="리폼"><span>리폼</span></label>
+          </div>
+          <label class="sub" for="cf-plan-detail">상세 내용</label>
+          <textarea id="cf-plan-detail" name="플랜 상세" rows="3" placeholder="원하시는 범위나 참고하실 점을 적어 주세요."></textarea>
+        </fieldset>
+
+        <div class="fld">
+          <label for="cf-date">인테리어 예정일</label>
+          <input id="cf-date" name="예정일" type="date">
+        </div>
+
+        <div class="fld">
+          <label for="cf-file">참고 사진 <em>선택 · 여러 장 가능 · 3장 이내 권장</em></label>
+          <input id="cf-file" name="참고사진" type="file" accept="image/*" multiple>
+        </div>
+
+        <div class="cf-actions">
+          <button type="submit" class="btn solid">상담 신청 보내기</button>
+          <a class="btn ghost" href="tel:01049008923">전화 상담 010-4900-8923</a>
+        </div>
+        <p class="cf-note">보내주신 내용은 상담 목적으로만 사용합니다. 전송이 어려우면 같은 번호로 전화·문자 주셔도 됩니다.</p>
+      </form>
     </div>
   </div>
 </div>
@@ -1804,7 +2022,8 @@
   modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', function(e){
     if (e.key !== 'Escape') return;
-    if (modal.dataset.open === 'true') closeModal();
+    if (consult.dataset.open === 'true') closeConsult();
+    else if (modal.dataset.open === 'true') closeModal();
     else if (menu.dataset.open === 'true'){ setMenu(false); menuBtn.focus(); }
   });
 
@@ -1827,6 +2046,34 @@
       }
     });
   });
+
+  /* ── 상담 신청 모달 ─────────────────────────────────── */
+  var consult = document.getElementById('consult');
+  var consultLast = null;
+  function openConsult(){
+    consultLast = document.activeElement;
+    consult.dataset.open = 'true';
+    document.body.style.overflow = 'hidden';
+    setTimeout(function(){ var f = document.getElementById('cf-name'); if (f) f.focus(); }, 280);
+  }
+  function closeConsult(){
+    consult.dataset.open = 'false';
+    document.body.style.overflow = '';
+    if (consultLast && consultLast.focus) consultLast.focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open-consult]'), function(b){
+    b.addEventListener('click', function(e){ e.preventDefault(); openConsult(); });
+  });
+  document.getElementById('cf-close').addEventListener('click', closeConsult);
+  consult.addEventListener('click', function(e){ if (e.target === consult) closeConsult(); });
+
+  /* 접수 후 안내 (공개본 폼 전송 뒤 돌아왔을 때) */
+  if (location.search.indexOf('sent=1') > -1){
+    var sn = document.getElementById('sent-note');
+    if (sn) sn.hidden = false;
+  }
+
+  /* 공개본은 폼이 formsubmit.co로 직접 전송되므로 별도 스크립트가 필요하지 않습니다. */
 
   /* ── 등장 ───────────────────────────────────────────── */
   var rvs = Array.prototype.slice.call(document.querySelectorAll('.rv'));
