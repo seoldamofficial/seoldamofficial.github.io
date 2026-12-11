@@ -424,10 +424,11 @@
     gap:clamp(26px,5vw,68px);margin-top:clamp(26px,3.8vw,44px);align-items:start;
   }
   .about .left{position:sticky;top:104px}
-  .about .quote{position:relative;padding-top:clamp(6px,1.4vw,14px)}
+  .about .quote{position:relative;padding-top:clamp(6px,1.4vw,14px);padding-left:clamp(34px,3.4vw,54px)}
   .about .quote .wm{
-    position:absolute;left:-6px;top:-18px;width:76px;height:146px;
-    color:var(--hair-strong);opacity:.55;z-index:0;
+    position:absolute;left:0;top:clamp(4px,.9vw,10px);
+    width:clamp(26px,2.5vw,38px);height:auto;aspect-ratio:44/84;
+    color:var(--hair-strong);opacity:.6;z-index:0;
   }
   .about blockquote{
     position:relative;z-index:1;margin:0;
@@ -462,8 +463,11 @@
     .about .left{position:static}
     .about .quote .wm{width:52px;height:100px;top:-12px}
   }
-  @media (max-width:640px){
+  @media (max-width:720px){
+    .about .quote{padding-left:0}
     .about .quote .wm{display:none}
+  }
+  @media (max-width:640px){
     .about .principles{grid-template-columns:1fr;gap:0}
     .about .principles div{border-left:0;border-top:1px solid var(--hair);padding:12px 0 0;margin-top:12px}
     .about .principles div:first-child{border-top:0;margin-top:0;padding-top:0}
@@ -688,13 +692,13 @@
   .step h3{font-size:clamp(15.5px,1.8vw,18px);letter-spacing:.03em;font-weight:300;line-height:1.5}
   .step .step-en{
     font-family:var(--latin);font-weight:400;font-size:9.5px;letter-spacing:.26em;color:var(--stone);
-    margin-top:5px;text-transform:uppercase;
+    margin:0 0 7px;text-transform:uppercase;
   }
   .step p:last-child{margin-top:8px;color:var(--ink-soft);font-size:13px;line-height:1.86;max-width:52ch}
   @media (max-width:600px){
     .step{grid-template-columns:minmax(0,1fr);gap:0;padding:20px 0}
     .step .n{font-size:11px;letter-spacing:.2em;color:var(--stone);margin-bottom:9px}
-    .step .step-en{margin-top:4px}
+    .step .step-en{margin:0 0 6px}
     .step p:last-child{max-width:none;margin-top:7px}
   }
   @media (min-width:920px){
@@ -1096,15 +1100,15 @@
         <div class="txt">
           <p class="num">01 <span class="eyebrow">About Seoldam</span></p>
           <h2>설담 이야기</h2>
+          <p class="desc">하나의 공간을 끝까지 맡는 사람이 있다는 것.</p>
         </div>
-        <p class="desc">하나의 공간을 끝까지 맡는 사람이 있다는 것.</p>
       </div>
 
       <div class="grid">
         <div class="left">
           <div class="quote rv">
             <svg class="sym wm" aria-hidden="true" viewBox="0 0 44 84"><use href="#sym-seoldam"/></svg>
-            <blockquote>"작은 변화로,<br><span>공간을 바꾸는 시작.</span>"</blockquote>
+            <blockquote>“작은 변화로,<br><span>공간을 바꾸는 시작.</span>”</blockquote>
           </div>
           <div class="sig rv">
             <span class="nm">HYUNWOO SEOL</span>
@@ -1379,8 +1383,8 @@
         <div class="txt">
           <p class="num">04 <span class="eyebrow">Materials &amp; Hardware</span></p>
           <h2>자재 및 마감 기준</h2>
+          <p class="desc">좋은 마감은 눈에 보이지 않는 곳에서 갈립니다. 보드·철물·상판을 먼저 정하고 도면을 그립니다.</p>
         </div>
-        <p class="desc">좋은 마감은 눈에 보이지 않는 곳에서 갈립니다.</p>
       </div>
 
       <div class="grid">
@@ -1466,40 +1470,40 @@
         <div class="step rv">
           <span class="n">01</span>
           <div>
-            <h3>상담 및 방향 설정</h3>
             <p class="step-en">Consultation</p>
+            <h3>상담 및 방향 설정</h3>
             <p>평수와 범위, 예산과 원하시는 분위기를 듣습니다. 사진이나 참고 이미지가 있으면 함께 보고 방향을 잡습니다.</p>
           </div>
         </div>
         <div class="step rv">
           <span class="n">02</span>
           <div>
-            <h3>현장 실측 및 공간 분석</h3>
             <p class="step-en">Survey</p>
+            <h3>현장 실측 및 공간 분석</h3>
             <p>벽과 바닥의 수평, 배관·전원·환기 위치를 재고 가전과 수납의 자리를 확인합니다.</p>
           </div>
         </div>
         <div class="step rv">
           <span class="n">03</span>
           <div>
-            <h3>설계·자재·톤앤무드 확정</h3>
             <p class="step-en">Design &amp; Material</p>
+            <h3>설계·자재·톤앤무드 확정</h3>
             <p>도면과 자재, 상판과 도어의 톤을 정합니다. 이 단계에서 견적과 일정이 확정됩니다.</p>
           </div>
         </div>
         <div class="step rv">
           <span class="n">04</span>
           <div>
-            <h3>맞춤 제작 및 직접 시공</h3>
             <p class="step-en">Build &amp; Install</p>
+            <h3>맞춤 제작 및 직접 시공</h3>
             <p>도면대로 재단하고 조립해 현장에서 직접 설치합니다. 줄눈과 마감선을 마지막에 다시 확인합니다.</p>
           </div>
         </div>
         <div class="step rv">
           <span class="n">05</span>
           <div>
-            <h3>준공 및 2년 무상 A/S</h3>
             <p class="step-en">Completion &amp; Care</p>
+            <h3>준공 및 2년 무상 A/S</h3>
             <p>준공 후 2년 동안 경첩·레일 유격과 마감 상태를 무상으로 점검합니다.</p>
           </div>
         </div>
