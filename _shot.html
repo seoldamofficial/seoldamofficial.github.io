@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>view</title>
+<style>
+  html,body{margin:0;padding:0;background:#1b1917;overflow:hidden}
+  iframe{display:block;border:0;background:#F6F2EA}
+</style>
+</head>
+<body>
+<iframe id="f" title="view"></iframe>
+<script>
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get('w'), 10) || 1440;
+  var h = parseInt(q.get('h'), 10) || 900;
+  var u = q.get('u') || 'index.html';
+  var f = document.getElementById('f');
+  f.width = w; f.height = h; f.src = u;
+</script>
+</body>
+</html>
