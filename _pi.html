@@ -6,8 +6,12 @@ var t = +(new URLSearchParams(location.search).get('t')||650);
 var f = document.getElementById('f');
 f.onload = function(){
   setTimeout(function(){
-    try { f.contentDocument.getAnimations().forEach(function(a){ a.pause(); a.currentTime = t; }); } catch(e){ document.title='ERR '+e.message; }
-  }, 40);
+    var w = f.contentWindow, d = f.contentDocument;
+    var orig = w.Node.prototype.removeChild;
+    w.Node.prototype.removeChild = function(n){ if (n && n.id === 'intro') return n; return orig.call(this, n); };
+    d.getAnimations().forEach(function(a){ a.pause(); a.currentTime = t; });
+    document.title = 'intro frame t=' + t;
+  }, 20);
 };
 f.src = 'index.html?v=' + Date.now();
 </script>
