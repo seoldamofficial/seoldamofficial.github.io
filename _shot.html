@@ -21,7 +21,7 @@
 
   /* 오프닝 프레임 확인용: t(ms)를 주면 그 시점에서 애니메이션을 멈춘다.
      페이지 스크립트가 오프닝을 지우기 전에 붙잡아 두도록 removeChild를 감싼다. */
-  var held = null, paused = false;
+  var held = null;
   function watch(){
     var d;
     try { d = f.contentDocument; } catch (e) { return; }
@@ -34,8 +34,8 @@
       var rm = body.removeChild.bind(body);
       body.removeChild = function(n){ if (n === intro) return n; return rm(n); };
     }
-    if (tRaw !== null && !paused && (held || d.readyState === 'complete')){
-      paused = true;
+    /* t(ms)가 주어지면 모든 애니메이션을 그 시점에 붙잡아 둔다(스타일이 늦게 붙어도 되도록 매번 재적용). */
+    if (tRaw !== null){
       var ms = parseInt(tRaw, 10) || 0;
       d.getAnimations().forEach(function(a){ try { a.pause(); a.currentTime = ms; } catch (e) {} });
     }
