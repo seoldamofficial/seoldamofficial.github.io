@@ -140,7 +140,7 @@
   .intro-lockup{display:flex;flex-direction:column;align-items:center;animation:introOut .5s ease 1.62s forwards}
   @keyframes introOut{to{opacity:0;transform:translateY(-20px)}}
   .intro-sym{
-    --isym:clamp(74px,6.4vw,96px);
+    --isym:clamp(82px,6.4vw,96px);
     width:var(--isym);height:calc(var(--isym) * 84 / 44);
     color:var(--taupe);fill:none;stroke:currentColor;stroke-width:2;
     stroke-dasharray:calc(var(--isym) * 6.4);stroke-dashoffset:calc(var(--isym) * 6.4);
@@ -148,7 +148,7 @@
   }
   @keyframes introDraw{to{stroke-dashoffset:0}}
   .intro-kr{
-    font-family:var(--serif);font-weight:300;font-size:clamp(33px,3.3vw,43px);line-height:1;
+    font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.3vw,43px);line-height:1;
     letter-spacing:.6em;padding-left:.6em;margin-top:32px;color:var(--ink);opacity:0;
     animation:introWord .74s var(--ease) .52s forwards;
   }
