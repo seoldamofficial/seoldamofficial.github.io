@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>intro frame</title>
+<style>html,body{margin:0;padding:0;background:#0b0b0b;overflow:hidden}iframe{display:block;border:0;width:1440px;height:900px}</style></head>
+<body><iframe id="f" title="intro" scrolling="no"></iframe>
+<script>
+var t = +(new URLSearchParams(location.search).get('t')||650);
+var f = document.getElementById('f');
+f.onload = function(){
+  setTimeout(function(){
+    try { f.contentDocument.getAnimations().forEach(function(a){ a.pause(); a.currentTime = t; }); } catch(e){ document.title='ERR '+e.message; }
+  }, 40);
+};
+f.src = 'index.html?v=' + Date.now();
+</script>
+</body></html>
