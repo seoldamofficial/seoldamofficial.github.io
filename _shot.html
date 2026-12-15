@@ -53,6 +53,11 @@
     sb.textContent = 'html{scrollbar-width:none!important}::-webkit-scrollbar{width:0!important;height:0!important}';
     d.head.appendChild(sb);
     d.body.classList.remove('intro-lock');
+    if (q.get('freeze') === '1'){
+      var s2 = d.createElement('script');
+      s2.textContent = '(function(){var si=window.setInterval;window.setInterval=function(){return 0};for(var i=1;i<5000;i++){clearInterval(i)}})();';
+      d.head.appendChild(s2);
+    }
     var gone = function(){ var i = d.getElementById('intro'); if (i) i.remove(); };
     gone(); setTimeout(gone, 400); setTimeout(gone, 1200);
     if (q.get('sel')) setTimeout(function(){ scrollTo(q.get('sel'), parseInt(q.get('y') || '0', 10)); }, 350);
