@@ -140,7 +140,7 @@
   .intro-lockup{display:flex;flex-direction:column;align-items:center;animation:introOut .5s ease 1.62s forwards}
   @keyframes introOut{to{opacity:0;transform:translateY(-20px)}}
   .intro-sym{
-    --isym:clamp(82px,6.4vw,96px);
+    --isym:clamp(104px,8.35vw,120px);
     width:var(--isym);height:calc(var(--isym) * 84 / 44);
     color:var(--taupe);fill:none;stroke:currentColor;stroke-width:2;
     stroke-dasharray:calc(var(--isym) * 6.4);stroke-dashoffset:calc(var(--isym) * 6.4);
@@ -153,8 +153,8 @@
     animation:introWord .74s var(--ease) .52s forwards;
   }
   .intro-en{
-    font-family:var(--latin);font-weight:400;font-size:clamp(12px,1vw,13.5px);line-height:1;letter-spacing:.74em;
-    padding-left:.74em;text-transform:uppercase;color:var(--taupe);margin-top:17px;opacity:0;
+    font-family:var(--latin);font-weight:400;font-size:clamp(15px,1.25vw,18px);line-height:1;letter-spacing:.62em;
+    padding-left:.62em;text-transform:uppercase;color:var(--ink-soft);margin-top:19px;opacity:0;
     animation:introWord .7s var(--ease) .66s forwards;
   }
   @keyframes introWord{from{opacity:0;transform:translateY(18px);letter-spacing:.9em}to{opacity:1;transform:none}}
@@ -1300,7 +1300,7 @@
     function restart(){
       stop();
       if (reduce || document.hidden) return;
-      timer = setInterval(function(){ go(idx + 1, false); }, 3400);
+      timer = setInterval(function(){ go(idx + 1, false); }, 2800);
     }
     el('hero-prev').addEventListener('click', function(){ go(idx - 1, true); });
     el('hero-next').addEventListener('click', function(){ go(idx + 1, true); });
