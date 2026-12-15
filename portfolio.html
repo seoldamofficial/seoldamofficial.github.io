@@ -391,7 +391,12 @@
   }
   .fs-media video{object-position:50% 52%;opacity:0;transition:opacity 1.4s ease;z-index:2}
   .fs-media video.on{opacity:1}
-  .fs-media .fs-still{z-index:1;transform:scale(1.03)}
+  .fs-stills{position:absolute;inset:0;z-index:1}
+  .fs-stills picture{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+  .fs-stills picture.on{opacity:1}
+  .fs-stills img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.03)}
+  .fs-stills picture.on img{animation:fsKen 7.5s ease-out forwards}
+  @keyframes fsKen{from{transform:scale(1.03)}to{transform:scale(1.1)}}
   .fs-scrim{
     position:absolute;inset:0;z-index:3;pointer-events:none;
     background:
@@ -508,7 +513,11 @@
 
   /* ── 3. Film (풀와이드 현장 영상) ───────────────────────── */
   .fl{position:relative;height:clamp(480px,88svh,940px);overflow:hidden;background:#141110;color:#fff}
-  .fl video,.fl .fl-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%}
+  .fl-media{position:absolute;inset:0;overflow:hidden}
+  .fl-media img,.fl-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;display:block}
+  .fl-media video{opacity:0;transition:opacity 1.1s ease}
+  .fl-media video.on{opacity:1}
+  .fl.video-on .fl-sound{display:inline-flex}
   .fl::after{
     content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
     background:linear-gradient(180deg,rgba(16,13,10,.34) 0%,rgba(16,13,10,0) 26%,rgba(16,13,10,.04) 54%,rgba(16,13,10,.72) 100%);
@@ -532,7 +541,7 @@
   .lm--light:hover{color:#fff;border-color:#fff}
   .fl-sound{
     position:absolute;right:clamp(20px,5.4vw,84px);bottom:clamp(28px,5vh,64px);z-index:3;
-    display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;
+    display:none;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;
     border:1px solid rgba(255,255,255,.34);color:rgba(255,255,255,.9);
     font-family:var(--latin);font-size:9px;letter-spacing:.22em;text-transform:uppercase;
     transition:background .3s,border-color .3s;
@@ -651,8 +660,8 @@
     .es-card{flex:0 0 76%;scroll-snap-align:start}
     .es-card:nth-child(2),.es-card:nth-child(3){margin-top:0}
     .fl{height:auto;aspect-ratio:auto;min-height:0;padding:0}
+    .fl-media{position:relative;inset:auto;width:100%;aspect-ratio:9/16;max-height:86svh}
     .fl-in{position:static;padding:clamp(20px,5vw,28px) clamp(20px,5.4vw,60px) clamp(26px,6vw,36px);background:#141110}
-    .fl video,.fl .fl-poster{position:relative;height:auto;aspect-ratio:9/16;object-fit:cover}
     .fl::after{display:none}
     .fl-sound{display:none}
     .inq{width:52px;bottom:calc(12px + env(safe-area-inset-bottom));font-size:9.5px}
@@ -2555,6 +2564,21 @@
     kick();
     v.addEventListener('playing', function(){ v.classList.add('on'); });
     v.addEventListener('loadeddata', kick);
+
+    /* 영상이 없거나 늦게 뜰 때를 위해 스틸 3장이 천천히 돌아간다 */
+    var stills = el('fs-stills');
+    if (stills){
+      var pics = all('picture', stills);
+      var si = 0;
+      if (pics.length > 1){
+        setInterval(function(){
+          if (document.hidden) return;
+          pics[si].classList.remove('on');
+          si = (si + 1) % pics.length;
+          pics[si].classList.add('on');
+        }, 5600);
+      }
+    }
     document.addEventListener('visibilitychange', function(){
       if (document.hidden) v.pause(); else kick();
     });
@@ -2569,6 +2593,15 @@
         f.setAttribute('src', fm ? f.dataset.mobile : f.dataset.desktop);
         try { f.load(); } catch (err){}
       }
+    }
+    if (f){
+      f.addEventListener('playing', function(){
+        f.classList.add('on');
+        var sec = el('film'); if (sec) sec.classList.add('video-on');
+      });
+      f.addEventListener('error', function(){
+        var sec = el('film'); if (sec) sec.classList.remove('video-on');
+      });
     }
     if (f && 'IntersectionObserver' in window){
       new IntersectionObserver(function(es){
