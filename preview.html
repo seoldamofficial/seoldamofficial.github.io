@@ -43,12 +43,10 @@
         im.style.opacity = (k === hn ? '1' : '0');
       });
       if (tg) {
-        tg.style.transition = 'none';
-        var want = ims[hn].dataset.tag || '';
-        (function sync(){
-          if (tg.textContent !== want) { tg.textContent = want; }
-          requestAnimationFrame(sync);
-        })();
+        var clone = tg.cloneNode(false);
+        clone.removeAttribute('id');
+        clone.textContent = ims[hn].dataset.tag || '';
+        tg.parentNode.replaceChild(clone, tg);
       }
     }
   });
