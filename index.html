@@ -1198,13 +1198,12 @@
 
   <!-- ── 03 Film (풀와이드 현장 영상) ──────────────────────── -->
   <section class="fl" id="film" data-sec="Film">
-    <video id="film-video" poster="img/work/tour-poster.jpg" preload="metadata" playsinline muted loop autoplay aria-hidden="true">
-      <source src="img/work/tour.mp4" type="video/mp4">
-    </video>
+    <video id="film-video" poster="img/work/field-poster.jpg" preload="metadata" playsinline muted loop autoplay
+           data-desktop="img/work/field-film.mp4" data-mobile="img/work/tour.mp4" aria-hidden="true"></video>
     <div class="fl-in">
       <p class="fl-k">Seoldam <b>No.02</b> · Field Film</p>
       <h2 class="fl-h">음봉포스코3차</h2>
-      <p class="fl-p">주방에서 복도, 거실로 이어지는 동선을 21초에 담았습니다. 공사를 마치고 문을 닫은 뒤의 공간 그대로입니다.</p>
+      <p class="fl-p">주방 아일랜드로 천천히 들어서는 10초. 완공된 공간의 선과 빛을 그대로 담았습니다.</p>
       <button class="lm lm--light" type="button" data-open-project="eumbong">View More <i aria-hidden="true">→</i></button>
     </div>
     <button class="fl-sound" id="fl-toggle" type="button" aria-label="현장 영상 잠시 멈추기">Pause</button>
@@ -2773,6 +2772,13 @@
   /* ── 현장 필름: 화면에 보일 때만 재생 ───────────────────── */
   safe(function(){
     var f = el('film-video'), b = el('fl-toggle');
+    if (f && f.dataset.desktop){
+      var fm = window.matchMedia('(max-width:760px)').matches;
+      if (f.getAttribute('src') !== (fm ? f.dataset.mobile : f.dataset.desktop)){
+        f.setAttribute('src', fm ? f.dataset.mobile : f.dataset.desktop);
+        try { f.load(); } catch (err){}
+      }
+    }
     if (f && 'IntersectionObserver' in window){
       new IntersectionObserver(function(es){
         es.forEach(function(e){

@@ -2550,6 +2550,13 @@
   /* ── 현장 필름: 화면에 보일 때만 재생 ───────────────────── */
   safe(function(){
     var f = el('film-video'), b = el('fl-toggle');
+    if (f && f.dataset.desktop){
+      var fm = window.matchMedia('(max-width:760px)').matches;
+      if (f.getAttribute('src') !== (fm ? f.dataset.mobile : f.dataset.desktop)){
+        f.setAttribute('src', fm ? f.dataset.mobile : f.dataset.desktop);
+        try { f.load(); } catch (err){}
+      }
+    }
     if (f && 'IntersectionObserver' in window){
       new IntersectionObserver(function(es){
         es.forEach(function(e){
