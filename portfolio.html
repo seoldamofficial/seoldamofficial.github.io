@@ -629,7 +629,9 @@
     .pj-head{grid-template-columns:1fr;gap:12px}
     .pj-desc{justify-self:start}
     .pj-body{grid-template-columns:1fr auto;gap:6px 14px}
+    .pj-k{grid-column:1/-1;order:-2}
     .pj-n{grid-column:1/-1;order:-1}
+    .pj-go{margin-top:6px}
   }
   @media (max-width:860px){
     .spin{position:relative;top:auto;right:auto;margin:18px 0 0}
@@ -653,7 +655,8 @@
     .fl video,.fl .fl-poster{position:relative;height:auto;aspect-ratio:9/16;object-fit:cover}
     .fl::after{display:none}
     .fl-sound{display:none}
-    .inq{width:56px;font-size:10px}
+    .inq{width:52px;bottom:calc(12px + env(safe-area-inset-bottom));font-size:9.5px}
+    .inq b{font-size:10px}
     .pj-ph{aspect-ratio:4/3}
   }
   @media (prefers-reduced-motion:reduce){
