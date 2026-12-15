@@ -741,6 +741,7 @@
         </div>
       </button>
 
+
       <button class="slide" type="button"
         data-title="음봉포스코3차 현장 투어" data-cat="영상" data-en="Film" data-group="film" data-project="eumbong"
         data-meta="음봉포스코3차 · 21초"
@@ -777,6 +778,7 @@
         <span data-cut data-cat="욕실" data-title="욕실 전경" data-img="img/work/eumbong-10-bath.jpg" data-alt="세면과 욕조를 한 벽에 모은 욕실 전경" data-points="세면·욕조를 한 벽에 모은 구성|타일 그리드를 세로로 맞춘 줄눈|거울 뒤 간접조명으로 만든 은은한 빛"></span>
         <span data-cut data-cat="욕실" data-title="수전과 샤워기" data-img="img/work/eumbong-11-faucet.jpg" data-alt="크롬 마감으로 통일한 수전과 샤워기" data-points="크롬 마감으로 통일한 수전·샤워기|타일 줄눈과 수전 중심을 맞춘 정렬"></span>
         <span data-cut data-cat="조명" data-title="천장 코브 조명" data-img="img/work/eumbong-12-ceiling.jpg" data-alt="우드 상부장 위로 감춘 천장 코브 조명" data-points="우드 상부장 위로 감춘 코브 조명|천장과 벽 사이를 띄워 만든 빛의 선|직부등 없이 간접조명만으로 정리한 천장"></span>
+
         <span data-cut data-cat="영상" data-title="현장 투어 (21초)" data-img="img/work/tour-poster.jpg" data-alt="주방에서 복도와 거실로 이어지는 현장 투어 영상" data-video="img/work/tour.mp4" data-poster="img/work/tour-poster.jpg" data-points="주방에서 복도, 거실까지 이어지는 동선|무음 재생 · 21초"></span>
       </div>
 
@@ -1230,6 +1232,17 @@
         vPlay.classList.add('show');
         vPlayLb.textContent = 'Pause';
         v.play().catch(function(){ vPlayLb.textContent = 'Play'; });
+        /* 영상을 불러오지 못하면(파일이 없는 환경 등) 대표 사진으로 대신 보여 준다 */
+        v.addEventListener('error', function(){
+          if (vFrame.querySelector('video') !== v) return;
+          vFrame.classList.remove('is-video');
+          vFrame.innerHTML = '';
+          var pimg = document.createElement('img');
+          pimg.src = it.poster || it.img;
+          pimg.alt = it.alt;
+          vFrame.appendChild(pimg);
+          vPlay.classList.remove('show');
+        });
       } else {
         var img = document.createElement('img');
         img.src = it.img;
