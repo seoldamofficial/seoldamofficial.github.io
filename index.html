@@ -1960,11 +1960,6 @@
         if (b.dataset.cut){
           p.cuts.forEach(function(c, k){ if (c.title === b.dataset.cut) start = k; });
         }
-        if (pfolio && !pfolio.classList.contains('pf-static')){
-          pfolio.dataset.open = 'true';
-          lockScroll();
-          all('.rv', pfolio).forEach(function(n){ n.classList.add('in'); });
-        }
         setTimeout(function(){ openViewer(p.cuts, start, p.name, p); }, 60);
       });
     });
