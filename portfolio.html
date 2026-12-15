@@ -1687,7 +1687,7 @@
     if (el('pf-close')) el('pf-close').addEventListener('click', closePortfolio);
   });
 
-  /* 미니앱: 현장 링크 → 시공 사례 뷰를 열고 그 현장의 뷰어까지 */
+  /* 미니앱·메인: 현장 링크 → 같은 화면에서 그 현장 뷰어를 열고, 사진을 누른 경우 그 컷부터 */
   safe(function(){
     all('[data-open-project]').forEach(function(b){
       b.addEventListener('click', function(e){
@@ -1695,12 +1695,16 @@
         var id = b.dataset.openProject;
         var p = projects.filter(function(x){ return x.id === id; })[0];
         if (!p) return;
-        if (pfolio){
+        var start = 0;
+        if (b.dataset.cut){
+          p.cuts.forEach(function(c, k){ if (c.title === b.dataset.cut) start = k; });
+        }
+        if (pfolio && !pfolio.classList.contains('pf-static')){
           pfolio.dataset.open = 'true';
           lockScroll();
           all('.rv', pfolio).forEach(function(n){ n.classList.add('in'); });
         }
-        setTimeout(function(){ openViewer(p.cuts, 0, p.name, p); }, 60);
+        setTimeout(function(){ openViewer(p.cuts, start, p.name, p); }, 60);
       });
     });
   });
