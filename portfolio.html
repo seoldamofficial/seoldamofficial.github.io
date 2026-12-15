@@ -147,7 +147,7 @@
   .intro-panel.b{bottom:0;animation:introDown .72s var(--ease-io) 1.04s forwards}
   @keyframes introUp{to{transform:translateY(-100%)}}
   @keyframes introDown{to{transform:translateY(100%)}}
-  .intro-panel::after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(198,169,132,.34)}
+  .intro-panel::after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,rgba(198,169,132,.34) 0%,rgba(198,169,132,.34) 26%,rgba(198,169,132,0) 40%,rgba(198,169,132,0) 60%,rgba(198,169,132,.34) 74%,rgba(198,169,132,.34) 100%)}
   .intro-panel.t::after{bottom:0}
   .intro-panel.b::after{top:0}
   .intro-lockup{
@@ -610,7 +610,7 @@
   @keyframes bhClip{to{clip-path:inset(0 0 0 0)}}
   .bh-shot img{
     display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 58%;
-    filter:grayscale(.44) contrast(1.06) brightness(.46) saturate(.72) sepia(.06);
+    filter:grayscale(.32) contrast(1.06) brightness(.5) saturate(.84) sepia(.1);
     transform:translate3d(0,var(--py,0px),0) scale(1.09);
   }
   .bh-shot::after{
@@ -664,11 +664,13 @@
     .bh-title{font-size:clamp(40px,6.6vw,78px)}
   }
   @media (max-width:860px){
-    .brand-hero{align-items:flex-start;padding-top:calc(var(--hdr) + 34px);padding-bottom:92px}
-    .bh-wrap{grid-template-columns:1fr;gap:0}
+    .brand-hero{align-items:stretch;padding-top:calc(var(--hdr) + 34px);padding-bottom:92px}
+    .bh-wrap{display:flex;flex-direction:column;gap:0}
+    .bh-copy{display:flex;flex-direction:column;flex:1 1 auto}
+    .bh-tel{margin-top:auto;padding-top:26px}
     .bh-plate,.bh-sym{display:none}
     .bh-shade{
-      display:block;position:absolute;inset:0;opacity:.34;
+      display:block;position:absolute;inset:0;opacity:.42;
       background:url("img/work/card-eumbong-07-island.jpg") 50% 40%/cover no-repeat;
       filter:grayscale(.4) brightness(.5) saturate(.7);
     }
