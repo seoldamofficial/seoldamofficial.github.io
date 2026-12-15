@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>설담 미리보기</title>
+<meta name="robots" content="noindex, nofollow">
+<style>html,body{margin:0;background:#ded7cb}iframe{border:0;display:block;background:#fff}</style>
+</head>
+<body>
+<iframe id="f" title="미리보기"></iframe>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var p = q.get('p') || 'index.html';
+  var w = parseInt(q.get('w'), 10) || 1440;
+  var h = parseInt(q.get('h'), 10) || 900;
+  var f = document.getElementById('f');
+  f.width = w; f.height = h;
+  f.addEventListener('load', function(){
+    var d, win;
+    try { d = f.contentDocument; win = f.contentWindow; } catch (e) { return; }
+    if (!d) return;
+    var sc = parseInt(q.get('scroll'), 10) || 0;
+    if (sc) { win.scrollTo(0, sc); }
+    var c1 = q.get('click');
+    var c2 = q.get('click2');
+    if (c1) { var e1 = d.querySelector(c1); if (e1) e1.click(); }
+    if (c2) { setTimeout(function(){ var e2 = d.querySelector(c2); if (e2) e2.click(); }, 900); }
+  });
+  f.src = p;
+})();
+</script>
+</body>
+</html>
