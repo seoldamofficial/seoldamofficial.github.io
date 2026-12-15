@@ -1853,7 +1853,7 @@
 
   /* ── 스크롤 잠금 ─────────────────────────────────────── */
   function lockScroll(){
-    var ids = ['menu', 'portfolio', 'viewer', 'consult'], on = false;
+    var ids = ['menu', 'portfolio', 'viewer', 'consult', 'brand'], on = false;
     for (var i = 0; i < ids.length; i++){
       var n = el(ids[i]);
       if (n && n.dataset.open === 'true'){ on = true; break; }
@@ -2389,6 +2389,7 @@
       }
       if (e.key === 'Escape'){
         if (consult && consult.dataset.open === 'true') closeConsult();
+        else if (brand && brand.dataset.open === 'true') closeBrand();
         else if (pfolio && pfolio.dataset.open === 'true') closePortfolio();
         else if (el('menu') && el('menu').dataset.open === 'true' && window.__setMenu){ window.__setMenu(false); if (el('menu-btn')) el('menu-btn').focus(); }
       }
