@@ -460,23 +460,23 @@
   .film-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.68fr);gap:clamp(26px,5vw,88px);align-items:center;padding-block:clamp(40px,6.4vw,88px)}
   .film-copy h3{margin-top:clamp(14px,2vw,20px);font-size:clamp(24px,3.2vw,38px);line-height:1.28;letter-spacing:.03em}
   .film-copy p{margin-top:16px;font-size:13.5px;line-height:1.9;color:var(--ink-soft);max-width:34ch}
-  .film-meta{margin-top:20px;font-family:var(--latin);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone)}
+  .film-meta{max-width:none;margin-top:20px;font-family:var(--latin);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone)}
   .film-frame{position:relative;margin:0;justify-self:end;width:100%;max-width:400px}
   .film-frame .ph{aspect-ratio:9/16;background:var(--night);border-color:var(--hair-strong)}
   .film-frame video{width:100%;height:100%;object-fit:cover;display:block}
   .film-play{
-    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
     background:linear-gradient(0deg,rgba(22,18,14,.34),rgba(22,18,14,.18));color:#fff;
     transition:opacity .4s ease,background .4s;
   }
   .film-play:hover{background:linear-gradient(0deg,rgba(22,18,14,.24),rgba(22,18,14,.1))}
   .film-play .fp-ico{
-    width:64px;height:64px;border:1px solid rgba(255,255,255,.8);border-radius:999px;position:relative;
+    width:76px;height:76px;border:1px solid rgba(255,255,255,.8);border-radius:999px;position:relative;
     transition:transform .4s var(--ease),background .3s;
   }
   .film-play:hover .fp-ico{transform:scale(1.07);background:rgba(255,255,255,.12)}
-  .film-play .fp-ico::after{content:"";position:absolute;left:50%;top:50%;margin:-7px 0 0 -4px;width:0;height:0;border-left:12px solid #fff;border-top:7.5px solid transparent;border-bottom:7.5px solid transparent}
-  .film-play .fp-lb{font-family:var(--latin);font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;opacity:.86}
+  .film-play .fp-ico::after{content:"";position:absolute;left:50%;top:50%;margin:-8px 0 0 -5px;width:0;height:0;border-left:14px solid #fff;border-top:8.5px solid transparent;border-bottom:8.5px solid transparent}
+  .film-play .fp-lb{font-family:var(--latin);font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;opacity:.9;text-shadow:0 1px 12px rgba(22,18,14,.6)}
   .film-frame.playing .film-play{opacity:0;pointer-events:none}
   @media (max-width:860px){
     .film-grid{grid-template-columns:1fr;gap:24px}
@@ -838,20 +838,20 @@
   <!-- ── 히어로 ─────────────────────────────────────────── -->
   <section class="hero" id="hero">
     <div class="hero-media" id="hero-frame">
-      <figure class="hslide on" data-ko="음봉포스코3차 · 거실" data-en="Residence · Asan">
-        <img src="img/work/eumbong-09-living-wood.jpg" alt="우드 결 벽과 화이트 벽이 마주하는 거실 전경" width="1600" height="901" fetchpriority="high" decoding="async">
+      <figure class="hslide on" data-ko="음봉포스코3차 · 복도" data-en="Residence · Asan">
+        <img src="img/work/eumbong-04-corridor.jpg" alt="우드 하부장 사이로 난 복도와 끝의 유리도어" width="901" height="1600" style="object-position:50% 52%" fetchpriority="high" decoding="async">
       </figure>
       <figure class="hslide" data-ko="차원 CHAONE · 아치 컬럼" data-en="Commercial · Aesthetic">
-        <img src="img/work/chawon-03-arch.jpg" alt="아치 형태로 세운 둥근 기둥과 간접조명" width="980" height="1467" loading="lazy" decoding="async">
-      </figure>
-      <figure class="hslide" data-ko="음봉포스코3차 · 욕실" data-en="Residence · Asan">
-        <img src="img/work/eumbong-10-bath.jpg" alt="세면과 욕조를 한 벽에 모은 욕실 전경" width="1600" height="901" loading="lazy" decoding="async">
+        <img src="img/work/chawon-03-arch.jpg" alt="아치 형태로 세운 둥근 기둥과 간접조명" width="980" height="1467" style="object-position:50% 46%" loading="lazy" decoding="async">
       </figure>
       <figure class="hslide" data-ko="차원 CHAONE · 리셉션" data-en="Commercial · Aesthetic">
-        <img src="img/work/chawon-01-reception.jpg" alt="CHAONE 사인과 핑크 톤 카운터로 마감한 리셉션" width="918" height="1374" loading="lazy" decoding="async">
+        <img src="img/work/chawon-01-reception.jpg" alt="CHAONE 사인과 핑크 톤 카운터로 마감한 리셉션" width="918" height="1374" style="object-position:50% 46%" loading="lazy" decoding="async">
       </figure>
-      <figure class="hslide" data-ko="음봉포스코3차 · 복도" data-en="Residence · Asan">
-        <img src="img/work/eumbong-04-corridor.jpg" alt="우드 하부장 사이로 난 복도와 끝의 유리도어" width="901" height="1600" loading="lazy" decoding="async">
+      <figure class="hslide" data-ko="음봉포스코3차 · 키큰장" data-en="Residence · Asan">
+        <img src="img/work/eumbong-03-storage.jpg" alt="벽면을 가득 채운 화이트 키큰장과 우드 하부 수납" width="901" height="1600" style="object-position:50% 48%" loading="lazy" decoding="async">
+      </figure>
+      <figure class="hslide" data-ko="차원 CHAONE · 상담실" data-en="Commercial · Aesthetic">
+        <img src="img/work/chawon-05-consult.jpg" alt="곡면 벽과 가로로 긴 창으로 마감한 상담실" width="932" height="1394" style="object-position:50% 50%" loading="lazy" decoding="async">
       </figure>
     </div>
 
@@ -877,7 +877,7 @@
       <div class="hero-left">
         <div class="hero-dots" id="hero-dots" role="group" aria-label="대표 사진 선택"></div>
         <div class="hero-cap cap-in" id="hero-cap">
-          <span class="hc-ko">음봉포스코3차 · 거실</span>
+          <span class="hc-ko">음봉포스코3차 · 복도</span>
           <span class="hc-en">Residence · Asan</span>
         </div>
       </div>
