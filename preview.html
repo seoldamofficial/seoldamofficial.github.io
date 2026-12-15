@@ -17,30 +17,34 @@
   var f = document.getElementById('f');
   f.width = w; f.height = h;
   f.addEventListener('load', function(){
-    var d, win;
-    try { d = f.contentDocument; win = f.contentWindow; } catch (e) { return; }
+    var d;
+    try { d = f.contentDocument; } catch (e) { return; }
     if (!d) return;
+
     var sc = parseInt(q.get('scroll'), 10) || 0;
-    if (sc) { win.scrollTo(0, sc); }
-    var c1 = q.get('click');
-    var c2 = q.get('click2');
-    if (c1) { var e1 = d.querySelector(c1); if (e1) e1.click(); }
-    if (c2) { setTimeout(function(){ var e2 = d.querySelector(c2); if (e2) e2.click(); }, 900); }
-    if (q.get('stop') === '1') {
+    if (sc) { f.contentWindow.scrollTo(0, sc); }
+
+    /* 순서대로 누를 요소 (| 로 구분) */
+    var clicks = (q.get('clicks') || '').split('|').filter(Boolean);
+    clicks.forEach(function(sel, i){
       setTimeout(function(){
-        var fr = d.getElementById('hero-frame');
-        if (fr) { fr.dispatchEvent(new MouseEvent('mouseenter', { bubbles: false })); }
-      }, 1400);
-    }
+        var e = d.querySelector(sel);
+        if (e) e.click();
+      }, 400 + i * 700);
+    });
+
+    /* 히어로 사진을 한 장으로 고정 (자동 넘김과 무관하게 화면 확인용) */
     var hn = parseInt(q.get('hero'), 10);
-    if (!isNaN(hn) && d.querySelectorAll('#hero-frame .hs')[hn]) {
-      var ims = d.querySelectorAll('#hero-frame .hs');
+    var ims = d.querySelectorAll('#hero-frame .hs');
+    var tg = d.getElementById('hero-tag');
+    if (!isNaN(hn) && ims[hn]) {
       Array.prototype.forEach.call(ims, function(im, k){
         im.style.transition = 'none';
         im.style.opacity = (k === hn ? '1' : '0');
       });
-      var tg = d.getElementById('hero-tag');
-      if (tg) { tg.textContent = ims[hn].dataset.tag || ''; }
+      if (tg) {
+        setInterval(function(){ tg.textContent = ims[hn].dataset.tag || ''; }, 250);
+      }
     }
   });
   f.src = p;
