@@ -22,6 +22,10 @@
     if (!d) return;
     var sc = parseInt(q.get('scroll'), 10) || 0;
     if (sc) { win.scrollTo(0, sc); }
+    if (q.get('stop') === '1') {
+      var fr = d.getElementById('hero-frame');
+      if (fr) { fr.dispatchEvent(new MouseEvent('mouseenter', { bubbles: false })); }
+    }
     var c1 = q.get('click');
     var c2 = q.get('click2');
     if (c1) { var e1 = d.querySelector(c1); if (e1) e1.click(); }
