@@ -5,7 +5,7 @@
 <iframe id="f" width="390" height="844" title="mobile preview"></iframe>
 <script>
 var f=document.getElementById('f'), sec=(location.hash||'').replace('#','');
-f.src='/?p=390';
+f.src='/?p=390&t='+Date.now();
 f.addEventListener('load', function(){
   if(!sec) return;
   try{
