@@ -26,6 +26,9 @@
   f.addEventListener('load', function(){
     var d = f.contentDocument, win = f.contentWindow;
     if (!d) return;
+    var sb = d.createElement('style');
+    sb.textContent = 'html{scrollbar-width:none!important}::-webkit-scrollbar{width:0!important;height:0!important}';
+    d.head.appendChild(sb);
 
     if (freeze){
       var st = d.createElement('style');
