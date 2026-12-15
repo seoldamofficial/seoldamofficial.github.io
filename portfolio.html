@@ -417,7 +417,7 @@
   /* 하단 중앙 회전 EXPLORE 배지 */
   .fs-badge{
     position:absolute;left:50%;bottom:clamp(18px,3.4vh,40px);z-index:6;
-    width:clamp(94px,7.6vw,126px);aspect-ratio:1;transform:translateX(-50%);
+    width:clamp(112px,8.6vw,152px);aspect-ratio:1;transform:translateX(-50%);
     display:grid;place-items:center;color:#fff;border-radius:50%;
     opacity:0;animation:fsUp 1s var(--ease) .85s forwards;
     transition:transform .5s var(--ease);
@@ -426,8 +426,8 @@
   .fs-badge .ring{position:absolute;inset:0;width:100%;height:100%;animation:fsSpin 36s linear infinite}
   .fs-badge:hover .ring{animation-duration:14s}
   .fs-badge .ring text{
-    fill:rgba(255,255,255,.94);font-family:var(--latin);font-size:10.4px;
-    letter-spacing:.14em;text-transform:uppercase;
+    fill:rgba(255,255,255,.94);font-family:var(--latin);font-size:13px;
+    letter-spacing:.1em;text-transform:uppercase;
   }
   @keyframes fsSpin{to{transform:rotate(360deg)}}
   .fs-badge-c{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:5px}
@@ -558,7 +558,7 @@
     display:grid;place-items:center;color:var(--ink);pointer-events:none;
   }
   .spin .ring{position:absolute;inset:0;width:100%;height:100%;animation:fsSpin 40s linear infinite}
-  .spin .ring text{fill:var(--taupe);font-family:var(--latin);font-size:9.6px;letter-spacing:.16em;text-transform:uppercase}
+  .spin .ring text{fill:var(--taupe);font-family:var(--latin);font-size:12.4px;letter-spacing:.1em;text-transform:uppercase}
   .spin .dot{width:7px;height:7px;border:1px solid var(--bronze);border-radius:50%}
   @media (max-width:860px){ .spin{position:static;margin-top:20px} }
 
