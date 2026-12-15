@@ -304,7 +304,7 @@
   @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
   .hero-foot{
-    position:absolute;left:0;right:0;bottom:0;z-index:3;
+    position:absolute;left:0;right:0;bottom:0;z-index:4;
     border-top:1px solid rgba(246,242,234,.24);
     display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;
     gap:clamp(14px,3vw,40px);padding-block:18px;color:rgba(246,242,234,.9);
@@ -323,6 +323,7 @@
   @keyframes hintSlide{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
 
   .hero-nav{position:absolute;right:var(--gut);bottom:clamp(96px,15vh,140px);z-index:4;display:flex;gap:7px}
+  .hero-left{min-width:0}
   .hero-nav button{
     width:40px;height:40px;border:1px solid rgba(246,242,234,.42);border-radius:999px;
     display:grid;place-items:center;color:#fff;background:rgba(38,34,30,.16);
@@ -330,7 +331,7 @@
     font-family:var(--latin);font-size:14px;line-height:1;transition:background .3s,border-color .3s;
   }
   .hero-nav button:hover{background:rgba(246,242,234,.94);color:var(--night);border-color:rgba(246,242,234,.94)}
-  .hero-dots{position:absolute;left:var(--gut);bottom:clamp(70px,11vh,96px);z-index:4;display:flex;gap:7px}
+  .hero-dots{display:flex;gap:7px;margin-bottom:13px}
   .hero-dots button{width:22px;height:2px;padding:0;background:rgba(246,242,234,.34);transition:background .3s,width .3s}
   .hero-dots button[aria-current="true"]{background:#fff;width:42px}
 
@@ -343,7 +344,7 @@
     .hero-hint{display:none}
     .hero-nav{right:16px;bottom:auto;top:calc(var(--hdr) + 10px);gap:6px}
     .hero-nav button{width:34px;height:34px;font-size:12px}
-    .hero-dots{bottom:clamp(62px,10vh,80px);left:var(--gut)}
+    .hero-dots{margin-bottom:11px}
     .hero-dots button{width:16px}
     .hero-dots button[aria-current="true"]{width:30px}
   }
@@ -720,11 +721,13 @@
   .pager{
     position:fixed;right:clamp(14px,2vw,30px);top:50%;transform:translateY(-50%);z-index:60;
     display:none;flex-direction:column;gap:14px;align-items:flex-end;
+    opacity:0;pointer-events:none;transition:opacity .5s var(--ease);
   }
-  .pager a{display:flex;align-items:center;gap:10px;flex-direction:row-reverse;font-family:var(--latin);font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone);opacity:.7;transition:opacity .3s,color .3s}
+  body.past-hero .pager{opacity:1;pointer-events:auto}
+  .pager a{display:flex;align-items:center;gap:10px;flex-direction:row-reverse;font-family:var(--latin);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#fff;mix-blend-mode:difference;opacity:.6;transition:opacity .3s,color .3s}
   .pager a .pl{display:block;width:12px;height:1px;background:currentColor;transition:width .4s var(--ease)}
-  .pager a:hover{opacity:1;color:var(--ink)}
-  .pager a[aria-current="true"]{opacity:1;color:var(--ink)}
+  .pager a:hover{opacity:1}
+  .pager a[aria-current="true"]{opacity:1}
   .pager a[aria-current="true"] .pl{width:34px}
   @media (min-width:1180px){ .pager{display:flex} }
 
@@ -868,12 +871,13 @@
       <button type="button" id="hero-next" aria-label="다음 대표 사진">→</button>
     </div>
 
-    <div class="hero-dots" id="hero-dots" role="group" aria-label="대표 사진 선택"></div>
-
     <div class="hero-foot wrap">
-      <div class="hero-cap cap-in" id="hero-cap">
-        <span class="hc-ko">음봉포스코3차 · 거실</span>
-        <span class="hc-en">Residence · Asan</span>
+      <div class="hero-left">
+        <div class="hero-dots" id="hero-dots" role="group" aria-label="대표 사진 선택"></div>
+        <div class="hero-cap cap-in" id="hero-cap">
+          <span class="hc-ko">음봉포스코3차 · 거실</span>
+          <span class="hc-en">Residence · Asan</span>
+        </div>
       </div>
       <p class="hero-idx"><b id="hero-idx">01</b> / <span id="hero-max">05</span></p>
       <p class="hero-hint"><i aria-hidden="true"></i>Scroll</p>
@@ -2025,6 +2029,7 @@
       var vh = window.innerHeight;
 
       if (hdr) hdr.classList.toggle('scrolled', y > 28);
+      document.body.classList.toggle('past-hero', y > vh * 0.72);
 
       if (prog){
         var h = document.documentElement.scrollHeight - vh;
@@ -2035,7 +2040,6 @@
         var k = Math.min(1, y / (vh * 0.9));
         if (heroInner) heroInner.style.transform = 'translate3d(0,' + (k * 46).toFixed(1) + 'px,0)';
         if (heroFoot) heroFoot.style.opacity = String(1 - k * 1.1);
-        if (heroDots) heroDots.style.opacity = String(1 - k * 1.1);
         if (heroNav) heroNav.style.opacity = String(1 - k * 1.1);
       }
 
