@@ -183,8 +183,8 @@
   .hdr{
     position:fixed;inset:0 0 auto;z-index:70;height:var(--hdr);
     display:flex;align-items:center;
-    --hfg:var(--paper);--hbg:transparent;--hhair:transparent;
-    --cta-bg:var(--paper);--cta-fg:var(--ink);--tel-br:rgba(246,242,234,.42);
+    --hfg:var(--ink);--hbg:transparent;--hhair:transparent;
+    --cta-bg:var(--ink);--cta-fg:var(--paper);--tel-br:var(--hair-strong);
     color:var(--hfg);background:var(--hbg);border-bottom:1px solid var(--hhair);
     transition:height .45s var(--ease),background .45s var(--ease),border-color .45s var(--ease),color .35s ease;
   }
@@ -483,6 +483,129 @@
   .more-link:hover{border-color:var(--ink);color:var(--taupe)}
   .more-link span{font-family:var(--latin);font-size:13px;line-height:1;transition:transform .4s var(--ease)}
   .more-link:hover span{transform:translateX(5px)}
+
+  /* ── 01 브랜드 히어로 ─────────────────────────────────── */
+  .brand-hero{
+    position:relative;min-height:100svh;display:flex;align-items:center;
+    padding-top:calc(var(--hdr) + clamp(48px,9vh,110px));
+    padding-bottom:clamp(96px,15vh,160px);
+    overflow:hidden;isolation:isolate;background:var(--paper);
+  }
+  .bh-water{
+    position:absolute;right:clamp(-80px,-4vw,-10px);top:50%;transform:translateY(-50%);
+    width:min(46vw,520px);height:auto;aspect-ratio:44/84;
+    color:rgba(123,113,102,.11);stroke-width:1.4;pointer-events:none;z-index:0;
+  }
+  .bh-wrap{position:relative;z-index:1}
+  .bh-eyebrow{
+    font-family:var(--latin);font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--stone);
+  }
+  .bh-mark{display:flex;align-items:center;gap:clamp(14px,2vw,22px);margin-top:clamp(26px,5vh,52px)}
+  .bh-sym{width:clamp(26px,2.6vw,38px);height:auto;color:var(--taupe);stroke-width:1.5}
+  .bh-word .kr{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(19px,2.2vw,28px);letter-spacing:.44em;line-height:1;color:var(--ink);margin-right:-.44em}
+  .bh-word .en{display:block;font-family:var(--latin);font-size:clamp(8px,.85vw,9.5px);letter-spacing:.5em;color:var(--taupe);margin-top:9px;margin-right:-.5em}
+  .bh-title{margin-top:clamp(16px,3vh,32px);font-weight:200;font-size:clamp(46px,10.5vw,138px);line-height:1.04;letter-spacing:.02em;color:var(--ink)}
+  .bh-title .ln > span{animation:bhLine 1.2s var(--ease) 2.05s forwards}
+  @keyframes bhLine{to{transform:none}}
+  .bh-slogan{margin-top:clamp(20px,3.4vh,38px);font-family:var(--latin);font-size:clamp(12px,1.35vw,17px);letter-spacing:.18em;text-transform:uppercase;line-height:1.75;color:var(--taupe)}
+  .bh-lead{margin-top:clamp(16px,2.6vh,28px);font-size:14.5px;line-height:1.95;color:var(--ink-soft);max-width:46ch}
+  .bh-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:clamp(24px,4vh,42px)}
+  .bh-ext{display:inline-flex;align-items:center;gap:6px;font-family:var(--serif);font-size:13px;letter-spacing:.05em;color:var(--ink-soft);padding-bottom:4px;border-bottom:1px solid var(--hair-strong);transition:color .3s,border-color .3s}
+  .bh-ext em{font-style:normal;font-family:var(--latin);font-size:12px;color:var(--stone);transition:transform .3s var(--ease)}
+  .bh-ext:hover{color:var(--taupe);border-color:var(--ink)}
+  .bh-ext:hover em{transform:translate(2px,-2px)}
+  .bh-tel{margin-top:clamp(16px,2.4vh,24px);font-size:11.5px;letter-spacing:.06em;color:var(--stone)}
+  .bh-tel span{margin-right:8px;font-family:var(--latin);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase}
+  .bh-tel a{font-family:var(--num);font-weight:600;font-size:14.5px;color:var(--ink);border-bottom:1px solid var(--hair-strong);padding-bottom:1px;font-variant-numeric:lining-nums}
+  .bh-scroll{
+    position:absolute;left:50%;bottom:clamp(16px,3.4vh,34px);transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:9px;
+    font-family:var(--latin);font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--stone);
+  }
+  .bh-scroll-l{display:block;width:1px;height:52px;background:var(--hair-strong);position:relative;overflow:hidden}
+  .bh-scroll-l::after{content:"";position:absolute;inset:0;background:var(--taupe);transform:translateY(-100%);animation:bhScroll 2.8s var(--ease) infinite}
+  @keyframes bhScroll{to{transform:translateY(100%)}}
+  /* 첫 등장 */
+  .bh-eyebrow,.bh-mark,.bh-slogan,.bh-lead,.bh-cta,.bh-tel{opacity:0;transform:translateY(16px);animation:bhUp 1s var(--ease) forwards}
+  .bh-eyebrow{animation-delay:1.85s}
+  .bh-mark{animation-delay:1.95s}
+  .bh-slogan{animation-delay:2.2s}
+  .bh-lead{animation-delay:2.32s}
+  .bh-cta{animation-delay:2.44s}
+  .bh-tel{animation-delay:2.56s}
+  @keyframes bhUp{to{opacity:1;transform:none}}
+  @media (max-width:860px){
+    .brand-hero{padding-top:calc(var(--hdr) + 40px);padding-bottom:110px}
+    .bh-water{width:74vw;right:-24vw;opacity:.9}
+    .bh-title{font-size:clamp(44px,13.4vw,72px)}
+    .bh-cta{gap:10px 14px}
+    .bh-cta .btn{flex:1 1 auto;justify-content:center}
+    .bh-scroll{display:none}
+  }
+
+  /* ── 02 시공 사례 카드 ───────────────────────────────── */
+  .sites{margin-top:clamp(28px,4.4vw,54px);display:grid;gap:clamp(40px,6.6vw,88px)}
+  .site{margin:0}
+  .site-link{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:clamp(20px,3.4vw,58px);align-items:center;color:inherit}
+  .site:nth-child(even) .site-link{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+  .site:nth-child(even) .site-ph{order:2}
+  .site:nth-child(even) .site-body{order:1}
+  .site-ph{display:block;overflow:hidden;border:1px solid var(--hair);background:var(--paper-3);aspect-ratio:16/10;
+    clip-path:inset(0 0 100% 0);transition:clip-path 1.15s var(--ease)}
+  .site.in .site-ph{clip-path:inset(0 0 0 0)}
+  .site-ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);transition:transform 1.5s var(--ease)}
+  .site-link:hover .site-ph img{transform:scale(1.075)}
+  .site-body{display:block;min-width:0}
+  .site-body > *{opacity:0;transform:translateY(14px);transition:opacity .85s var(--ease),transform .95s var(--ease)}
+  .site.in .site-body > *{opacity:1;transform:none}
+  .site.in .site-body > *:nth-child(1){transition-delay:.16s}
+  .site.in .site-body > *:nth-child(2){transition-delay:.28s}
+  .site.in .site-body > *:nth-child(3){transition-delay:.40s}
+  .site.in .site-body > *:nth-child(4){transition-delay:.52s}
+  .site-k{display:flex;align-items:baseline;gap:12px;font-family:var(--latin);font-size:11px;letter-spacing:.24em;color:var(--stone);text-transform:uppercase}
+  .site-k em{font-style:normal;font-family:var(--sans);font-size:11.5px;letter-spacing:.04em;color:var(--taupe);text-transform:none}
+  .site-n{display:block;margin-top:12px;font-family:var(--serif);font-weight:300;font-size:clamp(24px,3.4vw,42px);line-height:1.2;letter-spacing:.03em;color:var(--ink)}
+  .site-d{display:block;margin-top:14px;font-size:13.5px;line-height:1.92;color:var(--ink-soft);max-width:42ch}
+  .site-f{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:clamp(18px,2.6vw,26px);padding-top:14px;border-top:1px solid var(--hair)}
+  .site-f b{font-weight:400;font-family:var(--serif);font-size:12.5px;color:var(--ink);letter-spacing:.03em}
+  .site-f span{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.04em;color:var(--stone)}
+  .site-f i{font-style:normal;font-family:var(--latin);font-size:14px;color:var(--taupe);transition:transform .4s var(--ease)}
+  .site-link:hover .site-f i{transform:translateX(5px)}
+  @media (max-width:860px){
+    .site-link,.site:nth-child(even) .site-link{grid-template-columns:1fr;gap:16px}
+    .site:nth-child(even) .site-ph,.site:nth-child(even) .site-body{order:0}
+    .site-ph{aspect-ratio:4/3}
+    .site-d{font-size:13px}
+  }
+
+  /* ── 03 아이덴티티 · 기준 (딥 차콜) ──────────────────── */
+  .identity{position:relative;background:var(--night);color:var(--paper);padding:clamp(64px,9vw,140px) 0;overflow:hidden}
+  .identity::before{
+    content:"";position:absolute;right:-10%;top:-26%;width:54%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(246,242,234,.08),rgba(246,242,234,0) 68%);pointer-events:none;
+  }
+  .id-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(30px,6vw,88px);align-items:start;margin-top:clamp(26px,4.4vw,50px)}
+  .id-copy h2{margin:0;font-weight:200;font-size:clamp(26px,4.2vw,54px);line-height:1.42;letter-spacing:.02em;color:var(--paper)}
+  .id-copy h2 em{font-style:normal;color:rgba(246,242,234,.6)}
+  .id-copy p{margin-top:clamp(18px,2.6vw,28px);font-size:13.5px;line-height:1.95;color:rgba(246,242,234,.72);max-width:40ch}
+  .id-cite{margin-top:clamp(22px,3vw,34px);font-family:var(--latin);font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(246,242,234,.5)}
+  .irow{display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,1fr);gap:8px 20px;align-items:baseline;padding:clamp(14px,2vw,20px) 0;border-top:1px solid rgba(246,242,234,.16)}
+  .irow:last-child{border-bottom:1px solid rgba(246,242,234,.16)}
+  .irow .k{font-family:var(--latin);font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(246,242,234,.5)}
+  .irow .v{font-family:var(--serif);font-weight:300;font-size:clamp(16px,2vw,22px);letter-spacing:.02em;color:var(--paper);line-height:1.5}
+  .irow .v small{display:block;margin-top:5px;font-family:var(--sans);font-size:11.5px;letter-spacing:.01em;line-height:1.72;color:rgba(246,242,234,.55)}
+  @media (max-width:860px){
+    .id-grid{grid-template-columns:1fr;gap:clamp(24px,5vw,38px)}
+    .irow{grid-template-columns:1fr;gap:5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bh-eyebrow,.bh-mark,.bh-slogan,.bh-lead,.bh-cta,.bh-tel{opacity:1!important;transform:none!important;animation:none!important}
+    .bh-title .ln > span{animation:none!important;transform:none!important}
+    .bh-scroll-l::after{animation:none!important}
+    .site-ph{clip-path:none!important}
+    .site-body > *{opacity:1!important;transform:none!important}
+  }
+  .nav .link .lk-ext{margin-left:5px;font-family:var(--latin);font-style:normal;font-size:9.5px;opacity:.62}
 
   /* ── 현장 필름 ─────────────────────────────────────────── */
   .film{margin-top:clamp(56px,8vw,120px);background:var(--paper-2);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
@@ -833,11 +956,9 @@
         <span class="en">SEOLDAM</span>
       </span>
     </a>
-    <a class="link" href="portfolio.html">시공 사례</a>
-    <a class="link" href="#contact">상담 문의</a>
-    <a class="link" href="https://www.instagram.com/reel/Db1x3kUBO5B/" target="_blank" rel="noopener">찾아오시는 길</a>
-    <a class="tel" href="tel:01049008923">010-4900-8923</a>
-    <button class="nav-cta" type="button" data-open-consult>상담 신청</button>
+    <a class="link" href="#work">시공 사례</a>
+    <a class="link" href="#contact">상담하기</a>
+    <a class="link" href="https://www.instagram.com/reel/Db1x3kUBO5B/" target="_blank" rel="noopener">찾아오시는 길<em class="lk-ext" aria-hidden="true">↗</em></a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">
       <span class="bars" aria-hidden="true"><i></i><i></i></span>
       <span>Menu</span>
@@ -852,8 +973,8 @@
   </div>
   <p class="eyebrow" style="margin-bottom:14px">Index</p>
   <nav>
-    <a href="portfolio.html"><span class="n">01</span>시공 사례</a>
-    <a href="#contact"><span class="n">02</span>상담 문의</a>
+    <a href="#work"><span class="n">01</span>시공 사례</a>
+    <a href="#contact"><span class="n">02</span>상담하기</a>
     <a href="https://www.instagram.com/reel/Db1x3kUBO5B/" target="_blank" rel="noopener"><span class="n">03</span>찾아오시는 길</a>
   </nav>
   <button class="menu-cta" type="button" data-open-consult>인테리어 상담 신청서 작성 <em>Apply →</em></button>
@@ -872,187 +993,71 @@
 
 <main id="top">
 
-  <!-- ── 히어로 ─────────────────────────────────────────── -->
-  <section class="hero" id="hero">
-    <div class="hero-media" id="hero-frame">
-      <figure class="hslide on" data-ko="음봉포스코3차 · 주방" data-en="Residence · Asan">
-        <picture>
-          <source media="(max-width:860px)" srcset="img/work/hero-01-island-m.jpg">
-          <img src="img/work/hero-01-island.jpg" alt="우드 하부장과 화이트 상부장, 아일랜드를 세운 주방 전경" width="1600" height="900" fetchpriority="high" decoding="async">
-        </picture>
-      </figure>
-      <figure class="hslide" data-ko="차원 CHAONE · 리셉션" data-en="Aesthetic · Commercial">
-        <picture>
-          <source media="(max-width:860px)" srcset="img/work/hero-02-reception-m.jpg">
-          <img src="img/work/hero-02-reception.jpg" alt="CHAONE 사인과 핑크 톤 카운터로 마감한 리셉션" width="918" height="516" loading="lazy" decoding="async">
-        </picture>
-      </figure>
-      <figure class="hslide" data-ko="음봉포스코3차 · 거실" data-en="Residence · Asan">
-        <picture>
-          <source media="(max-width:860px)" srcset="img/work/hero-03-living-m.jpg">
-          <img src="img/work/hero-03-living.jpg" alt="우드 월과 천장 간접조명, 실링팬이 있는 거실에서 주방까지 보이는 전경" width="1600" height="900" loading="lazy" decoding="async">
-        </picture>
-      </figure>
-      <figure class="hslide" data-ko="차원 CHAONE · 아치 컬럼" data-en="Aesthetic · Commercial">
-        <picture>
-          <source media="(max-width:860px)" srcset="img/work/hero-04-arch-m.jpg">
-          <img src="img/work/hero-04-arch.jpg" alt="아치 형태로 세운 둥근 기둥과 기둥 위 간접조명" width="980" height="551" loading="lazy" decoding="async">
-        </picture>
-      </figure>
-      <figure class="hslide" data-ko="음봉포스코3차 · 복도" data-en="Residence · Asan">
-        <picture>
-          <source media="(max-width:860px)" srcset="img/work/hero-05-hall-m.jpg">
-          <img src="img/work/hero-05-hall.jpg" alt="다운라이트를 한 줄로 세운 복도와 끝의 우드 도어" width="1600" height="900" loading="lazy" decoding="async">
-        </picture>
-      </figure>
-      <figure class="hslide" data-ko="차원 CHAONE · 사인 월" data-en="Aesthetic · Commercial">
-        <picture>
-          <source media="(max-width:860px)" srcset="img/work/hero-06-signwall-m.jpg">
-          <img src="img/work/hero-06-signwall.jpg" alt="곡면 벽에 붙인 CHAONE 사인" width="1046" height="588" loading="lazy" decoding="async">
-        </picture>
-      </figure>
-      <figure class="hslide" data-ko="음봉포스코3차 · 욕실" data-en="Residence · Asan">
-        <picture>
-          <source media="(max-width:860px)" srcset="img/work/hero-07-bath-m.jpg">
-          <img src="img/work/hero-07-bath.jpg" alt="거울장과 벽걸이 세면기, 욕조를 한 벽에 모은 욕실" width="1600" height="900" loading="lazy" decoding="async">
-        </picture>
-      </figure>
-      <figure class="hslide" data-ko="차원 CHAONE · 시술실" data-en="Aesthetic · Commercial">
-        <picture>
-          <source media="(max-width:860px)" srcset="img/work/hero-08-beds-m.jpg">
-          <img src="img/work/hero-08-beds.jpg" alt="베드와 기기, 카트를 나란히 배치한 시술실" width="914" height="514" loading="lazy" decoding="async">
-        </picture>
-      </figure>
-    </div>
+  <!-- ── 01 브랜드 히어로 (사진 없이 아이보리·차콜·브론즈) ── -->
+  <section class="brand-hero" id="hero">
+    <svg class="bh-water" aria-hidden="true" viewBox="0 0 44 84"><use href="#sym-seoldam"/></svg>
+    <div class="wrap bh-wrap">
+      <p class="bh-eyebrow">Space design studio · Cheonan · Asan</p>
 
-    <div class="hero-inner wrap">
-      <p class="hero-eyebrow">Space design studio · Cheonan · Asan</p>
-      <h1 class="hero-title">
-        <span class="ln"><span>작은 변화로,</span></span>
-        <span class="ln"><span>공간을 바꾸는 시작.</span></span>
-      </h1>
-      <p class="hero-lead">천안·아산의 주방과 수납을 직접 만듭니다. 상담부터 시공까지 한 사람이 맡습니다.</p>
-      <div class="hero-cta">
-        <a class="btn paper" href="#work">시공 사례 보기</a>
-        <button class="btn ghost-l" type="button" data-open-consult>상담 신청</button>
+      <div class="bh-mark">
+        <svg class="bh-sym" aria-hidden="true" viewBox="0 0 44 84"><use href="#sym-seoldam"/></svg>
+        <span class="bh-word"><span class="kr">설 담</span><span class="en">SEOLDAM</span></span>
       </div>
-    </div>
 
-    <div class="hero-nav">
-      <button type="button" id="hero-prev" aria-label="이전 대표 사진">←</button>
-      <button type="button" id="hero-next" aria-label="다음 대표 사진">→</button>
-    </div>
+      <h1 class="bh-title"><span class="ln"><span>공간을 바꾸다</span></span></h1>
 
-    <div class="hero-foot wrap">
-      <div class="hero-left">
-        <div class="hero-dots" id="hero-dots" role="group" aria-label="대표 사진 선택"></div>
-        <div class="hero-cap cap-in" id="hero-cap">
-          <span class="hc-ko">음봉포스코3차 · 주방</span>
-          <span class="hc-en">Residence · Asan</span>
-        </div>
+      <p class="bh-slogan">Change your space.<br>Change your life.</p>
+      <p class="bh-lead">천안·아산의 주방과 수납, 도어, 상가까지.<br>상담부터 시공까지 한 사람이 맡아 마감합니다.</p>
+
+      <div class="bh-cta">
+        <a class="btn solid" href="#work">시공 사례 보기</a>
+        <a class="btn ghost" href="#contact">상담하기</a>
+        <a class="bh-ext" href="https://www.instagram.com/reel/Db1x3kUBO5B/" target="_blank" rel="noopener">찾아오시는 길 <em aria-hidden="true">↗</em></a>
       </div>
-      <p class="hero-idx"><b id="hero-idx">01</b> / <span id="hero-max">08</span></p>
-      <p class="hero-hint"><i aria-hidden="true"></i>Scroll</p>
+
+      <p class="bh-tel"><span>전화 상담</span> <a href="tel:01049008923">010-4900-8923</a></p>
     </div>
+    <a class="bh-scroll" href="#work"><span class="bh-scroll-l" aria-hidden="true"></span>Scroll</a>
   </section>
 
-  <div class="strip">
-    <div class="wrap inner">
-      <div class="item"><p class="k">Fabrication</p><p class="v">직접 제작·시공 — 도면부터 마감까지</p></div>
-      <div class="item"><p class="k">Focus</p><p class="v">주방·싱크대 중심 교체·리모델링</p></div>
-      <div class="item"><p class="k">Area</p><p class="v">천안·아산 · 경기·충남·충북 일정 협의</p></div>
-      <div class="item"><p class="k">Aftercare</p><p class="v">준공 후 2년 무상 A/S</p></div>
-    </div>
-  </div>
-
-  <!-- ── 시공 사례 (프로젝트 단위 에디토리얼) ─────────────── -->
+  <!-- ── 02 시공 사례 (날짜별 카드) ───────────────────────── -->
   <section class="work" id="work" data-sec="Work">
     <div class="wrap sec-head">
       <div>
         <p class="sec-label"><span class="num">01</span><span class="bar"></span>Selected Work</p>
         <h2 class="sec-title rv-line" data-rv>
           <span class="ln"><span>시공 사례</span></span>
-          <span class="ln sec-title-sub"><span>Two completed spaces, one at a time.</span></span>
+          <span class="ln sec-title-sub"><span>Two spaces, finished by one hand.</span></span>
         </h2>
       </div>
-      <p class="sec-desc rv" data-rv>완공한 두 현장을 대표 컷 20장으로 담았습니다. 현관에서 복도·거실·주방·욕실까지 집을 둘러보는 순서로 놓았고, 현장 이름을 누르면 그 현장의 사진을 넘겨 볼 수 있습니다.</p>
+      <p class="sec-desc rv" data-rv>완공한 두 현장을 대표 컷 20장으로 담았습니다. 카드를 누르면 그 현장의 사진을 좌우로 넘겨 볼 수 있습니다.</p>
     </div>
 
-    <!-- 01 음봉포스코3차 -->
-    <article class="proj-ed" id="p-eumbong">
-      <div class="wrap pe-grid">
-        <div class="pe-copy rv" data-rv>
-          <p class="pe-num">01</p>
-          <h3 class="pe-name">음봉포스코3차</h3>
-          <p class="pe-en">Eumbong Posco 3rd</p>
-          <p class="pe-scope">주방·수납·도어·욕실 · 토탈</p>
-          <p class="pe-desc">주방과 수납, 도어, 욕실까지 한 번에 맞춘 아파트 토탈 시공입니다. 화이트 상부장과 우드 하부장을 맞추고, 복도와 거실 벽을 같은 우드 결로 이어 붙였습니다.</p>
-          <p class="pe-meta">아산 음봉 · 2026. 11</p>
-          <button class="case-link" type="button" data-open-project="eumbong">현장 사진 전체 보기 <span aria-hidden="true">→</span></button>
-        </div>
-        <figure class="pe-lead rv-img" data-rv>
-          <a class="ph-link" href="portfolio.html#eumbong" data-open-project="eumbong" aria-label="음봉포스코3차 아일랜드를 세운 주방 사진 보기" data-cut="아일랜드를 세운 주방"><div class="ph"><span class="ph-p" data-parallax="0.045"><img src="img/work/card-eumbong-07-island.jpg" alt="우드 하부장과 화이트 상부장, 아일랜드를 세운 주방 전경" width="1280" height="1600" loading="lazy" decoding="async"></span></div></a>
-          <figcaption>주방 아일랜드 — 화이트 상부장과 우드 하부장, 아일랜드까지 한 톤으로.</figcaption>
-        </figure>
-      </div>
+    <div class="wrap sites">
+      <article class="site rv" data-rv>
+        <a class="site-link" href="portfolio.html#chawon" data-open-project="chawon" aria-label="차원 CHAONE 사진 9컷 보기">
+          <span class="site-ph"><img src="img/work/hero-02-reception.jpg" alt="CHAONE 사인과 핑크 톤 카운터로 마감한 차원 CHAONE 리셉션" width="1600" height="900" loading="lazy" decoding="async"></span>
+          <span class="site-body">
+            <span class="site-k">2026. 12 <em>상가·에스테틱</em></span>
+            <span class="site-n">차원 CHAONE</span>
+            <span class="site-d">인디 핑크 톤으로 벽과 기둥을 통일한 에스테틱 상가입니다. 아치 기둥으로 리셉션과 시술 공간을 나누고, 간접조명으로 빛을 정리했습니다.</span>
+            <span class="site-f"><b>리셉션·상담·시술 · 에스테틱</b><span>사진 9컷 보기 <i aria-hidden="true">→</i></span></span>
+          </span>
+        </a>
+      </article>
 
-      <div class="wrap pe-sub">
-        <figure class="rv-img" data-rv>
-          <a class="ph-link" href="portfolio.html#eumbong" data-open-project="eumbong" aria-label="음봉포스코3차 거실 사진 보기" data-cut="거실과 주방이 이어진 전경"><div class="ph"><img src="img/work/card-eumbong-05-living.jpg" alt="우드 월과 천장 간접조명, 실링팬이 있는 거실에서 주방까지 보이는 전경" width="1200" height="1600" loading="lazy" decoding="async"></div></a>
-          <figcaption><b>거실</b>우드 월과 천장 간접조명</figcaption>
-        </figure>
-        <figure class="rv-img" data-rv style="--d:.08s">
-          <a class="ph-link" href="portfolio.html#eumbong" data-open-project="eumbong" aria-label="음봉포스코3차 복도 사진 보기" data-cut="복도 끝 우드 도어"><div class="ph"><img src="img/work/card-eumbong-03-hall.jpg" alt="다운라이트를 한 줄로 세운 복도와 끝의 우드 도어" width="1200" height="1600" loading="lazy" decoding="async"></div></a>
-          <figcaption><b>복도</b>끝의 우드 도어까지 같은 결</figcaption>
-        </figure>
-        <figure class="rv-img" data-rv style="--d:.16s">
-          <a class="ph-link" href="portfolio.html#eumbong" data-open-project="eumbong" aria-label="음봉포스코3차 욕실 사진 보기" data-cut="세면과 욕조 욕실"><div class="ph"><img src="img/work/card-eumbong-10-bath.jpg" alt="거울장과 벽걸이 세면기, 욕조를 한 벽에 모은 욕실" width="1200" height="1600" loading="lazy" decoding="async"></div></a>
-          <figcaption><b>욕실</b>세면과 욕조를 한 벽에</figcaption>
-        </figure>
-        <figure class="rv-img" data-rv style="--d:.24s">
-          <a class="ph-link" href="portfolio.html#eumbong" data-open-project="eumbong" aria-label="음봉포스코3차 현관 사진 보기" data-cut="현관 수납과 상판"><div class="ph"><img src="img/work/card-eumbong-01-entry.jpg" alt="열린 선반과 돌 상판, 미닫이 수납장으로 마감한 현관 수납" width="1200" height="1600" loading="lazy" decoding="async"></div></a>
-          <figcaption><b>현관</b>열린 선반과 돌 상판</figcaption>
-        </figure>
-      </div>
-    </article>
-
-    <!-- 02 차원 CHAONE -->
-    <article class="proj-ed" id="p-chawon">
-      <div class="wrap pe-grid rev">
-        <div class="pe-copy rv" data-rv>
-          <p class="pe-num">02</p>
-          <h3 class="pe-name">차원 CHAONE</h3>
-          <p class="pe-en">Chawon · CHAONE</p>
-          <p class="pe-scope">리셉션·상담·시술 · 에스테틱</p>
-          <p class="pe-desc">인디 핑크 톤으로 벽과 기둥을 통일한 에스테틱 상가입니다. 아치 기둥으로 리셉션과 시술 공간을 나누고, 간접조명으로 빛을 정리했습니다.</p>
-          <p class="pe-meta">상가 · 에스테틱 · 2026. 12</p>
-          <button class="case-link" type="button" data-open-project="chawon">현장 사진 전체 보기 <span aria-hidden="true">→</span></button>
-        </div>
-        <figure class="pe-lead rv-img" data-rv>
-          <a class="ph-link" href="portfolio.html#chawon" data-open-project="chawon" aria-label="차원 CHAONE 아치 컬럼 사진 보기" data-cut="아치 컬럼"><div class="ph"><span class="ph-p" data-parallax="0.045"><img src="img/work/card-chawon-02-arch.jpg" alt="아치 형태로 세운 둥근 기둥과 기둥 위 간접조명" width="980" height="1225" loading="lazy" decoding="async"></span></div></a>
-          <figcaption>아치 컬럼 — 둥근 기둥 다섯을 세우고 위에서 빛을 떨어뜨렸습니다.</figcaption>
-        </figure>
-      </div>
-
-      <div class="wrap pe-sub">
-        <figure class="rv-img" data-rv>
-          <a class="ph-link" href="portfolio.html#chawon" data-open-project="chawon" aria-label="차원 CHAONE 리셉션 사진 보기" data-cut="리셉션 카운터"><div class="ph"><img src="img/work/card-chawon-01-reception.jpg" alt="CHAONE 사인과 핑크 톤 카운터로 마감한 리셉션" width="918" height="1224" loading="lazy" decoding="async"></div></a>
-          <figcaption><b>리셉션</b>곡면 카운터와 CHAONE 사인</figcaption>
-        </figure>
-        <figure class="rv-img" data-rv style="--d:.08s">
-          <a class="ph-link" href="portfolio.html#chawon" data-open-project="chawon" aria-label="차원 CHAONE 사인 월 사진 보기" data-cut="CHAONE 사인 월"><div class="ph"><img src="img/work/card-chawon-03-signwall.jpg" alt="곡면 벽에 붙인 CHAONE 사인" width="1046" height="1395" loading="lazy" decoding="async"></div></a>
-          <figcaption><b>사인 월</b>곡면 벽의 곡률에 맞춰</figcaption>
-        </figure>
-        <figure class="rv-img" data-rv style="--d:.16s">
-          <a class="ph-link" href="portfolio.html#chawon" data-open-project="chawon" aria-label="차원 CHAONE 시술실 사진 보기" data-cut="시술실"><div class="ph"><img src="img/work/card-chawon-08-beds.jpg" alt="베드와 기기, 카트를 나란히 배치한 시술실" width="914" height="1219" loading="lazy" decoding="async"></div></a>
-          <figcaption><b>시술실</b>베드와 기기 자리를 미리 비워</figcaption>
-        </figure>
-        <figure class="rv-img" data-rv style="--d:.24s">
-          <a class="ph-link" href="portfolio.html#chawon" data-open-project="chawon" aria-label="차원 CHAONE 상담실 사진 보기" data-cut="곡면 벽 상담실"><div class="ph"><img src="img/work/card-chawon-05-consult.jpg" alt="곡면 벽과 가로로 긴 창으로 마감한 상담실" width="932" height="1243" loading="lazy" decoding="async"></div></a>
-          <figcaption><b>상담실</b>곡면 벽과 가로로 긴 창</figcaption>
-        </figure>
-      </div>
-    </article>
+      <article class="site rv" data-rv>
+        <a class="site-link" href="portfolio.html#eumbong" data-open-project="eumbong" aria-label="음봉포스코3차 사진 11컷 보기">
+          <span class="site-ph"><img src="img/work/hero-01-island.jpg" alt="화이트 상부장과 우드 하부장, 아일랜드로 마감한 음봉포스코3차 주방" width="1600" height="900" loading="lazy" decoding="async"></span>
+          <span class="site-body">
+            <span class="site-k">2026. 11 <em>주거·주방</em></span>
+            <span class="site-n">음봉포스코3차</span>
+            <span class="site-d">주방과 수납, 도어, 욕실까지 한 번에 맞춘 아파트 토탈 시공입니다. 화이트 상부장과 우드 하부장을 맞추고, 복도와 거실 벽을 같은 우드 결로 이어 붙였습니다.</span>
+            <span class="site-f"><b>주방·수납·도어·욕실 · 토탈</b><span>사진 11컷 보기 <i aria-hidden="true">→</i></span></span>
+          </span>
+        </a>
+      </article>
+    </div>
 
     <div class="wrap work-more rv" data-rv>
       <p>현장별 사진과 자재 설명은 시공 사례 페이지에서 이어집니다.</p>
@@ -1060,11 +1065,10 @@
     </div>
   </section>
 
-  <!-- ── 현장 필름 ──────────────────────────────────────── -->
-  <section class="film" id="film" data-sec="Film">
+  <section class="film" id="film">
     <div class="wrap film-grid">
       <div class="film-copy rv-line" data-rv>
-        <p class="sec-label"><span class="num">02</span><span class="bar"></span>Field Film</p>
+        <p class="sec-label"><span class="bar"></span>Field Film</p>
         <h3><span class="ln"><span>음봉포스코3차</span></span><span class="ln"><span>현장 투어</span></span></h3>
         <p>주방에서 복도, 거실까지 이어지는 동선을 21초로 담았습니다.</p>
         <p class="film-meta">Eumbong Posco 3rd · 00:21</p>
@@ -1083,50 +1087,46 @@
     </div>
   </section>
 
-  <!-- ── 한 줄 선언 ─────────────────────────────────────── -->
-  <section class="manifesto" id="approach" data-sec="Approach">
+  <!-- ── 03 설담 아이덴티티 · 자재 기준 ───────────────────── -->
+  <section class="identity" id="standard" data-sec="Standard">
     <div class="wrap">
-      <p class="sec-label light"><span class="num">03</span><span class="bar"></span>Approach</p>
-      <blockquote class="rv-line" data-rv>
-        <span class="ln"><span>상담·실측·설계·제작·시공,</span></span>
-        <span class="ln"><span><em>한 사람이</em> 맡습니다.</span></span>
-      </blockquote>
-      <div class="mf-foot rv" data-rv>
-        <p>작은 변화로, 공간을 바꾸는 시작.<br>천안·아산의 주방과 수납을 직접 만듭니다.</p>
-        <cite>Seoldam · Space Director Hyunwoo Seol</cite>
+      <p class="sec-label light"><span class="num">02</span><span class="bar"></span>Standard</p>
+
+      <div class="id-grid">
+        <div class="id-copy">
+          <h2 class="rv-line" data-rv>
+            <span class="ln"><span>상담·실측·설계·제작·시공,</span></span>
+            <span class="ln"><span><em>한 사람이</em> 맡습니다.</span></span>
+          </h2>
+          <p class="rv" data-rv>작은 변화로, 공간을 바꾸는 시작. 천안·아산의 주방과 수납을 직접 만듭니다. 도면부터 마감까지 한 사람이 맡아, 상담에서 정한 것이 현장에 그대로 남습니다.</p>
+          <p class="id-cite rv" data-rv>Seoldam · Space Director Hyunwoo Seol</p>
+        </div>
+
+        <div class="id-rows">
+          <div class="irow rv" data-rv>
+            <p class="k">Material</p>
+            <p class="v">E0 · Super E0<small>블룸·헤티히·헤펠레 하드웨어, 국내 시판 정품 자재만 씁니다</small></p>
+          </div>
+          <div class="irow rv" data-rv style="--d:.06s">
+            <p class="k">Aftercare</p>
+            <p class="v">무상 A/S 2년<small>준공 후 2년 동안 직접 방문해 점검합니다</small></p>
+          </div>
+          <div class="irow rv" data-rv style="--d:.12s">
+            <p class="k">Area</p>
+            <p class="v">천안 · 아산<small>경기·충남·충북은 일정 협의</small></p>
+          </div>
+          <div class="irow rv" data-rv style="--d:.18s">
+            <p class="k">Process</p>
+            <p class="v">상담 → 실측 → 설계 → 제작 → 시공 → A/S</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ── 기준 ───────────────────────────────────────────── -->
-  <section class="facts" id="standard" data-sec="Standard">
-    <div class="wrap">
-      <p class="sec-label"><span class="num">04</span><span class="bar"></span>Standard</p>
-      <div class="frows">
-        <div class="frow rv" data-rv>
-          <p class="k">자재 기준</p>
-          <p class="v">E0·SE0 · 블룸·헤티히·백조</p>
-        </div>
-        <div class="frow rv" data-rv style="--d:.06s">
-          <p class="k">무상 A/S</p>
-          <p class="v">준공 후 2년</p>
-        </div>
-        <div class="frow rv" data-rv style="--d:.12s">
-          <p class="k">시공 지역</p>
-          <p class="v">천안·아산 · 경기·충남·충북 일정 협의</p>
-        </div>
-        <div class="frow rv" data-rv style="--d:.18s">
-          <p class="k">공정</p>
-          <p class="v">상담 → 실측 → 설계 → 제작 → 시공 → A/S</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── 상담 문의 ──────────────────────────────────────── -->
   <section class="contact" id="contact" data-sec="Contact">
     <div class="wrap">
-      <p class="sec-label"><span class="num">05</span><span class="bar"></span>Contact</p>
+      <p class="sec-label"><span class="num">03</span><span class="bar"></span>Contact</p>
       <h2 class="rv-line" data-rv><span class="ln"><span>상담 문의</span></span></h2>
 
       <p class="sent-note" id="sent-note" hidden><b>상담 신청이 접수되었습니다.</b> 확인 후 설담이 직접 연락드립니다. 급하시면 010-4900-8923으로 전화 주세요.</p>
@@ -1152,6 +1152,10 @@
         <div class="row">
           <p class="k">Instagram</p>
           <p class="v"><a href="https://instagram.com/seoldam_home" target="_blank" rel="noopener">@seoldam_home</a><small>현장 사진과 작업 기록</small></p>
+        </div>
+        <div class="row">
+          <p class="k">Threads</p>
+          <p class="v"><a href="https://www.threads.com/@seoldam_home" target="_blank" rel="noopener">@seoldam_home</a><small>현장 사진과 작업 기록</small></p>
         </div>
         <div class="row">
           <p class="k">Studio</p>
@@ -1344,21 +1348,6 @@
         <div class="cap"><span class="k">Vanity <b>욕실</b></span><h3>세면과 거울장</h3><p class="meta">음봉포스코3차 · 2026. 11</p></div>
       </button>
 
-
-      <button class="slide" type="button"
-        data-title="음봉포스코3차 현장 투어" data-cat="영상" data-en="Film" data-group="film" data-project="eumbong"
-        data-meta="음봉포스코3차 · 21초"
-        data-img="img/work/tour-poster.jpg" data-alt="주방에서 복도와 거실로 이어지는 현장 투어 영상"
-        data-video="img/work/tour.mp4" data-poster="img/work/tour-poster.jpg"
-        data-points="주방에서 복도, 거실까지 이어지는 동선|무음 재생 · 21초">
-        <div class="ph"><img src="img/work/tour-poster.jpg" alt="주방에서 복도와 거실로 이어지는 현장 투어 영상" loading="lazy" decoding="async" width="1080" height="1920"><span class="pl" aria-hidden="true">▶</span></div>
-        <div class="cap">
-          <span class="k">Film <b>영상</b></span>
-          <h3>음봉포스코3차 현장 투어</h3>
-          <p class="meta">음봉포스코3차 · 21초</p>
-        </div>
-      </button>
-
     </div>
   </div>
 
@@ -1366,7 +1355,7 @@
 
     <div class="proj" data-id="eumbong" data-name="음봉포스코3차" data-en="Eumbong Posco 3rd"
          data-kind="주거" data-kind-label="주거·주방" data-scope="주방·수납·도어·욕실 · 토탈"
-         data-meta="음봉포스코3차 · 2026. 11" data-cover="img/work/eumbong-07-island.jpg"
+         data-meta="음봉포스코3차 · 2026. 11" data-date="2026. 11" data-cover="img/work/eumbong-07-island.jpg"
          data-alt="화이트 상부장과 우드 하부장, 아일랜드로 마감한 음봉포스코3차 주방"
          data-summary="주방과 수납, 도어, 욕실까지 한 번에 맞춘 아파트 토탈 시공입니다. 화이트 상부장과 우드 하부장을 맞추고, 복도와 거실 벽을 같은 우드 결로 이어 붙였습니다.">
       <span data-cut data-cat="입구" data-title="현관 수납과 상판" data-img="img/work/eumbong-01-entry.jpg" data-alt="열린 선반과 돌 상판, 미닫이 수납장으로 마감한 현관 수납" data-points="현관에서 바로 쓰는 열린 선반과 서랍 수납|상판을 돌로 마감해 물건을 바로 놓을 수 있게|수납장 하부를 띄워 바닥과 나눈 그림자선"></span>
@@ -1380,13 +1369,11 @@
       <span data-cut data-cat="주방·싱크대" data-title="주방에서 복도로" data-img="img/work/eumbong-09-kitchen-passage.jpg" data-alt="양쪽 우드 카운터 사이로 난 주방 동선과 끝의 유리도어" data-points="양쪽 카운터 사이로 난 주방 동선|끝 유리도어로 빛을 들이는 구성|하부장 아래로 이어 붙인 바닥 조명선"></span>
       <span data-cut data-cat="욕실" data-title="세면과 욕조 욕실" data-img="img/work/eumbong-10-bath.jpg" data-alt="거울장과 벽걸이 세면기, 욕조를 한 벽에 모은 욕실" data-points="세면·욕조를 한 벽에 모은 구성|타일 줄눈을 세로로 맞춘 정렬|거울 뒤 간접조명으로 만든 은은한 빛"></span>
       <span data-cut data-cat="욕실" data-title="세면과 거울장" data-img="img/work/eumbong-11-vanity.jpg" data-alt="거울장과 벽걸이 세면기, 양변기를 한 벽에 모은 욕실" data-points="거울장을 벽에 붙여 상판을 비운 세면 자리|벽걸이 세면기와 양변기를 한 벽에|타일 줄눈에 맞춰 정렬한 기기 중심"></span>
-
-        <span data-cut data-cat="영상" data-title="현장 투어 (21초)" data-img="img/work/tour-poster.jpg" data-alt="주방에서 복도와 거실로 이어지는 현장 투어 영상" data-video="img/work/tour.mp4" data-poster="img/work/tour-poster.jpg" data-points="주방에서 복도, 거실까지 이어지는 동선|무음 재생 · 21초"></span>
     </div>
 
     <div class="proj" data-id="chawon" data-name="차원 CHAONE" data-en="Chawon · CHAONE"
          data-kind="상가" data-kind-label="상가·에스테틱" data-scope="리셉션·상담·시술 · 에스테틱"
-         data-meta="차원 CHAONE · 2026. 12" data-cover="img/work/chawon-01-reception.jpg"
+         data-meta="차원 CHAONE · 2026. 12" data-date="2026. 12" data-cover="img/work/chawon-01-reception.jpg"
          data-alt="CHAONE 사인과 핑크 톤 카운터로 마감한 차원 CHAONE 리셉션"
          data-summary="인디 핑크 톤으로 벽과 기둥을 통일한 에스테틱 상가입니다. 아치 기둥으로 리셉션과 시술 공간을 나누고, 간접조명으로 빛을 정리했습니다.">
       <span data-cut data-cat="리셉션" data-title="리셉션 카운터" data-img="img/work/chawon-01-reception.jpg" data-alt="CHAONE 사인과 핑크 톤 카운터로 마감한 리셉션" data-points="벽에 붙인 CHAONE 사인과 리셉션 카운터|기둥과 카운터를 같은 핑크 톤으로 통일|카운터 아래 간접조명으로 띄운 바닥선"></span>
@@ -1776,6 +1763,7 @@
       kindLabel: p.dataset.kindLabel || p.dataset.kind || '',
       scope: p.dataset.scope || '',
       meta: p.dataset.meta || '',
+      date: p.dataset.date || '',
       cover: p.dataset.cover || '',
       alt: p.dataset.alt || '',
       summary: p.dataset.summary || '',
@@ -1984,7 +1972,7 @@
     nm.textContent = p.name;
     var sub = document.createElement('span');
     sub.className = 'sub';
-    sub.textContent = p.meta;
+    sub.textContent = (p.date || p.meta) + (p.kindLabel ? ' · ' + p.kindLabel : '');
     kv.appendChild(nm);
     kv.appendChild(sub);
     ph.appendChild(kv);
@@ -2290,7 +2278,7 @@
 
   /* ── 포트폴리오 페이지: 헤더 상태 ─────────────────────── */
   safe(function(){
-    if (!document.querySelector('.hero')) document.body.classList.add('no-hero');
+    if (!document.querySelector('.hero') && !document.querySelector('.brand-hero')) document.body.classList.add('no-hero');
   });
 
 })();
