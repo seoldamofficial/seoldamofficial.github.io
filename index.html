@@ -285,7 +285,7 @@
   }
   .hero-title{
     font-family:var(--serif);font-weight:200;font-size:clamp(33px,6.4vw,80px);line-height:1.18;
-    letter-spacing:.01em;max-width:15em;text-wrap:balance;
+    letter-spacing:.01em;max-width:15em;text-wrap:balance;text-shadow:0 2px 34px rgba(22,18,14,.35);
   }
   .hero-title .ln{margin-bottom:.04em}
   .hero-title .ln > span{
@@ -1441,11 +1441,18 @@
   var moved = 0;
 
   /* ── 오프닝 ───────────────────────────────────────────── */
+  function jumpToHash(){
+    if (!location.hash) return;
+    var t = document.getElementById(location.hash.slice(1));
+    if (!t) return;
+    var y = t.getBoundingClientRect().top + window.pageYOffset - 72;
+    try { window.scrollTo({ top: y, behavior: 'auto' }); } catch (err) { window.scrollTo(0, y); }
+  }
   safe(function(){
     var intro = el('intro');
-    if (!intro || reduce){ if (intro) intro.parentNode.removeChild(intro); return; }
+    if (!intro || reduce){ if (intro) intro.parentNode.removeChild(intro); setTimeout(jumpToHash, 60); return; }
     document.body.classList.add('intro-lock');
-    setTimeout(function(){ document.body.classList.remove('intro-lock'); }, 1320);
+    setTimeout(function(){ document.body.classList.remove('intro-lock'); jumpToHash(); }, 1320);
     setTimeout(function(){
       document.body.classList.remove('intro-lock');
       if (intro.parentNode) intro.parentNode.removeChild(intro);
