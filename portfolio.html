@@ -1430,7 +1430,7 @@
     projects.forEach(function(p){
       if (pfActive !== 'all' && p.kind !== pfActive) return;
       shown++;
-      pfGrid.appendChild(pfCard(p, shown));
+      pfGrid.appendChild(pfCard(p, projects.indexOf(p) + 1));
     });
     if (pfEmpty) pfEmpty.hidden = shown > 0;
   }
