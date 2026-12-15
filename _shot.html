@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shot view</title>
+<style>
+  html,body{margin:0;background:#7a7a7a;height:100%;overflow:hidden}
+  #f{display:block;border:0;background:#F6F2EA}
+</style>
+</head>
+<body>
+<iframe id="f" title="capture" src="index.html"></iframe>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get('w') || '1440', 10);
+  var h = parseInt(q.get('h') || '900', 10);
+  var y = parseInt(q.get('y') || '0', 10);
+  var sel = q.get('sel');
+  var freeze = q.get('freeze') === '1';
+  var f = document.getElementById('f');
+  f.style.width = w + 'px';
+  f.style.height = h + 'px';
+
+  f.addEventListener('load', function(){
+    var d = f.contentDocument, win = f.contentWindow;
+    if (!d) return;
+
+    if (freeze){
+      var st = d.createElement('style');
+      st.textContent = [
+        '.intro{animation:none!important;clip-path:inset(0 0 0 0)!important;visibility:visible!important;opacity:1!important}',
+        '.intro-lockup{animation:none!important;opacity:1!important;transform:none!important}',
+        '.intro-sym{animation:none!important;stroke-dashoffset:0!important}',
+        '.intro-kr{animation:none!important;opacity:1!important;transform:none!important;letter-spacing:.6em!important}',
+        '.intro-en{animation:none!important;opacity:1!important;transform:none!important;letter-spacing:.62em!important}'
+      ].join('\n');
+      d.head.appendChild(st);
+      d.body.classList.remove('intro-lock');
+      var keep = function(){
+        if (d.getElementById('intro')) return;
+        var el = d.createElement('div');
+        el.className = 'intro';
+        el.id = 'intro';
+        el.setAttribute('aria-hidden', 'true');
+        el.innerHTML = '<div class="intro-lockup">'
+          + '<svg class="intro-sym" viewBox="0 0 44 84" aria-hidden="true"><use href="#sym-seoldam"/></svg>'
+          + '<span class="intro-kr">설 담</span><span class="intro-en">SEOLDAM</span></div>';
+        d.body.appendChild(el);
+      };
+      keep();
+      setInterval(keep, 150);
+    }
+
+    var go = function(){
+      if (sel){
+        var t = d.querySelector(sel);
+        if (t) win.scrollTo(0, t.getBoundingClientRect().top + win.pageYOffset + y);
+        else win.scrollTo(0, y);
+      } else if (y){ win.scrollTo(0, y); }
+      document.documentElement.setAttribute('data-ready', '1');
+    };
+    setTimeout(go, 60);
+    setTimeout(go, 400);
+  });
+})();
+</script>
+</body>
+</html>
