@@ -32,6 +32,16 @@
         if (fr) { fr.dispatchEvent(new MouseEvent('mouseenter', { bubbles: false })); }
       }, 1400);
     }
+    var hn = parseInt(q.get('hero'), 10);
+    if (!isNaN(hn) && d.querySelectorAll('#hero-frame .hs')[hn]) {
+      var ims = d.querySelectorAll('#hero-frame .hs');
+      Array.prototype.forEach.call(ims, function(im, k){
+        im.style.transition = 'none';
+        im.style.opacity = (k === hn ? '1' : '0');
+      });
+      var tg = d.getElementById('hero-tag');
+      if (tg) { tg.textContent = ims[hn].dataset.tag || ''; }
+    }
   });
   f.src = p;
 })();
