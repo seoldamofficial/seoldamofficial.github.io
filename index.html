@@ -280,7 +280,7 @@
   }
   .hero-eyebrow{
     font-family:var(--latin);font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;
-    color:rgba(246,242,234,.78);margin:0 0 clamp(16px,2.6vw,26px);
+    color:rgba(246,242,234,.94);margin:0 0 clamp(16px,2.6vw,26px);text-shadow:0 1px 18px rgba(22,18,14,.45);
     opacity:0;animation:fadeUp .9s var(--ease) 1.12s forwards;
   }
   .hero-title{
@@ -724,8 +724,10 @@
     opacity:0;pointer-events:none;transition:opacity .5s var(--ease);
   }
   body.past-hero .pager{opacity:1;pointer-events:auto}
-  .pager a{display:flex;align-items:center;gap:10px;flex-direction:row-reverse;font-family:var(--latin);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#fff;mix-blend-mode:difference;opacity:.6;transition:opacity .3s,color .3s}
-  .pager a .pl{display:block;width:12px;height:1px;background:currentColor;transition:width .4s var(--ease)}
+  .pager a{position:relative;display:flex;align-items:center;gap:10px;flex-direction:row-reverse;font-family:var(--latin);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#fff;mix-blend-mode:difference;opacity:.6;transition:opacity .3s,color .3s}
+  .pager a .pt{position:absolute;right:100%;margin-right:12px;white-space:nowrap;opacity:0;transform:translateX(6px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+  .pager a:hover .pt,.pager a[aria-current="true"] .pt{opacity:1;transform:none}
+  .pager a .pl{display:block;width:18px;height:1px;background:currentColor;transition:width .4s var(--ease)}
   .pager a:hover{opacity:1}
   .pager a[aria-current="true"]{opacity:1}
   .pager a[aria-current="true"] .pl{width:34px}
@@ -989,7 +991,7 @@
   </section>
 
   <!-- ── 현장 필름 ──────────────────────────────────────── -->
-  <section class="film" data-sec="Film">
+  <section class="film" id="film" data-sec="Film">
     <div class="wrap film-grid">
       <div class="film-copy rv-line" data-rv>
         <p class="sec-label"><span class="num">02</span><span class="bar"></span>Field Film</p>
@@ -2016,6 +2018,7 @@
         a.dataset.target = s.id;
         a.innerHTML = '<span class="pl"></span><span class="pt"></span>';
         a.querySelector('.pt').textContent = s.dataset.sec;
+        a.setAttribute('aria-label', s.dataset.sec + ' 섹션으로');
         pager.appendChild(a);
       });
     } else if (pager){
