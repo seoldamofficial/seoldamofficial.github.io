@@ -463,7 +463,8 @@
   .film-meta{max-width:none;margin-top:20px;font-family:var(--latin);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone)}
   .film-frame{position:relative;margin:0;justify-self:end;width:100%;max-width:400px}
   .film-frame .ph{aspect-ratio:9/16;background:var(--night);border-color:var(--hair-strong)}
-  .film-frame video{width:100%;height:100%;object-fit:cover;display:block}
+  .film-frame video,.film-frame .ph > img{width:100%;height:100%;object-fit:cover;display:block}
+  .film-still{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;font-family:var(--latin);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(246,242,234,.82);background:linear-gradient(0deg,rgba(22,18,14,.62),rgba(22,18,14,0));line-height:1.6}
   .film-play{
     position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
     background:linear-gradient(0deg,rgba(22,18,14,.34),rgba(22,18,14,.18));color:#fff;
@@ -996,10 +997,10 @@
       <div class="film-copy rv-line" data-rv>
         <p class="sec-label"><span class="num">02</span><span class="bar"></span>Field Film</p>
         <h3><span class="ln"><span>음봉포스코3차</span></span><span class="ln"><span>현장 투어</span></span></h3>
-        <p>주방에서 복도, 거실까지 이어지는 동선을 21초로 담았습니다. 소리 없이 재생됩니다.</p>
-        <p class="film-meta">Eumbong Posco 3rd · 00:21 · Silent</p>
+        <p>주방에서 복도, 거실까지 이어지는 동선을 21초로 담았습니다.</p>
+        <p class="film-meta">Eumbong Posco 3rd · 00:21</p>
       </div>
-      <figure class="film-frame rv-img" data-rv data-cursor="view">
+      <figure class="film-frame rv-img" data-rv>
         <div class="ph">
           <video id="film-video" poster="img/work/tour-poster.jpg" preload="none" playsinline muted loop>
             <source src="img/work/tour.mp4" type="video/mp4">
