@@ -3584,7 +3584,7 @@
     var pics = stills ? all('picture', stills) : [];
     var N = pics.length;
     var EVERY = 1800;                       /* 컷 하나 = 1.8초 (build-hero-reel.py 의 STEP 과 같은 박자) */
-    var mob = window.matchMedia('(max-width:760px)').matches;
+    var mob = window.matchMedia('(max-width:760px), (max-width:1024px) and (orientation:portrait)').matches;  /* r24: 세로 태블릿도 9:16 파일로 (16:9 파일을 세로 화면에 채우면 좌우가 42%만 남는다) */
     var src = mob ? v.dataset.mobile : v.dataset.desktop;
 
     function picImg(i){ var p = pics[((i % N) + N) % N]; return p ? p.querySelector('img') : null; }
@@ -3627,6 +3627,9 @@
       videoOn = true;
       if (media) media.classList.add('is-video'); else v.classList.add('on');
       if (sTimer){ clearInterval(sTimer); sTimer = null; }
+      /* r24: 영상이 화면을 맡은 뒤에는 숨은 스틸 8장의 켄번즈를 멈춘다 —
+         보이지 않는 레이어까지 매 프레임 그리면 첫 진입·스크롤이 무거워진다. */
+      if (stills) stills.classList.add('paused');
     }
 
     /* 영상이 재생을 시작하면 스틸은 영상 시계를 따라간다(같은 컷·같은 1.8초 박자).
@@ -3639,7 +3642,13 @@
       var vt = v.currentTime || 0;
       var vi = Math.floor(vt / per) % N;
       var local = vt % per;
-      if (vi !== si) setStill(vi);
+      /* r24: 아직 받아지지 않은 컷이면 바꾸지 않는다 — 스틸이 빈 채로(배경만) 한 박자 보이는
+         깜빡임을 막는다. 다음 60ms 폴에서 같은 컷을 넘기고, 그때부터 0.2초 뒤에 공개한다. */
+      if (vi !== si){
+        loadStill(vi);
+        if (!ready(vi)) return;
+        setStill(vi);
+      }
       if (local < 0.35 || local > per - 0.05) return;      /* 크로스페이드 구간은 피한다 */
       if (!ready(vi) || Date.now() - lastSwitch < 200) return;
       reveal();
@@ -3670,7 +3679,7 @@
        보이는 쪽이 프레임을 놓치고(덜컹) 배터리도 빨리 준다. */
     function setHeroOn(on){
       heroOn = on;
-      if (stills) stills.classList.toggle('paused', !on);   /* 켄번즈도 같이 멈춘다 */
+      if (stills) stills.classList.toggle('paused', !on || videoOn);   /* 켄번즈도 같이 멈춘다 (영상이 맡은 뒤엔 돌아와도 계속 멈춤) */
     }
     if ('IntersectionObserver' in window){
       var heroBox = v.closest('.fs-hero') || v;
