@@ -4052,29 +4052,39 @@
 
     var si = 0, sTimer = null, videoOn = false, heroOn = true, lastSwitch = Date.now();
 
-    /* 스틸 넘김 — 다음 장이 올 때까지는 이번 박자를 건너뛴다 (빈 화면이 보이지 않게) */
-    if (N > 1){
-      loadStill(1);
-      sTimer = setInterval(function(){
-        if (document.hidden || !heroOn || videoOn) return;   /* 안 보이면 넘기지도 않는다 */
-        var ni = (si + 1) % N;
-        loadStill(ni);
-        if (!ready(ni)) return;
-        loadStill(ni + 1);                                   /* 다음 장을 미리 받아 둔다 */
-        pics[si].classList.remove('on');
-        si = ni;
-        pics[si].classList.add('on');
-        lastSwitch = Date.now();
-      }, EVERY);
+    function setStill(k){
+      if (k === si) return;
+      pics[si].classList.remove('on');
+      si = k;
+      loadStill(si); loadStill(si + 1);
+      pics[si].classList.add('on');
+      lastSwitch = Date.now();
     }
 
-    /* 영상이 스틸과 '같은 컷'의 안정 구간에 있을 때만 한 번에 올린다 (겹침·점프 없음) */
+    /* 스틸 단독 넘김 — 영상이 아직 안 떴을 때(늦게 올 때·미니앱)만 돈다.
+       다음 장이 올 때까지는 이번 박자를 건너뛴다 (빈 화면이 보이지 않게). */
+    function stillTick(){
+      if (document.hidden || !heroOn || videoOn) return;
+      var ni = (si + 1) % N;
+      loadStill(ni);
+      if (!ready(ni)) return;
+      setStill(ni);
+    }
+    if (N > 1){
+      loadStill(1);
+      sTimer = setInterval(stillTick, EVERY);
+    }
+
     function reveal(){
       if (videoOn) return;
       videoOn = true;
       if (media) media.classList.add('is-video'); else v.classList.add('on');
       if (sTimer){ clearInterval(sTimer); sTimer = null; }
     }
+
+    /* 영상이 재생을 시작하면 스틸은 영상 시계를 따라간다(같은 컷·같은 1.8초 박자).
+       두 박자가 어긋나 영원히 안 맞는 일이 없게, 스틸의 인덱스를 영상의 컷에 맞추고
+       영상이 그 컷의 안정 구간(크로스페이드 0.2초가 끝난 뒤)에 들어오면 한 번에 올린다. */
     function sync(){
       if (videoOn || document.hidden || v.paused || v.readyState < 2) return;
       if (!N){ reveal(); return; }
@@ -4082,12 +4092,12 @@
       var vt = v.currentTime || 0;
       var vi = Math.floor(vt / per) % N;
       var local = vt % per;
-      if (vi !== si) return;
+      if (vi !== si) setStill(vi);
       if (local < 0.35 || local > per - 0.05) return;      /* 크로스페이드 구간은 피한다 */
-      if (Date.now() - lastSwitch < 350) return;           /* 스틸이 막 바뀐 순간도 피한다 */
+      if (!ready(vi) || Date.now() - lastSwitch < 200) return;
       reveal();
     }
-    var syncTimer = setInterval(function(){ sync(); if (videoOn) clearInterval(syncTimer); }, 80);
+    var syncTimer = setInterval(function(){ sync(); if (videoOn) clearInterval(syncTimer); }, 60);
 
     if (src && v.getAttribute('src') !== src){
       v.setAttribute('src', src);
@@ -4102,7 +4112,11 @@
       });
     }
     kick();
-    v.addEventListener('playing', function(){ sync(); });
+    v.addEventListener('playing', function(){
+      /* 영상이 실제로 흐르기 시작하면 스틸 단독 타이머는 멈추고 영상 시계가 스틸을 이끈다 */
+      if (sTimer){ clearInterval(sTimer); sTimer = null; }
+      sync();
+    });
     v.addEventListener('loadeddata', kick);
 
     /* 화면 밖으로 나가면 멈춘다 — 아래 사진 카드·스틸과 동시에 두 편을 디코딩하면
