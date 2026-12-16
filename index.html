@@ -413,22 +413,33 @@
   .fs-media video,.fs-media .fs-still{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
   }
-  .fs-media video{object-position:50% 52%;opacity:0;transition:opacity 1.4s ease;z-index:2}
+  /* r22: 첫 화면은 1번 컷 스틸 한 장만 선명하게 뜬다. 영상은 숨은 채로 재생을 시작해
+     '스틸과 같은 컷'에 왔을 때 페이드 없이 한 번에 올라온다(.is-video) —
+     예전처럼 1.4초에 걸쳐 반투명하게 겹치거나, 로드가 늦을 때 다른 컷과 겹쳐 보이지 않는다. */
+  .fs-media video{object-position:50% 52%;opacity:0;transition:none;z-index:2}
   .fs-media video.on{opacity:1}
+  .fs-media.is-video video{opacity:1}
+  .fs-media.is-video .fs-stills{visibility:hidden}
   .fs-stills{position:absolute;inset:0;z-index:1}
-  .fs-stills picture{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
-  .fs-stills picture.on{opacity:1}
+  /* 전환은 0.2초로 짧게 — 두 장이 오래 겹쳐 흐릿해 보이지 않게 (영상의 크로스페이드와 같은 길이) */
+  .fs-stills picture{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .2s linear,visibility 0s linear .2s}
+  .fs-stills picture.on{opacity:1;visibility:visible;transition:opacity .2s linear,visibility 0s linear 0s}
   /* 켄번즈는 사진마다 끊임없이 이어진다 — 클래스가 빠질 때 배율이 튀어(1.09→1.03)
-     넘어가는 순간이 '덜컥' 보이던 것을 없앴다. 전환은 opacity 만 맡는다. */
+     넘어가는 순간이 '덜컥' 보이던 것을 없앴다. 전환은 opacity 만 맡는다.
+     r22: 보이는 한 장에만 레이어를 준다 (8장 몫 will-change 를 미리 잡아 두면 첫 진입이 무겁다). */
   .fs-stills img{
     width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.03);
     animation:fsKen 26s ease-in-out infinite alternate;
-    will-change:transform;backface-visibility:hidden;
+    backface-visibility:hidden;
   }
+  .fs-stills picture.on img{will-change:transform}
   .fs-stills picture:nth-child(2) img{animation-delay:-8.5s}
   .fs-stills picture:nth-child(3) img{animation-delay:-17s}
   .fs-stills picture:nth-child(4) img{animation-delay:-4.5s}
   .fs-stills picture:nth-child(5) img{animation-delay:-21s}
+  .fs-stills picture:nth-child(6) img{animation-delay:-12s}
+  .fs-stills picture:nth-child(7) img{animation-delay:-19s}
+  .fs-stills picture:nth-child(8) img{animation-delay:-6s}
   @keyframes fsKen{from{transform:scale(1.03)}to{transform:scale(1.1)}}
   .fs-scrim{
     position:absolute;inset:0;z-index:3;pointer-events:none;
@@ -537,7 +548,8 @@
   .at-shot{position:relative;display:block;overflow:hidden;background:var(--paper-3);aspect-ratio:4/5;contain:paint}
   /* 배율 이동은 사진이 보이는 2.5초 안에 끝나게 — 넘어간 사진이 되돌아오며
      '숨쉬는' 움직임이 남지 않도록 2.4초로 줄였다. */
-  .at-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.1s ease,transform 2.4s linear}
+  /* r22: 자동 넘김 1.8초에 맞춰 페이드아웃·줌도 1.8초 안에서 끝낸다 (예전 1.1초 겹침은 1.8초 박자에서 너무 길었다) */
+  .at-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .45s ease,transform 1.7s linear}
   /* will-change 는 두지 않는다: 사진마다 레이어를 미리 만들어 두면 모바일 GPU 메모리가 금방 차고,
      스크롤하는 동안 그 레이어들을 계속 합성해야 해서 오히려 끊긴다(전환 중에만 브라우저가 승격한다). */
   .at-shot img.on{opacity:1;transform:scale(1.09)}
@@ -739,7 +751,7 @@
     .fs-slogan,.fs-badge,.inq{opacity:1!important;transform:none!important;animation:none!important}
     .fs-badge .ring,.spin .ring{animation:none!important}
     .fs-stills img{animation:none!important;transform:none!important}
-    .at-shot img,.es-shot img{transition:opacity .6s ease!important;transform:none!important}
+    .at-shot img,.es-shot img{transition:opacity .45s ease!important;transform:none!important}
   }
 
   /* ── 프로젝트 카드 액션 · 파생 버튼 ─────────────────────── */
@@ -882,7 +894,7 @@
     .es-nav{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
   }
   @media (hover:none),(pointer:coarse){
-    .at-shot img,.es-shot img{transition:opacity .9s ease}
+    .at-shot img,.es-shot img{transition:opacity .5s ease}
     .at-shot img.on,.es-shot img.on{transform:none}
     .at-shot img,.es-shot img{transform:none}
   }
@@ -1279,16 +1291,25 @@
           <img src="img/work/cheongdang-02-living-wide.jpg" alt="" width="1600" height="1200" style="object-position:50% 55%" fetchpriority="high" decoding="async">
         </picture>
         <picture>
-          <img src="img/work/yonggok-01-dress-window.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async">
+          <img data-src="img/work/yonggok-01-dress-window.jpg" alt="" width="1600" height="1200" decoding="async">
         </picture>
         <picture>
-          <img src="img/work/eumbong-09-kitchen-passage.jpg" alt="" width="901" height="1600" style="object-position:50% 58%" loading="lazy" decoding="async">
+          <img data-src="img/work/eumbong-09-kitchen-passage.jpg" alt="" width="901" height="1600" style="object-position:50% 58%" decoding="async">
         </picture>
         <picture>
-          <img src="img/work/habil-01-kitchen-wide.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async">
+          <img data-src="img/work/habil-01-kitchen-wide.jpg" alt="" width="1600" height="1200" decoding="async">
         </picture>
         <picture>
-          <img src="img/work/cheongdang-03-living-glass.jpg" alt="" width="1600" height="1200" style="object-position:50% 55%" loading="lazy" decoding="async">
+          <img data-src="img/work/cheongdang-03-living-glass.jpg" alt="" width="1600" height="1200" style="object-position:50% 55%" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/baekseok-01-kitchen-wide.jpg" alt="" width="1600" height="1200" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/asan-02-kitchen-dining.jpg" alt="" width="1600" height="1200" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/cheongdang-04-kitchen-dining.jpg" alt="" width="1200" height="1600" style="object-position:50% 55%" decoding="async">
         </picture>
       </div>
       <video id="hero-reel" autoplay muted loop playsinline preload="auto"
@@ -1337,11 +1358,20 @@
               <img data-src="img/work/eumbong-d04-ceilingcorner.jpg" alt="몰딩 없이 각지게 만나는 천장과 벽의 코너" width="1194" height="1600" loading="lazy" decoding="async">
               <img data-src="img/work/eumbong-d05-downlight.jpg" alt="상부장 위 천장에 네 구 다운라이트를 나란히 앉힌 주방" width="1200" height="1600" loading="lazy" decoding="async">
               <img data-src="img/work/eumbong-d06-wooddoor.jpg" alt="우드 마감 벽과 같은 결로 이어진 숨은 도어 경계" width="900" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/baekseok-04-sink.jpg" alt="창가에 앉힌 스테인리스 싱크볼과 수전" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/baekseok-07-oven.jpg" alt="인덕션 아래에 빌트인 오븐을 앉힌 조리대" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/baekseok-06-door.jpg" alt="검정 프레임과 우드 패널로 나눈 슬라이딩 도어" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/habil-05-underlight.jpg" alt="아일랜드 하부에 선 조명과 상판 아래 그림자" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/habil-07-sink.jpg" alt="스테인리스 싱크볼과 수전, 창가 조리대" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/asan-05-wardrobe-door.jpg" alt="검정 라인을 넣은 붙박이장 도어를 정면에서 본 컷" width="1600" height="1200" loading="lazy" decoding="async">
+              <img data-src="img/work/yonggok-05-dress-hook.jpg" alt="세로 패널 벽감에 브론즈 후크를 한 줄로 단 후크월과 아래 벤치" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/yonggok-13-entry-door.jpg" alt="회청색으로 도장한 중문 도어와 가운데 아치 모양 유리, 트라버틴 타일 벽" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/eumbong-11-vanity.jpg" alt="거울장과 벽걸이 세면기, 양변기를 한 벽에 모은 욕실" width="901" height="1600" loading="lazy" decoding="async">
               <button class="sl-nav prev" type="button" data-nav="-1" aria-label="이전 사진"><i aria-hidden="true">‹</i></button>
               <button class="sl-nav next" type="button" data-nav="1" aria-label="다음 사진"><i aria-hidden="true">›</i></button>
-              <span class="sl-count" aria-hidden="true">01 / 06</span>
+              <span class="sl-count" aria-hidden="true">01 / 15</span>
             </span>
-            <div class="at-bars" role="group" aria-label="무몰딩과 직선 조명 사진 넘기기"></div>
+            <div class="at-bars" role="group" aria-label="선과 빛, 하드웨어 마감 사진 넘기기"></div>
           </figure>
 
           <figure class="at-card" data-slider>
@@ -1349,11 +1379,23 @@
               <img class="on" src="img/work/cheongdang-01-living-shelf.jpg" alt="TV 니치와 오픈 선반, 서랍 수납을 한 벽에 모은 거실 장식장" width="1600" height="1200" loading="lazy" decoding="async">
               <img data-src="img/work/cheongdang-03-living-glass.jpg" alt="우드 프레임 유리장과 다이닝 테이블, 회색 스톤 벽에 붙인 TV" width="1600" height="1200" loading="lazy" decoding="async">
               <img data-src="img/work/cheongdang-05-kitchen-island.jpg" alt="유리장과 아일랜드, 창가 다이닝이 한눈에 들어오는 주방" width="1600" height="1200" loading="lazy" decoding="async">
+              <img data-src="img/work/cheongdang-06-kitchen-top.jpg" alt="회색 스톤으로 마감한 아일랜드와 크림 상부장, 창가 싱크볼" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/eumbong-08-storage.jpg" alt="천장까지 올린 화이트 키큰장과 우드 하부 수납장" width="901" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/baekseok-02-island.jpg" alt="아일랜드 뒤로 방 복도가 이어지는 주방" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/baekseok-08-appliance.jpg" alt="로봇청소기와 청소기를 넣은 가전 수납장" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/asan-01-fridge.jpg" alt="냉장고 두 대를 수납장과 한 면으로 맞춘 냉장고장" width="1600" height="1200" loading="lazy" decoding="async">
+              <img data-src="img/work/asan-04-wardrobe.jpg" alt="복도 벽을 따라 이어지는 화이트 붙박이장" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/habil-03-island.jpg" alt="아일랜드 상판과 오븐, 창가 조리대가 이어지는 주방" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/habil-06-sliding.jpg" alt="아일랜드 너머로 보이는 검정 프레임 슬라이딩 도어" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/yonggok-03-dress-drawer.jpg" alt="아일랜드에 붙인 패브릭 벤치와 그 아래 서랍, 옆의 유리장" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/yonggok-04-dress-panel.jpg" alt="세로 홈을 새긴 화이트 패널 도어와 창가 쪽 낮은 벤치" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/yonggok-10-bath-vanity.jpg" alt="세이지 그린으로 도장한 세면장 두 개와 타원 거울, 벽등" width="1600" height="1200" loading="lazy" decoding="async">
+              <img data-src="img/work/yonggok-12-entry-shoe.jpg" alt="상부장과 하부장으로 나눈 화이트 신발장과 대리석 바닥" width="1200" height="1600" loading="lazy" decoding="async">
               <button class="sl-nav prev" type="button" data-nav="-1" aria-label="이전 사진"><i aria-hidden="true">‹</i></button>
               <button class="sl-nav next" type="button" data-nav="1" aria-label="다음 사진"><i aria-hidden="true">›</i></button>
-              <span class="sl-count" aria-hidden="true">01 / 03</span>
+              <span class="sl-count" aria-hidden="true">01 / 15</span>
             </span>
-            <div class="at-bars" role="group" aria-label="유리장과 아일랜드로 이은 거실 사진 넘기기"></div>
+            <div class="at-bars" role="group" aria-label="유리장·아일랜드·맞춤 수납 사진 넘기기"></div>
           </figure>
         </div>
       </div>
@@ -3980,31 +4022,91 @@
      R14 — 인트로 영상 · 자동 슬라이드 · 프로젝트 필터 · 브랜드 모달 · 현장 히스토리
      ══════════════════════════════════════════════════════════ */
 
-  /* ── 인트로 배경 영상 (폭에 맞는 파일) ──────────────────── */
+  /* ── 인트로 배경 영상 (폭에 맞는 파일) ────────────────────
+     r22: 첫 화면은 1번 컷 스틸 한 장만 선명하게 뜨고, 버벅임 없이 1.8초마다 다음 컷으로 넘어간다.
+     · 영상은 숨은 채로 재생을 시작해, 스틸과 '같은 컷'에 왔을 때 페이드 없이 한 번에 올라온다
+       (.fs-media.is-video) — 스틸과 영상이 반투명하게 겹치거나 다른 컷으로 튀지 않는다.
+     · 스틸 폴백도 영상과 같은 8컷·같은 순서·같은 1.8초 박자(크로스페이드 0.2초)로 돈다.
+       미니앱에는 mp4가 없어 이 스틸 경로로 보인다.
+     · 스틸 사진은 한 장씩만 받는다 (첫 화면에는 1번 컷만 디코딩 — 첫 진입이 가볍다). */
   safe(function(){
     var v = el('hero-reel');
     if (!v) return;
+    var media = v.closest('.fs-media');
+    var stills = el('fs-stills');
+    var pics = stills ? all('picture', stills) : [];
+    var N = pics.length;
+    var EVERY = 1800;                       /* 컷 하나 = 1.8초 (build-hero-reel.py 의 STEP 과 같은 박자) */
     var mob = window.matchMedia('(max-width:760px)').matches;
     var src = mob ? v.dataset.mobile : v.dataset.desktop;
+
+    function picImg(i){ var p = pics[((i % N) + N) % N]; return p ? p.querySelector('img') : null; }
+    function loadStill(i){
+      var im = picImg(i);
+      if (im && !im.getAttribute('src') && im.dataset.src) im.src = im.dataset.src;
+    }
+    function ready(i){
+      var im = picImg(i);
+      return !!(im && im.complete && im.naturalWidth > 0);
+    }
+
+    var si = 0, sTimer = null, videoOn = false, heroOn = true, lastSwitch = Date.now();
+
+    /* 스틸 넘김 — 다음 장이 올 때까지는 이번 박자를 건너뛴다 (빈 화면이 보이지 않게) */
+    if (N > 1){
+      loadStill(1);
+      sTimer = setInterval(function(){
+        if (document.hidden || !heroOn || videoOn) return;   /* 안 보이면 넘기지도 않는다 */
+        var ni = (si + 1) % N;
+        loadStill(ni);
+        if (!ready(ni)) return;
+        loadStill(ni + 1);                                   /* 다음 장을 미리 받아 둔다 */
+        pics[si].classList.remove('on');
+        si = ni;
+        pics[si].classList.add('on');
+        lastSwitch = Date.now();
+      }, EVERY);
+    }
+
+    /* 영상이 스틸과 '같은 컷'의 안정 구간에 있을 때만 한 번에 올린다 (겹침·점프 없음) */
+    function reveal(){
+      if (videoOn) return;
+      videoOn = true;
+      if (media) media.classList.add('is-video'); else v.classList.add('on');
+      if (sTimer){ clearInterval(sTimer); sTimer = null; }
+    }
+    function sync(){
+      if (videoOn || document.hidden || v.paused || v.readyState < 2) return;
+      if (!N){ reveal(); return; }
+      var per = EVERY / 1000;
+      var vt = v.currentTime || 0;
+      var vi = Math.floor(vt / per) % N;
+      var local = vt % per;
+      if (vi !== si) return;
+      if (local < 0.35 || local > per - 0.05) return;      /* 크로스페이드 구간은 피한다 */
+      if (Date.now() - lastSwitch < 350) return;           /* 스틸이 막 바뀐 순간도 피한다 */
+      reveal();
+    }
+    var syncTimer = setInterval(function(){ sync(); if (videoOn) clearInterval(syncTimer); }, 80);
+
     if (src && v.getAttribute('src') !== src){
       v.setAttribute('src', src);
       if (mob) v.setAttribute('poster', 'img/work/hero-reel-poster-m.jpg');
       try { v.load(); } catch (err){}
     }
     function kick(){
+      if (!heroOn) return;
       var pr = v.play();
       if (pr && pr.catch) pr.catch(function(){
-        /* 자동 재생이 막히면 포스터만 남긴다 (첫 프레임이 이미 배경) */
+        /* 자동 재생이 막히면 스틸이 화면을 지킨다 (영상은 opacity 0 인 채로 남는다) */
       });
     }
     kick();
-    v.addEventListener('playing', function(){ v.classList.add('on'); });
+    v.addEventListener('playing', function(){ sync(); });
     v.addEventListener('loadeddata', kick);
 
     /* 화면 밖으로 나가면 멈춘다 — 아래 사진 카드·스틸과 동시에 두 편을 디코딩하면
        보이는 쪽이 프레임을 놓치고(덜컹) 배터리도 빨리 준다. */
-    var stills = el('fs-stills');
-    var heroOn = true;
     function setHeroOn(on){
       heroOn = on;
       if (stills) stills.classList.toggle('paused', !on);   /* 켄번즈도 같이 멈춘다 */
@@ -4018,20 +4120,6 @@
           else v.pause();
         });
       }, { threshold: 0.02 }).observe(heroBox);
-    }
-
-    /* 영상이 없거나 늦게 뜰 때를 위해 스틸 3장이 천천히 돌아간다 */
-    if (stills){
-      var pics = all('picture', stills);
-      var si = 0;
-      if (pics.length > 1){
-        setInterval(function(){
-          if (document.hidden || !heroOn) return;   /* 안 보이면 넘기지도 않는다 */
-          pics[si].classList.remove('on');
-          si = (si + 1) % pics.length;
-          pics[si].classList.add('on');
-        }, 5600);
-      }
     }
     document.addEventListener('visibilitychange', function(){
       if (document.hidden) v.pause(); else kick();
@@ -4052,7 +4140,7 @@
     var bars = opt.bars ? card.querySelector(opt.bars) : null;
     var cnt = opt.counter ? card.querySelector(opt.counter) : null;
     var idx = 0, timer = null, hold = 0, paused = false;
-    var EVERY = 2500, HOLD = 4200;
+    var EVERY = 1800, HOLD = 4200;
 
     function pad2(n){ return (n < 9 ? '0' : '') + (n + 1); }
     function paint(){
