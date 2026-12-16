@@ -401,26 +401,14 @@
   .fs-media.is-video video{opacity:1}
   .fs-media.is-video .fs-stills{visibility:hidden}
   .fs-stills{position:absolute;inset:0;z-index:1}
-  /* 전환은 0.2초로 짧게 — 두 장이 오래 겹쳐 흐릿해 보이지 않게 (영상의 크로스페이드와 같은 길이) */
-  .fs-stills picture{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .2s linear,visibility 0s linear .2s}
-  .fs-stills picture.on{opacity:1;visibility:visible;transition:opacity .2s linear,visibility 0s linear 0s}
-  /* 켄번즈는 사진마다 끊임없이 이어진다 — 클래스가 빠질 때 배율이 튀어(1.09→1.03)
-     넘어가는 순간이 '덜컥' 보이던 것을 없앴다. 전환은 opacity 만 맡는다.
-     r22: 보이는 한 장에만 레이어를 준다 (8장 몫 will-change 를 미리 잡아 두면 첫 진입이 무겁다). */
+  /* r26: 크로스페이드 0.3초 — 영상의 컷 전환(XF 0.3)과 같은 길이. 22컷이 2.7초 박자로 흐른다. */
+  .fs-stills picture{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .3s linear,visibility 0s linear .3s}
+  .fs-stills picture.on{opacity:1;visibility:visible;transition:opacity .3s linear,visibility 0s linear 0s}
+  /* r26: 켄번즈(느린 줌) 제거 — 확대 때문에 공간이 좁게 잘려 보인다는 요청. 사진은 원본 화각 그대로 둔다. */
   .fs-stills img{
-    width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.03);
-    animation:fsKen 26s ease-in-out infinite alternate;
+    width:100%;height:100%;object-fit:cover;display:block;
     backface-visibility:hidden;
   }
-  .fs-stills picture.on img{will-change:transform}
-  .fs-stills picture:nth-child(2) img{animation-delay:-8.5s}
-  .fs-stills picture:nth-child(3) img{animation-delay:-17s}
-  .fs-stills picture:nth-child(4) img{animation-delay:-4.5s}
-  .fs-stills picture:nth-child(5) img{animation-delay:-21s}
-  .fs-stills picture:nth-child(6) img{animation-delay:-12s}
-  .fs-stills picture:nth-child(7) img{animation-delay:-19s}
-  .fs-stills picture:nth-child(8) img{animation-delay:-6s}
-  @keyframes fsKen{from{transform:scale(1.03)}to{transform:scale(1.1)}}
   .fs-scrim{
     position:absolute;inset:0;z-index:3;pointer-events:none;
     background:
@@ -879,7 +867,6 @@
     .at-shot img,.es-shot img{transform:none}
   }
   /* 인트로가 화면 밖으로 나가면 켄번즈도 멈춘다 (JS가 .paused 를 붙인다) */
-  .fs-stills.paused img{animation-play-state:paused}
 
 
   /* ── r14 헤더 보정 (상담신청 알약 · 모바일 노출) ─────────── */
@@ -3570,10 +3557,10 @@
      ══════════════════════════════════════════════════════════ */
 
   /* ── 인트로 배경 영상 (폭에 맞는 파일) ────────────────────
-     r22: 첫 화면은 1번 컷 스틸 한 장만 선명하게 뜨고, 버벅임 없이 1.8초마다 다음 컷으로 넘어간다.
+     r26: 첫 화면은 1번 컷 스틸 한 장만 선명하게 뜨고, 2.7초마다 다음 컷으로 넘어간다(22컷).
      · 영상은 숨은 채로 재생을 시작해, 스틸과 '같은 컷'에 왔을 때 페이드 없이 한 번에 올라온다
        (.fs-media.is-video) — 스틸과 영상이 반투명하게 겹치거나 다른 컷으로 튀지 않는다.
-     · 스틸 폴백도 영상과 같은 8컷·같은 순서·같은 1.8초 박자(크로스페이드 0.2초)로 돈다.
+     · 스틸 폴백도 영상과 같은 22컷·같은 순서·같은 2.7초 박자(크로스페이드 0.3초)로 돈다.
        미니앱에는 mp4가 없어 이 스틸 경로로 보인다.
      · 스틸 사진은 한 장씩만 받는다 (첫 화면에는 1번 컷만 디코딩 — 첫 진입이 가볍다). */
   safe(function(){
@@ -3583,7 +3570,7 @@
     var stills = el('fs-stills');
     var pics = stills ? all('picture', stills) : [];
     var N = pics.length;
-    var EVERY = 1800;                       /* 컷 하나 = 1.8초 (build-hero-reel.py 의 STEP 과 같은 박자) */
+    var EVERY = 2700;                       /* 컷 하나 = 2.7초 (build-hero-reel.py 의 STEP 과 같은 박자) */
     var mob = window.matchMedia('(max-width:760px), (max-width:1024px) and (orientation:portrait)').matches;  /* r24: 세로 태블릿도 9:16 파일로 (16:9 파일을 세로 화면에 채우면 좌우가 42%만 남는다) */
     var src = mob ? v.dataset.mobile : v.dataset.desktop;
 

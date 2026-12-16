@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- r25: 인트로 첫 컷 스틸을 가장 먼저 받는다(본문 85KB 인라인 CSS를 읽기 전에 요청이 시작되도록).
-     r25: 첫 컷이 청당02 거실 → 용곡02 드레스룸 아일랜드(가장 밝은 완공 컷)로 바뀌었다. -->
-<link rel="preload" as="image" href="img/work/yonggok-02-dress-island.jpg" fetchpriority="high">
+<!-- r26: 인트로 첫 화면(영상 포스터 = 첫 스틸)을 가장 먼저 받는다 — 본문 85KB 인라인 CSS를 읽기 전에 요청이 시작되도록.
+     데스크톱은 16:9 포스터, 모바일(mob 판정과 같은 조건)은 9:16 포스터. 둘 다 영상의 poster 이기도 하다. -->
+<link rel="preload" as="image" href="img/work/hero-reel-poster-m.jpg" media="(max-width:760px), (max-width:1024px) and (orientation:portrait)" fetchpriority="high">
+<link rel="preload" as="image" href="img/work/hero-reel-poster.jpg" media="(min-width:1025px), (min-width:761px) and (orientation:landscape)" fetchpriority="high">
 <title>설담 SEOLDAM | 천안·아산 주방·인테리어</title>
 <!-- ── 검색·공유 메타 ─────────────────────────────────────── -->
 <meta name="description" content="천안·아산 주방·싱크대·맞춤가구·토탈 인테리어 직접 시공. 실측부터 준공 후 2년 무상 A/S까지. 상담 010-4900-8923">
@@ -424,26 +425,14 @@
   .fs-media.is-video video{opacity:1}
   .fs-media.is-video .fs-stills{visibility:hidden}
   .fs-stills{position:absolute;inset:0;z-index:1}
-  /* 전환은 0.2초로 짧게 — 두 장이 오래 겹쳐 흐릿해 보이지 않게 (영상의 크로스페이드와 같은 길이) */
-  .fs-stills picture{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .2s linear,visibility 0s linear .2s}
-  .fs-stills picture.on{opacity:1;visibility:visible;transition:opacity .2s linear,visibility 0s linear 0s}
-  /* 켄번즈는 사진마다 끊임없이 이어진다 — 클래스가 빠질 때 배율이 튀어(1.09→1.03)
-     넘어가는 순간이 '덜컥' 보이던 것을 없앴다. 전환은 opacity 만 맡는다.
-     r22: 보이는 한 장에만 레이어를 준다 (8장 몫 will-change 를 미리 잡아 두면 첫 진입이 무겁다). */
+  /* r26: 크로스페이드 0.3초 — 영상의 컷 전환(XF 0.3)과 같은 길이. 22컷이 2.7초 박자로 흐른다. */
+  .fs-stills picture{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .3s linear,visibility 0s linear .3s}
+  .fs-stills picture.on{opacity:1;visibility:visible;transition:opacity .3s linear,visibility 0s linear 0s}
+  /* r26: 켄번즈(느린 줌) 제거 — 확대 때문에 공간이 좁게 잘려 보인다는 요청. 사진은 원본 화각 그대로 둔다. */
   .fs-stills img{
-    width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.03);
-    animation:fsKen 26s ease-in-out infinite alternate;
+    width:100%;height:100%;object-fit:cover;display:block;
     backface-visibility:hidden;
   }
-  .fs-stills picture.on img{will-change:transform}
-  .fs-stills picture:nth-child(2) img{animation-delay:-8.5s}
-  .fs-stills picture:nth-child(3) img{animation-delay:-17s}
-  .fs-stills picture:nth-child(4) img{animation-delay:-4.5s}
-  .fs-stills picture:nth-child(5) img{animation-delay:-21s}
-  .fs-stills picture:nth-child(6) img{animation-delay:-12s}
-  .fs-stills picture:nth-child(7) img{animation-delay:-19s}
-  .fs-stills picture:nth-child(8) img{animation-delay:-6s}
-  @keyframes fsKen{from{transform:scale(1.03)}to{transform:scale(1.1)}}
   .fs-scrim{
     position:absolute;inset:0;z-index:3;pointer-events:none;
     background:
@@ -902,7 +891,6 @@
     .at-shot img,.es-shot img{transform:none}
   }
   /* 인트로가 화면 밖으로 나가면 켄번즈도 멈춘다 (JS가 .paused 를 붙인다) */
-  .fs-stills.paused img{animation-play-state:paused}
 
 
   /* ── r14 헤더 보정 (상담신청 알약 · 모바일 노출) ─────────── */
@@ -1291,28 +1279,71 @@
     <div class="fs-media">
       <div class="fs-stills" id="fs-stills" aria-hidden="true">
         <picture class="on">
-          <img src="img/work/yonggok-02-dress-island.jpg" alt="" width="1600" height="1200" style="object-position:50% 46%" fetchpriority="high" decoding="sync">
+          <source media="(max-width:760px), (max-width:1024px) and (orientation:portrait)" srcset="img/work/hero-reel-poster-m.jpg">
+          <img src="img/work/hero-reel-poster.jpg" alt="" width="1600" height="900" style="object-position:50% 52%" fetchpriority="high" decoding="sync">
         </picture>
         <picture>
-          <img data-src="img/work/yonggok-05-dress-hook.jpg" alt="" width="1200" height="1600" style="object-position:50% 39%" decoding="async">
+          <img data-src="img/work/cheongdang-05-kitchen-island.jpg" alt="" width="1600" height="1200" decoding="async">
         </picture>
         <picture>
-          <img data-src="img/work/eumbong-09-kitchen-passage.jpg" alt="" width="901" height="1600" style="object-position:50% 58%" decoding="async">
+          <img data-src="img/work/habil-02-cooktop.jpg" alt="" width="1600" height="1200" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/eumbong-10-bath.jpg" alt="" width="1600" height="901" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/yonggok-07-dress-vanity.jpg" alt="" width="1600" height="1200" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/cheongdang-03-living-glass.jpg" alt="" width="1600" height="1200" decoding="async">
         </picture>
         <picture>
           <img data-src="img/work/habil-01-kitchen-wide.jpg" alt="" width="1600" height="1200" decoding="async">
         </picture>
         <picture>
-          <img data-src="img/work/cheongdang-03-living-glass.jpg" alt="" width="1600" height="1200" style="object-position:50% 55%" decoding="async">
+          <img data-src="img/work/eumbong-06-livingwood.jpg" alt="" width="1600" height="901" decoding="async">
         </picture>
         <picture>
-          <img data-src="img/work/baekseok-01-kitchen-wide.jpg" alt="" width="1600" height="1200" decoding="async">
+          <img data-src="img/work/asan-01-fridge.jpg" alt="" width="1600" height="1200" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/cheongdang-02-living-wide.jpg" alt="" width="1600" height="1200" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/habil-08-living.jpg" alt="" width="1600" height="1200" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/eumbong-07-island.jpg" alt="" width="1600" height="901" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/yonggok-09-kitchen.jpg" alt="" width="1600" height="1200" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/cheongdang-01-living-shelf.jpg" alt="" width="1600" height="1200" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/baekseok-05-dining.jpg" alt="" width="1600" height="1200" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/eumbong-05-living.jpg" alt="" width="1600" height="901" decoding="async">
         </picture>
         <picture>
           <img data-src="img/work/asan-02-kitchen-dining.jpg" alt="" width="1600" height="1200" decoding="async">
         </picture>
         <picture>
-          <img data-src="img/work/cheongdang-04-kitchen-dining.jpg" alt="" width="1200" height="1600" style="object-position:50% 55%" decoding="async">
+          <img data-src="img/work/yonggok-10-bath-vanity.jpg" alt="" width="1600" height="1200" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/asan-03-wooddoor.jpg" alt="" width="1600" height="1200" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/yonggok-08-dress-night.jpg" alt="" width="1600" height="1200" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/baekseok-01-kitchen-wide.jpg" alt="" width="1600" height="1200" decoding="async">
+        </picture>
+        <picture>
+          <img data-src="img/work/asan-06-island.jpg" alt="" width="1600" height="1200" decoding="async">
         </picture>
       </div>
       <video id="hero-reel" autoplay muted loop playsinline preload="auto"
@@ -4026,10 +4057,10 @@
      ══════════════════════════════════════════════════════════ */
 
   /* ── 인트로 배경 영상 (폭에 맞는 파일) ────────────────────
-     r22: 첫 화면은 1번 컷 스틸 한 장만 선명하게 뜨고, 버벅임 없이 1.8초마다 다음 컷으로 넘어간다.
+     r26: 첫 화면은 1번 컷 스틸 한 장만 선명하게 뜨고, 2.7초마다 다음 컷으로 넘어간다(22컷).
      · 영상은 숨은 채로 재생을 시작해, 스틸과 '같은 컷'에 왔을 때 페이드 없이 한 번에 올라온다
        (.fs-media.is-video) — 스틸과 영상이 반투명하게 겹치거나 다른 컷으로 튀지 않는다.
-     · 스틸 폴백도 영상과 같은 8컷·같은 순서·같은 1.8초 박자(크로스페이드 0.2초)로 돈다.
+     · 스틸 폴백도 영상과 같은 22컷·같은 순서·같은 2.7초 박자(크로스페이드 0.3초)로 돈다.
        미니앱에는 mp4가 없어 이 스틸 경로로 보인다.
      · 스틸 사진은 한 장씩만 받는다 (첫 화면에는 1번 컷만 디코딩 — 첫 진입이 가볍다). */
   safe(function(){
@@ -4039,7 +4070,7 @@
     var stills = el('fs-stills');
     var pics = stills ? all('picture', stills) : [];
     var N = pics.length;
-    var EVERY = 1800;                       /* 컷 하나 = 1.8초 (build-hero-reel.py 의 STEP 과 같은 박자) */
+    var EVERY = 2700;                       /* 컷 하나 = 2.7초 (build-hero-reel.py 의 STEP 과 같은 박자) */
     var mob = window.matchMedia('(max-width:760px), (max-width:1024px) and (orientation:portrait)').matches;  /* r24: 세로 태블릿도 9:16 파일로 (16:9 파일을 세로 화면에 채우면 좌우가 42%만 남는다) */
     var src = mob ? v.dataset.mobile : v.dataset.desktop;
 
