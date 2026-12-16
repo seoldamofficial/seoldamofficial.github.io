@@ -488,7 +488,7 @@
   .inq b{display:block;font-family:var(--latin);font-weight:400;font-size:clamp(11px,.9vw,13px);letter-spacing:.06em}
   .inq.hide{opacity:0!important;pointer-events:none}
 
-  /* ── 2. Atelier (Space Design & Woodwork Atelier) ───────── */
+  /* ── 2. Detail (설담이 추구하는 디테일) ─────────────────── */
   .at{padding:clamp(58px,8.4vw,124px) 0 clamp(48px,7vw,96px);background:var(--paper)}
   .sec-label2{
     display:flex;align-items:center;gap:12px;margin:0;
@@ -501,6 +501,10 @@
     font-size:clamp(30px,5.6vw,82px);line-height:1.04;letter-spacing:.005em;color:var(--ink);
   }
   .at-title em{font-style:italic;color:var(--terra)}
+  /* 한글 제목(설담이 추구하는 디테일) — 세리프로 두고 이탤릭 대신 색으로 강조 */
+  .at-title.kr{font-family:var(--serif);font-weight:400;font-size:clamp(26px,4.4vw,62px);
+    line-height:1.22;letter-spacing:-.015em}
+  .at-title.kr em{font-style:normal;font-weight:600;color:var(--terra)}
   .at-sub{
     margin:clamp(12px,1.8vw,18px) 0 0;font-family:var(--serif);font-weight:300;
     font-size:clamp(14px,1.5vw,19px);letter-spacing:.06em;color:var(--ink-soft);
@@ -1283,18 +1287,19 @@
     </a>
   </section>
 
-  <!-- ── 02 Atelier (Space Design & Woodwork Atelier) ──────── -->
+  <!-- ── 02 Detail (설담이 추구하는 디테일) ──────────────── -->
   <section class="at" id="atelier" data-sec="Atelier">
     <div class="wrap">
-      <p class="sec-label2"><span class="n">01</span><span class="bar"></span>Atelier</p>
-      <h2 class="at-title">Space Design<br>&amp; <em>Woodwork</em> Atelier</h2>
-      <p class="at-sub">공간을 설계하고, 나무로 짓습니다.</p>
+      <p class="sec-label2"><span class="n">01</span><span class="bar"></span>Detail</p>
+      <h2 class="at-title kr">설담이 추구하는 <em>디테일</em></h2>
+      <p class="at-sub">보이지 않는 마감선까지, 직접 실측하고 직접 짓습니다.</p>
 
       <div class="at-grid">
         <div class="at-copy">
-          <p>공간과 사용자 사이에는 보이지 않는 수많은 이야기가 담깁니다. 설담은 단순히 심미적인 주거 공간을 디자인하는 것이 아니라, 그 안에 사는 사람의 하루를 먼저 생각합니다.</p>
-          <p>주방과 수납, 도어와 상가까지 직접 재고 직접 짓습니다. 상담에서 정한 것이 현장에 그대로 남도록 한 사람이 끝까지 맡습니다.</p>
-          <p class="quote">공간이 바뀌면 삶이 바뀝니다.</p>
+          <p>설담은 천안·아산의 주방과 수납, 도어, 상가를 직접 실측하고 직접 짓는 목공·인테리어 사업체입니다. 도면을 그리는 사람과 현장에서 짓는 사람이 같아서, 상담에서 정한 것이 시공에서 달라지지 않습니다.</p>
+          <p>설담이 말하는 디테일은 눈에 띄는 장식이 아니라 끝단입니다. 상부장과 천장 사이의 이격, 상판 앞면의 두께, 문과 벽 사이의 무문선, 다운라이트의 간격과 각도, 손잡이 하나의 높이까지 — 손이 닿지 않는 곳도 같은 기준으로 맞춥니다.</p>
+          <p>그래서 설담의 현장은 사진을 찍어도 선이 흐트러지지 않습니다. 준공 후 2년 무상 A/S까지, 마감을 끝까지 책임지는 것이 설담의 방식입니다.</p>
+          <p class="quote">마감은 보이지 않는 곳에서 드러납니다.</p>
           <button class="lm" type="button" data-open-brand>Learn More <i aria-hidden="true">→</i></button>
         </div>
 
@@ -1302,15 +1307,18 @@
           <figure class="at-card" data-slider>
             <div class="at-k"><b>NO.02</b> Linear Lighting &amp; Wood Island</div>
             <span class="at-shot">
-              <img class="on" src="img/work/card-eumbong-07-island.jpg" alt="우드 하부장과 화이트 상부장, 아일랜드를 세운 주방 전경" width="1280" height="1600" loading="lazy" decoding="async">
-              <img data-src="img/work/card-eumbong-03-hall.jpg" alt="다운라이트를 한 줄로 세운 복도와 끝의 우드 도어" width="1280" height="1600" loading="lazy" decoding="async">
-              <img data-src="img/work/card-eumbong-05-living.jpg" alt="우드 월과 천장 간접조명, 실링팬이 있는 거실에서 주방까지 보이는 전경" width="1280" height="1600" loading="lazy" decoding="async">
+              <img class="on" src="img/work/eumbong-d01-doorhandle.jpg" alt="검정 프레임 유리 중문과 가느다란 바 손잡이, 옆으로 선 화이트 벽" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/eumbong-d02-bathlight.jpg" alt="대형 타일 벽에 수건걸이를 달고 위에서 아래로 빛을 떨어뜨린 욕실" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/eumbong-d03-ceilfan.jpg" alt="천장에 나란히 앉힌 실링팬과 시스템에어컨 마감" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/eumbong-d04-ceilingcorner.jpg" alt="몰딩 없이 각지게 만나는 천장과 벽의 코너" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/eumbong-d05-downlight.jpg" alt="상부장 위 천장에 네 구 다운라이트를 나란히 앉힌 주방" width="1200" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/eumbong-d06-wooddoor.jpg" alt="우드 마감 벽과 같은 결로 이어진 숨은 도어 경계" width="900" height="1600" loading="lazy" decoding="async">
               <button class="sl-nav prev" type="button" data-nav="-1" aria-label="이전 사진"><i aria-hidden="true">‹</i></button>
               <button class="sl-nav next" type="button" data-nav="1" aria-label="다음 사진"><i aria-hidden="true">›</i></button>
-              <span class="sl-count" aria-hidden="true">01 / 03</span>
+              <span class="sl-count" aria-hidden="true">01 / 06</span>
             </span>
             <div class="at-n">음봉포스코3차</div>
-            <p class="at-d">선형 조명과 우드 아일랜드 · 주거 토탈</p>
+            <p class="at-d">중문 손잡이부터 무몰딩 천장까지 · 시공 디테일 6컷</p>
             <div class="at-bars" role="group" aria-label="음봉포스코3차 사진 넘기기"></div>
           </figure>
 
@@ -1367,7 +1375,7 @@
           <p class="sec-label2"><span class="n">03</span><span class="bar"></span>Projects</p>
           <h2 class="pj-title">Selected <em>Projects</em></h2>
         </div>
-        <p class="pj-desc">네 현장 45컷. 카드를 누르면 완공 사진을 넘겨 볼 수 있고, 현장 히스토리에서 철거부터 마감까지의 과정을 함께 봅니다.</p>
+        <p class="pj-desc">여덟 현장 83컷. 카드를 누르면 완공 사진을 넘겨 볼 수 있고, 현장 히스토리에서 철거부터 마감까지의 과정을 함께 봅니다.</p>
       </div>
 
       <div class="pj-bar" id="pj-filter" role="group" aria-label="프로젝트 분류"></div>
@@ -1408,7 +1416,7 @@
         </article>
 
         <article class="pj-card rv" data-rv data-kind="주거">
-          <div class="pj-open" role="button" tabindex="0" data-open-project="eumbong" data-open-idx="6" aria-label="음봉포스코3차 완공 사진 11컷 — 좌우 화살표로 넘기고 가운데를 누르면 크게 봅니다">
+          <div class="pj-open" role="button" tabindex="0" data-open-project="eumbong" data-open-idx="6" aria-label="음봉포스코3차 완공 사진 17컷 — 좌우 화살표로 넘기고 가운데를 누르면 크게 봅니다">
             <span class="pj-ph">
               <span class="pj-slides">
                 <img class="on" src="img/work/eumbong-07-island.jpg" alt="우드 하부장과 화이트 상부장, 아일랜드를 세운 주방 전경" width="1600" height="901" data-cut-idx="6" loading="lazy" decoding="async">
@@ -1422,20 +1430,26 @@
                 <img data-src="img/work/eumbong-09-kitchen-passage.jpg" alt="양쪽 우드 카운터 사이로 난 주방 동선과 끝의 유리도어" width="901" height="1600" data-cut-idx="8" loading="lazy" decoding="async">
                 <img data-src="img/work/eumbong-10-bath.jpg" alt="거울장과 벽걸이 세면기, 욕조를 한 벽에 모은 욕실" width="1600" height="901" data-cut-idx="9" loading="lazy" decoding="async">
                 <img data-src="img/work/eumbong-11-vanity.jpg" alt="거울장과 벽걸이 세면기, 양변기를 한 벽에 모은 욕실" width="901" height="1600" data-cut-idx="10" loading="lazy" decoding="async">
+                <img data-src="img/work/eumbong-d01-doorhandle.jpg" alt="검정 프레임 유리 중문과 가느다란 바 손잡이, 옆으로 선 화이트 벽" width="1200" height="1600" data-cut-idx="11" loading="lazy" decoding="async">
+                <img data-src="img/work/eumbong-d02-bathlight.jpg" alt="대형 타일 벽에 수건걸이를 달고 위에서 아래로 빛을 떨어뜨린 욕실" width="1200" height="1600" data-cut-idx="12" loading="lazy" decoding="async">
+                <img data-src="img/work/eumbong-d03-ceilfan.jpg" alt="천장에 나란히 앉힌 실링팬과 시스템에어컨 마감" width="1200" height="1600" data-cut-idx="13" loading="lazy" decoding="async">
+                <img data-src="img/work/eumbong-d04-ceilingcorner.jpg" alt="몰딩 없이 각지게 만나는 천장과 벽의 코너" width="1200" height="1600" data-cut-idx="14" loading="lazy" decoding="async">
+                <img data-src="img/work/eumbong-d05-downlight.jpg" alt="상부장 위 천장에 네 구 다운라이트를 나란히 앉힌 주방" width="1200" height="1600" data-cut-idx="15" loading="lazy" decoding="async">
+                <img data-src="img/work/eumbong-d06-wooddoor.jpg" alt="우드 마감 벽과 같은 결로 이어진 숨은 도어 경계" width="900" height="1600" data-cut-idx="16" loading="lazy" decoding="async">
               </span>
               <span class="pj-no">SEOLDAM NO.02</span>
-              <span class="pj-cnt" aria-hidden="true">01 / 11</span>
+              <span class="pj-cnt" aria-hidden="true">01 / 17</span>
               <button class="pj-nav prev" type="button" data-nav="-1" aria-label="음봉포스코3차 이전 사진"><i aria-hidden="true">‹</i></button>
               <button class="pj-nav next" type="button" data-nav="1" aria-label="음봉포스코3차 다음 사진"><i aria-hidden="true">›</i></button>
             </span>
             <span class="pj-body">
               <span class="pj-k">SEOLDAM NO.02<span class="kind">주거 · 아파트</span></span>
               <span class="pj-n">음봉포스코3차<span class="pj-sub">Linear Lighting &amp; Wood Island</span></span>
-              <span class="pj-go">11컷 <i aria-hidden="true">→</i></span>
+              <span class="pj-go">17컷 <i aria-hidden="true">→</i></span>
             </span>
           </div>
           <div class="pj-btns">
-            <button type="button" data-open-project="eumbong">완공 사진 11컷 <i aria-hidden="true">→</i></button>
+            <button type="button" data-open-project="eumbong">완공 사진 17컷 <i aria-hidden="true">→</i></button>
             <button class="is-hist" type="button" data-open-history="eumbong">현장 히스토리 <i aria-hidden="true">→</i></button>
           </div>
         </article>
@@ -1503,6 +1517,126 @@
           <div class="pj-btns">
             <button type="button" data-open-project="yonggok">완공 사진 13컷 <i aria-hidden="true">→</i></button>
             <button class="is-hist" type="button" data-open-history="yonggok">현장 히스토리 <i aria-hidden="true">→</i></button>
+          </div>
+        </article>
+
+        <article class="pj-card rv" data-rv data-kind="주거">
+          <div class="pj-open" role="button" tabindex="0" data-open-project="baekseok" data-open-idx="0" aria-label="백석아이파크3차 완공 사진 8컷 — 좌우 화살표로 넘기고 가운데를 누르면 크게 봅니다">
+            <span class="pj-ph">
+              <span class="pj-slides">
+                <img class="on" src="img/work/baekseok-01-kitchen-wide.jpg" alt="아일랜드와 화이트 상부장, 우드 하부장을 한 톤으로 맞춘 주방 전경" width="1600" height="1200" data-cut-idx="0" loading="lazy" decoding="async">
+                <img data-src="img/work/baekseok-02-island.jpg" alt="아일랜드 뒤로 방 복도가 이어지는 주방" width="1200" height="1600" data-cut-idx="1" loading="lazy" decoding="async">
+                <img data-src="img/work/baekseok-03-window-run.jpg" alt="창을 등지고 선 조리대와 상부장" width="1200" height="1600" data-cut-idx="2" loading="lazy" decoding="async">
+                <img data-src="img/work/baekseok-04-sink.jpg" alt="창가에 앉힌 스테인리스 싱크볼과 수전" width="1200" height="1600" data-cut-idx="3" loading="lazy" decoding="async">
+                <img data-src="img/work/baekseok-05-dining.jpg" alt="아일랜드와 마주 보는 다이닝 테이블과 의자" width="1600" height="1200" data-cut-idx="4" loading="lazy" decoding="async">
+                <img data-src="img/work/baekseok-06-door.jpg" alt="검정 프레임과 우드 패널로 나눈 슬라이딩 도어" width="1200" height="1600" data-cut-idx="5" loading="lazy" decoding="async">
+                <img data-src="img/work/baekseok-07-oven.jpg" alt="인덕션 아래에 빌트인 오븐을 앉힌 조리대" width="1200" height="1600" data-cut-idx="6" loading="lazy" decoding="async">
+                <img data-src="img/work/baekseok-08-appliance.jpg" alt="로봇청소기와 청소기를 넣은 가전 수납장" width="1200" height="1600" data-cut-idx="7" loading="lazy" decoding="async">
+              </span>
+              <span class="pj-no">SEOLDAM NO.05</span>
+              <span class="pj-cnt" aria-hidden="true">01 / 08</span>
+              <button class="pj-nav prev" type="button" data-nav="-1" aria-label="백석아이파크3차 이전 사진"><i aria-hidden="true">‹</i></button>
+              <button class="pj-nav next" type="button" data-nav="1" aria-label="백석아이파크3차 다음 사진"><i aria-hidden="true">›</i></button>
+            </span>
+            <span class="pj-body">
+              <span class="pj-k">SEOLDAM NO.05<span class="kind">주거 · 아파트</span></span>
+              <span class="pj-n">백석아이파크3차<span class="pj-sub">Island Kitchen &amp; Appliance Storage</span></span>
+              <span class="pj-go">8컷 <i aria-hidden="true">→</i></span>
+            </span>
+          </div>
+          <div class="pj-btns">
+            <button type="button" data-open-project="baekseok">완공 사진 8컷 <i aria-hidden="true">→</i></button>
+            <button class="is-hist" type="button" data-open-history="baekseok">현장 히스토리 <i aria-hidden="true">→</i></button>
+          </div>
+        </article>
+
+        <article class="pj-card rv" data-rv data-kind="주거">
+          <div class="pj-open" role="button" tabindex="0" data-open-project="habil" data-open-idx="0" aria-label="불당동일하이빌 완공 사진 8컷 — 좌우 화살표로 넘기고 가운데를 누르면 크게 봅니다">
+            <span class="pj-ph">
+              <span class="pj-slides">
+                <img class="on" src="img/work/habil-01-kitchen-wide.jpg" alt="화이트 상부장과 아일랜드로 마감한 주방 전경" width="1600" height="1200" data-cut-idx="0" loading="lazy" decoding="async">
+                <img data-src="img/work/habil-02-cooktop.jpg" alt="ㄷ자로 이어지는 조리대와 상부장" width="1600" height="1200" data-cut-idx="1" loading="lazy" decoding="async">
+                <img data-src="img/work/habil-03-island.jpg" alt="아일랜드 상판과 오븐, 창가 조리대가 이어지는 주방" width="1200" height="1600" data-cut-idx="2" loading="lazy" decoding="async">
+                <img data-src="img/work/habil-04-upper.jpg" alt="창을 사이에 두고 상부장과 조리대를 이은 주방" width="1200" height="1600" data-cut-idx="3" loading="lazy" decoding="async">
+                <img data-src="img/work/habil-05-underlight.jpg" alt="아일랜드 하부에 선 조명과 상판 아래 그림자" width="1200" height="1600" data-cut-idx="4" loading="lazy" decoding="async">
+                <img data-src="img/work/habil-06-sliding.jpg" alt="아일랜드 너머로 보이는 검정 프레임 슬라이딩 도어" width="1200" height="1600" data-cut-idx="5" loading="lazy" decoding="async">
+                <img data-src="img/work/habil-07-sink.jpg" alt="스테인리스 싱크볼과 수전, 창가 조리대" width="1200" height="1600" data-cut-idx="6" loading="lazy" decoding="async">
+                <img data-src="img/work/habil-08-living.jpg" alt="거실에서 주방과 슬라이딩 도어를 바라본 전경" width="1600" height="1200" data-cut-idx="7" loading="lazy" decoding="async">
+              </span>
+              <span class="pj-no">SEOLDAM NO.06</span>
+              <span class="pj-cnt" aria-hidden="true">01 / 08</span>
+              <button class="pj-nav prev" type="button" data-nav="-1" aria-label="불당동일하이빌 이전 사진"><i aria-hidden="true">‹</i></button>
+              <button class="pj-nav next" type="button" data-nav="1" aria-label="불당동일하이빌 다음 사진"><i aria-hidden="true">›</i></button>
+            </span>
+            <span class="pj-body">
+              <span class="pj-k">SEOLDAM NO.06<span class="kind">주거 · 아파트</span></span>
+              <span class="pj-n">불당동일하이빌<span class="pj-sub">White Cabinet &amp; Shadow Gap</span></span>
+              <span class="pj-go">8컷 <i aria-hidden="true">→</i></span>
+            </span>
+          </div>
+          <div class="pj-btns">
+            <button type="button" data-open-project="habil">완공 사진 8컷 <i aria-hidden="true">→</i></button>
+            <button class="is-hist" type="button" data-open-history="habil">현장 히스토리 <i aria-hidden="true">→</i></button>
+          </div>
+        </article>
+
+        <article class="pj-card rv" data-rv data-kind="주거">
+          <div class="pj-open" role="button" tabindex="0" data-open-project="b1023" data-open-idx="0" aria-label="불당동 1023 완공 사진 8컷 — 좌우 화살표로 넘기고 가운데를 누르면 크게 봅니다">
+            <span class="pj-ph">
+              <span class="pj-slides">
+                <img class="on" src="img/work/b1023-01-living.jpg" alt="빈 거실에서 주방을 바라본 철거 전 현장" width="1200" height="1600" data-cut-idx="0" loading="lazy" decoding="async">
+                <img data-src="img/work/b1023-02-bedroom.jpg" alt="창과 붙박이 자리를 확인한 안방" width="1200" height="1600" data-cut-idx="1" loading="lazy" decoding="async">
+                <img data-src="img/work/b1023-03-window.jpg" alt="창을 등진 방의 바닥과 벽 상태" width="1200" height="1600" data-cut-idx="2" loading="lazy" decoding="async">
+                <img data-src="img/work/b1023-04-kitchen.jpg" alt="수납과 조리대가 놓인 주방 전경" width="1600" height="1200" data-cut-idx="3" loading="lazy" decoding="async">
+                <img data-src="img/work/b1023-05-bath.jpg" alt="세면대와 욕조가 있는 욕실" width="1192" height="1600" data-cut-idx="4" loading="lazy" decoding="async">
+                <img data-src="img/work/b1023-06-entry.jpg" alt="현관에서 복도를 바라본 철거 전 상태" width="1200" height="1600" data-cut-idx="5" loading="lazy" decoding="async">
+                <img data-src="img/work/b1023-07-balcony.jpg" alt="발코니 창과 바닥 타일이 보이는 방" width="1200" height="1600" data-cut-idx="6" loading="lazy" decoding="async">
+                <img data-src="img/work/b1023-08-ceiling.jpg" alt="등기구와 몰딩이 있는 거실 천장" width="1600" height="1195" data-cut-idx="7" loading="lazy" decoding="async">
+              </span>
+              <span class="pj-no">SEOLDAM NO.07</span>
+              <span class="pj-cnt" aria-hidden="true">01 / 08</span>
+              <button class="pj-nav prev" type="button" data-nav="-1" aria-label="불당동 1023 이전 사진"><i aria-hidden="true">‹</i></button>
+              <button class="pj-nav next" type="button" data-nav="1" aria-label="불당동 1023 다음 사진"><i aria-hidden="true">›</i></button>
+            </span>
+            <span class="pj-body">
+              <span class="pj-k">SEOLDAM NO.07<span class="kind">주거 · 아파트</span></span>
+              <span class="pj-n">불당동 1023<span class="pj-sub">Site Survey Before Demolition</span></span>
+              <span class="pj-go">8컷 <i aria-hidden="true">→</i></span>
+            </span>
+          </div>
+          <div class="pj-btns">
+            <button type="button" data-open-project="b1023">완공 사진 8컷 <i aria-hidden="true">→</i></button>
+            <button class="is-hist" type="button" data-open-history="b1023">현장 히스토리 <i aria-hidden="true">→</i></button>
+          </div>
+        </article>
+
+        <article class="pj-card rv" data-rv data-kind="주거">
+          <div class="pj-open" role="button" tabindex="0" data-open-project="asan" data-open-idx="0" aria-label="아산모종이편한 완공 사진 8컷 — 좌우 화살표로 넘기고 가운데를 누르면 크게 봅니다">
+            <span class="pj-ph">
+              <span class="pj-slides">
+                <img class="on" src="img/work/asan-01-fridge.jpg" alt="냉장고 두 대를 수납장과 한 면으로 맞춘 냉장고장" width="1600" height="1200" data-cut-idx="0" loading="lazy" decoding="async">
+                <img data-src="img/work/asan-02-kitchen-dining.jpg" alt="주방 아일랜드와 다이닝 테이블이 이어지는 전경" width="1600" height="1200" data-cut-idx="1" loading="lazy" decoding="async">
+                <img data-src="img/work/asan-03-wooddoor.jpg" alt="화이트 수납 사이로 우드 도어를 세운 주방" width="1600" height="1200" data-cut-idx="2" loading="lazy" decoding="async">
+                <img data-src="img/work/asan-04-wardrobe.jpg" alt="복도 벽을 따라 이어지는 화이트 붙박이장" width="1200" height="1600" data-cut-idx="3" loading="lazy" decoding="async">
+                <img data-src="img/work/asan-05-wardrobe-door.jpg" alt="검정 라인을 넣은 붙박이장 도어를 정면에서 본 컷" width="1600" height="1200" data-cut-idx="4" loading="lazy" decoding="async">
+                <img data-src="img/work/asan-06-island.jpg" alt="아일랜드를 중심으로 수납이 이어지는 주방" width="1600" height="1200" data-cut-idx="5" loading="lazy" decoding="async">
+                <img data-src="img/work/asan-07-corner.jpg" alt="코너를 따라 이어지는 조리대와 상부장" width="1200" height="1600" data-cut-idx="6" loading="lazy" decoding="async">
+                <img data-src="img/work/asan-08-living.jpg" alt="거실에서 아일랜드 주방을 바라본 전경" width="1200" height="1600" data-cut-idx="7" loading="lazy" decoding="async">
+              </span>
+              <span class="pj-no">SEOLDAM NO.08</span>
+              <span class="pj-cnt" aria-hidden="true">01 / 08</span>
+              <button class="pj-nav prev" type="button" data-nav="-1" aria-label="아산모종이편한 이전 사진"><i aria-hidden="true">‹</i></button>
+              <button class="pj-nav next" type="button" data-nav="1" aria-label="아산모종이편한 다음 사진"><i aria-hidden="true">›</i></button>
+            </span>
+            <span class="pj-body">
+              <span class="pj-k">SEOLDAM NO.08<span class="kind">주거 · 아파트</span></span>
+              <span class="pj-n">아산모종이편한<span class="pj-sub">Fridge Wall &amp; Sliding Storage</span></span>
+              <span class="pj-go">8컷 <i aria-hidden="true">→</i></span>
+            </span>
+          </div>
+          <div class="pj-btns">
+            <button type="button" data-open-project="asan">완공 사진 8컷 <i aria-hidden="true">→</i></button>
+            <button class="is-hist" type="button" data-open-history="asan">현장 히스토리 <i aria-hidden="true">→</i></button>
           </div>
         </article>
       </div>
@@ -1595,6 +1729,54 @@
       </button>
 
       <button class="slide" type="button"
+        data-title="거실 장식장" data-cat="거실 · 장식장(거실뷰)" data-en="Living" data-group="living" data-project="cheongdang"
+        data-space="vitrine,living" data-meta="청당롯데캐슬 · 2026"
+        data-img="img/work/cheongdang-01-living-shelf.jpg" data-alt="TV 니치와 오픈 선반, 서랍 수납을 한 벽에 모은 거실 장식장"
+        data-points="소파에서 바라본 거실 장식장 — TV 니치와 오픈 선반, 아래 서랍 수납|선반마다 넣은 LED 라인조명이 우드 결을 살림|장식장에서 주방 아일랜드까지 시선이 이어지는 구성">
+        <div class="cap"><span class="k">Living <b>거실 · 장식장(거실뷰)</b></span><h3>거실 장식장</h3><p class="meta">청당롯데캐슬 · 2026</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="창가까지 이어진 드레스룸" data-cat="드레스룸 · 전경" data-en="Dressing" data-group="dress" data-project="yonggok"
+        data-space="dress" data-meta="용곡한라비발디 · 2025. 03"
+        data-img="img/work/yonggok-01-dress-window.jpg" data-alt="양쪽 벽을 화이트 키큰장과 유리장으로 채우고 창가에 낮은 수납과 벤치를 둔 드레스룸"
+        data-points="양쪽 벽을 화이트 키큰장과 유리장으로 가득 채운 구성|가운데 창가 쪽을 낮춰 앉을 자리와 수납을 함께|세로 홈 도어에 브론즈 긴 손잡이를 맞춘 전면">
+        <div class="cap"><span class="k">Dressing <b>드레스룸 · 전경</b></span><h3>창가까지 이어진 드레스룸</h3><p class="meta">용곡한라비발디 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="주방 전경" data-cat="주방" data-en="Kitchen" data-group="kitchen" data-project="baekseok"
+        data-space="kitchen" data-meta="백석아이파크3차 · 2024. 12"
+        data-img="img/work/baekseok-01-kitchen-wide.jpg" data-alt="아일랜드와 화이트 상부장, 우드 하부장을 한 톤으로 맞춘 주방 전경"
+        data-points="ㄷ자 조리대와 아일랜드를 잇는 동선|상부장을 천장까지 올려 상단 마감선을 정리|우드 하부장으로 바닥 톤과 연결">
+        <div class="cap"><span class="k">Kitchen <b>주방</b></span><h3>주방 전경</h3><p class="meta">백석아이파크3차 · 2024. 12</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="주방 전경" data-cat="주방" data-en="Kitchen" data-group="kitchen" data-project="habil"
+        data-space="kitchen" data-meta="불당동일하이빌 · 2025. 03"
+        data-img="img/work/habil-01-kitchen-wide.jpg" data-alt="화이트 상부장과 아일랜드로 마감한 주방 전경"
+        data-points="벽면을 가득 채운 화이트 수납|아일랜드 하나로 나눈 조리와 식사|상부장과 천장 사이를 남긴 이격">
+        <div class="cap"><span class="k">Kitchen <b>주방</b></span><h3>주방 전경</h3><p class="meta">불당동일하이빌 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="거실에서 주방" data-cat="거실" data-en="Living" data-group="living" data-project="b1023"
+        data-space="living" data-meta="불당동 1023 · 2024. 08"
+        data-img="img/work/b1023-01-living.jpg" data-alt="빈 거실에서 주방을 바라본 철거 전 현장"
+        data-points="철거 전 실측 기준으로 남긴 전경|주방과 거실 경계 확인|바닥·벽 마감 상태 기록">
+        <div class="cap"><span class="k">Living <b>거실</b></span><h3>거실에서 주방</h3><p class="meta">불당동 1023 · 2024. 08</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="냉장고장" data-cat="냉장고장" data-en="Fridge Wall" data-group="storage" data-project="asan"
+        data-space="fridge" data-meta="아산모종이편한 · 2025. 07"
+        data-img="img/work/asan-01-fridge.jpg" data-alt="냉장고 두 대를 수납장과 한 면으로 맞춘 냉장고장"
+        data-points="냉장고를 수납장과 같은 면으로|키 높이를 맞춘 상부 수납|기기 둘레를 일정하게 남긴 이격">
+        <div class="cap"><span class="k">Fridge Wall <b>냉장고장</b></span><h3>냉장고장</h3><p class="meta">아산모종이편한 · 2025. 07</p></div>
+      </button>
+
+      <button class="slide" type="button"
         data-title="아치 컬럼" data-cat="구조" data-en="Arch" data-group="arch" data-project="chawon"
         data-space="commercial" data-meta="차원 CHAONE · 2026. 12"
         data-img="img/work/chawon-02-arch.jpg" data-alt="아치 형태로 세운 둥근 기둥과 기둥 위 간접조명"
@@ -1608,6 +1790,54 @@
         data-img="img/work/eumbong-02-dress.jpg" data-alt="문을 열면 우드로 마감된 안쪽이 보이는 화이트 수납장"
         data-points="문 안쪽까지 우드로 마감한 수납장|화이트 도어와 우드 내부의 온도 차|하부를 띄워 만든 간접조명">
         <div class="cap"><span class="k">Closet <b>수납·가구</b></span><h3>수납장 안쪽 우드 마감</h3><p class="meta">음봉포스코3차 · 2026. 11</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="거실 전경" data-cat="거실 · 전경" data-en="Living" data-group="living" data-project="cheongdang"
+        data-space="living" data-meta="청당롯데캐슬 · 2026"
+        data-img="img/work/cheongdang-02-living-wide.jpg" data-alt="우드 장식장 벽과 소파, 창가 블라인드가 이어지는 거실 전경"
+        data-points="창을 따라 길게 놓은 소파와 우드 장식장 벽|천장 우드 밴드와 코브 조명으로 만든 긴 수평선|다이닝과 주방까지 한 컷에 담은 전경">
+        <div class="cap"><span class="k">Living <b>거실 · 전경</b></span><h3>거실 전경</h3><p class="meta">청당롯데캐슬 · 2026</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="아일랜드를 세운 드레스룸" data-cat="드레스룸 · 아일랜드" data-en="Dressing" data-group="dress" data-project="yonggok"
+        data-space="dress" data-meta="용곡한라비발디 · 2025. 03"
+        data-img="img/work/yonggok-02-dress-island.jpg" data-alt="가운데 아일랜드 수납과 벤치를 두고 양쪽을 옷장으로 채운 드레스룸"
+        data-points="가운데 아일랜드를 세워 양쪽으로 동선을 나눈 배치|천장 코브 조명을 벽 위로 돌려 옷장 앞을 고르게|왼쪽 유리장과 오른쪽 홈 패널 장으로 나눈 마감">
+        <div class="cap"><span class="k">Dressing <b>드레스룸 · 아일랜드</b></span><h3>아일랜드를 세운 드레스룸</h3><p class="meta">용곡한라비발디 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="아일랜드와 방향" data-cat="주방" data-en="Island" data-group="kitchen" data-project="baekseok"
+        data-space="kitchen" data-meta="백석아이파크3차 · 2024. 12"
+        data-img="img/work/baekseok-02-island.jpg" data-alt="아일랜드 뒤로 방 복도가 이어지는 주방"
+        data-points="아일랜드를 축으로 세운 조리 동선|아일랜드 하부를 띄워 만든 그림자선|복도와 주방 사이를 비운 개방 구성">
+        <div class="cap"><span class="k">Island <b>주방</b></span><h3>아일랜드와 방향</h3><p class="meta">백석아이파크3차 · 2024. 12</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="조리대" data-cat="주방" data-en="Kitchen" data-group="kitchen" data-project="habil"
+        data-space="kitchen" data-meta="불당동일하이빌 · 2025. 03"
+        data-img="img/work/habil-02-cooktop.jpg" data-alt="ㄷ자로 이어지는 조리대와 상부장"
+        data-points="ㄷ자로 감싼 조리 동선|후드와 상부장을 한 면으로 정리|상판과 벽면 사이를 맞춘 줄눈">
+        <div class="cap"><span class="k">Kitchen <b>주방</b></span><h3>조리대</h3><p class="meta">불당동일하이빌 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="안방" data-cat="안방" data-en="Bedroom" data-group="bed" data-project="b1023"
+        data-space="bed" data-meta="불당동 1023 · 2024. 08"
+        data-img="img/work/b1023-02-bedroom.jpg" data-alt="창과 붙박이 자리를 확인한 안방"
+        data-points="붙박이장 자리와 창 위치 실측|문 위치와 동선 확인|마감 교체 범위 기록">
+        <div class="cap"><span class="k">Bedroom <b>안방</b></span><h3>안방</h3><p class="meta">불당동 1023 · 2024. 08</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="주방과 다이닝" data-cat="주방" data-en="Kitchen" data-group="kitchen" data-project="asan"
+        data-space="kitchen,dining" data-meta="아산모종이편한 · 2025. 07"
+        data-img="img/work/asan-02-kitchen-dining.jpg" data-alt="주방 아일랜드와 다이닝 테이블이 이어지는 전경"
+        data-points="아일랜드와 식탁을 나란히 놓은 구성|상부장 하단을 한 선으로 정리|창가까지 트인 동선">
+        <div class="cap"><span class="k">Kitchen <b>주방</b></span><h3>주방과 다이닝</h3><p class="meta">아산모종이편한 · 2025. 07</p></div>
       </button>
 
       <button class="slide" type="button"
@@ -1627,6 +1857,54 @@
       </button>
 
       <button class="slide" type="button"
+        data-title="유리장과 다이닝" data-cat="거실 · 유리장(장식장)" data-en="Display" data-group="living" data-project="cheongdang"
+        data-space="vitrine" data-meta="청당롯데캐슬 · 2026"
+        data-img="img/work/cheongdang-03-living-glass.jpg" data-alt="우드 프레임 유리장과 다이닝 테이블, 회색 스톤 벽에 붙인 TV"
+        data-points="우드 프레임에 유리도어를 맞춘 유리장|TV는 회색 스톤 벽에 붙여 장식장과 선을 나눔|선반마다 LED를 넣어 유리잔이 떠 보이게">
+        <div class="cap"><span class="k">Display <b>거실 · 유리장(장식장)</b></span><h3>유리장과 다이닝</h3><p class="meta">청당롯데캐슬 · 2026</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="벤치코너와 서랍" data-cat="드레스룸 · 벤치" data-en="Bench" data-group="dress" data-project="yonggok"
+        data-space="dress,builtin" data-meta="용곡한라비발디 · 2025. 03"
+        data-img="img/work/yonggok-03-dress-drawer.jpg" data-alt="아일랜드에 붙인 패브릭 벤치와 그 아래 서랍, 옆의 유리장"
+        data-points="아일랜드에 붙여 만든 패브릭 벤치와 그 아래 서랍|옷을 고르며 앉을 자리를 수납과 한 몸으로|유리장 옆 서랍장으로 작은 물건 자리를 따로">
+        <div class="cap"><span class="k">Bench <b>드레스룸 · 벤치</b></span><h3>벤치코너와 서랍</h3><p class="meta">용곡한라비발디 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="창가 조리대" data-cat="주방" data-en="Kitchen" data-group="kitchen" data-project="baekseok"
+        data-space="kitchen" data-meta="백석아이파크3차 · 2024. 12"
+        data-img="img/work/baekseok-03-window-run.jpg" data-alt="창을 등지고 선 조리대와 상부장"
+        data-points="창 아래까지 이어 붙인 조리대|창틀과 상부장 사이 간격을 일정하게|후드 하부까지 이어지는 라인 조명">
+        <div class="cap"><span class="k">Kitchen <b>주방</b></span><h3>창가 조리대</h3><p class="meta">백석아이파크3차 · 2024. 12</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="아일랜드" data-cat="주방" data-en="Island" data-group="kitchen" data-project="habil"
+        data-space="kitchen" data-meta="불당동일하이빌 · 2025. 03"
+        data-img="img/work/habil-03-island.jpg" data-alt="아일랜드 상판과 오븐, 창가 조리대가 이어지는 주방"
+        data-points="아일랜드에 앉힌 빌트인 오븐|아일랜드 폭에 맞춘 상판 처짐|창가 조리대까지 이어지는 상판 톤">
+        <div class="cap"><span class="k">Island <b>주방</b></span><h3>아일랜드</h3><p class="meta">불당동일하이빌 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="창가" data-cat="거실" data-en="Living" data-group="living" data-project="b1023"
+        data-space="living" data-meta="불당동 1023 · 2024. 08"
+        data-img="img/work/b1023-03-window.jpg" data-alt="창을 등진 방의 바닥과 벽 상태"
+        data-points="창틀과 벽체 상태 확인|바닥 수평과 마감 상태|커튼박스 유무 기록">
+        <div class="cap"><span class="k">Living <b>거실</b></span><h3>창가</h3><p class="meta">불당동 1023 · 2024. 08</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="주방과 우드 도어" data-cat="도어" data-en="Door" data-group="entry" data-project="asan"
+        data-space="kitchen,entry" data-meta="아산모종이편한 · 2025. 07"
+        data-img="img/work/asan-03-wooddoor.jpg" data-alt="화이트 수납 사이로 우드 도어를 세운 주방"
+        data-points="우드 도어로 시선을 모으는 구성|수납장과 문틀 사이를 맞춘 줄|상부·하부 수납을 같은 톤으로">
+        <div class="cap"><span class="k">Door <b>도어</b></span><h3>주방과 우드 도어</h3><p class="meta">아산모종이편한 · 2025. 07</p></div>
+      </button>
+
+      <button class="slide" type="button"
         data-title="아치 너머 사인" data-cat="브랜드" data-en="Sign" data-group="brand" data-project="chawon"
         data-space="commercial" data-meta="차원 CHAONE · 2026. 12"
         data-img="img/work/chawon-04-signarch.jpg" data-alt="아치 기둥 너머로 겹쳐 보이는 CHAONE 사인"
@@ -1640,6 +1918,54 @@
         data-img="img/work/eumbong-04-hallwood.jpg" data-alt="양쪽을 우드 패널로 감싼 복도와 안쪽으로 이어지는 빛"
         data-points="복도 양쪽을 우드 패널로 감싼 마감|문선과 벽체를 같은 결로 맞춘 수직선|끝의 창으로 빛을 들여 만든 깊이">
         <div class="cap"><span class="k">Corridor <b>마감</b></span><h3>우드월 복도</h3><p class="meta">음봉포스코3차 · 2026. 11</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="다이닝에서 본 주방" data-cat="주방 · 장식장(주방뷰)" data-en="Kitchen" data-group="kitchen" data-project="cheongdang"
+        data-space="dining,kitchen" data-meta="청당롯데캐슬 · 2026"
+        data-img="img/work/cheongdang-04-kitchen-dining.jpg" data-alt="다이닝 테이블 너머로 아일랜드와 상부장이 이어지는 주방"
+        data-points="다이닝에서 주방을 바라본 컷 — 아일랜드와 상부장 라인이 한 줄로|회색 스톤 아일랜드와 크림 상부장의 톤 차|다이닝 위 큰 볼 펜던트로 중심을 잡음">
+        <div class="cap"><span class="k">Kitchen <b>주방 · 장식장(주방뷰)</b></span><h3>다이닝에서 본 주방</h3><p class="meta">청당롯데캐슬 · 2026</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="플릿 패널과 창가 벤치" data-cat="드레스룸 · 창가" data-en="Panel" data-group="dress" data-project="yonggok"
+        data-space="builtin,dress" data-meta="용곡한라비발디 · 2025. 03"
+        data-img="img/work/yonggok-04-dress-panel.jpg" data-alt="세로 홈을 새긴 화이트 패널 도어와 창가 쪽 낮은 벤치"
+        data-points="세로 홈을 새긴 플릿 패널 도어를 천장까지|창가 쪽에 낮춰 만든 벤치와 등받이 패널|패널의 세로선과 긴 손잡이를 같은 축에 맞춤">
+        <div class="cap"><span class="k">Panel <b>드레스룸 · 창가</b></span><h3>플릿 패널과 창가 벤치</h3><p class="meta">용곡한라비발디 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="싱크대와 창" data-cat="주방" data-en="Sink" data-group="kitchen" data-project="baekseok"
+        data-space="kitchen" data-meta="백석아이파크3차 · 2024. 12"
+        data-img="img/work/baekseok-04-sink.jpg" data-alt="창가에 앉힌 스테인리스 싱크볼과 수전"
+        data-points="창 중심에 맞춰 앉힌 싱크볼|상판 두께를 그대로 드러낸 앞면|후드와 상부장 사이를 이은 빛">
+        <div class="cap"><span class="k">Sink <b>주방</b></span><h3>싱크대와 창</h3><p class="meta">백석아이파크3차 · 2024. 12</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="상부장과 창" data-cat="주방" data-en="Kitchen" data-group="kitchen" data-project="habil"
+        data-space="kitchen" data-meta="불당동일하이빌 · 2025. 03"
+        data-img="img/work/habil-04-upper.jpg" data-alt="창을 사이에 두고 상부장과 조리대를 이은 주방"
+        data-points="창틀을 피해 나눈 상부장|창 아래로 이어지는 상판|상부장 하단을 한 선으로 맞춤">
+        <div class="cap"><span class="k">Kitchen <b>주방</b></span><h3>상부장과 창</h3><p class="meta">불당동일하이빌 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="주방" data-cat="주방" data-en="Kitchen" data-group="kitchen" data-project="b1023"
+        data-space="kitchen" data-meta="불당동 1023 · 2024. 08"
+        data-img="img/work/b1023-04-kitchen.jpg" data-alt="수납과 조리대가 놓인 주방 전경"
+        data-points="기존 수납과 상판 상태 기록|후드·조리대 위치 실측|급배수 위치 확인">
+        <div class="cap"><span class="k">Kitchen <b>주방</b></span><h3>주방</h3><p class="meta">불당동 1023 · 2024. 08</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="붙박이장" data-cat="붙박이장" data-en="Closet" data-group="dress" data-project="asan"
+        data-space="builtin,hall" data-meta="아산모종이편한 · 2025. 07"
+        data-img="img/work/asan-04-wardrobe.jpg" data-alt="복도 벽을 따라 이어지는 화이트 붙박이장"
+        data-points="벽 길이에 맞춰 나눈 문짝|손잡이 없이 남긴 홈|천장까지 올려 마감선을 감춤">
+        <div class="cap"><span class="k">Closet <b>붙박이장</b></span><h3>붙박이장</h3><p class="meta">아산모종이편한 · 2025. 07</p></div>
       </button>
 
       <button class="slide" type="button"
@@ -1659,6 +1985,54 @@
       </button>
 
       <button class="slide" type="button"
+        data-title="주방과 유리장" data-cat="주방 · 장식장(주방뷰)" data-en="Kitchen" data-group="kitchen" data-project="cheongdang"
+        data-space="kitchen" data-meta="청당롯데캐슬 · 2026"
+        data-img="img/work/cheongdang-05-kitchen-island.jpg" data-alt="유리장과 아일랜드, 창가 다이닝이 한눈에 들어오는 주방"
+        data-points="주방과 유리장을 함께 담아 수납 구성을 한눈에|아일랜드에 마주 앉는 다이닝, 창가 커튼으로 빛을 부드럽게|유리장은 우드 프레임에 브론즈 유리를 맞춤">
+        <div class="cap"><span class="k">Kitchen <b>주방 · 장식장(주방뷰)</b></span><h3>주방과 유리장</h3><p class="meta">청당롯데캐슬 · 2026</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="후크월 벤치" data-cat="드레스룸 · 후크월" data-en="Hook Wall" data-group="dress" data-project="yonggok"
+        data-space="dress" data-meta="용곡한라비발디 · 2025. 03"
+        data-img="img/work/yonggok-05-dress-hook.jpg" data-alt="세로 패널 벽감에 브론즈 후크를 한 줄로 단 후크월과 아래 벤치"
+        data-points="벽감 안쪽을 세로 패널로 마감하고 브론즈 후크를 한 줄로|벽감 아래는 서랍과 쿠션 벤치, 위에는 상부 수납|자주 쓰는 가방·스카프를 걸어 두는 자리">
+        <div class="cap"><span class="k">Hook Wall <b>드레스룸 · 후크월</b></span><h3>후크월 벤치</h3><p class="meta">용곡한라비발디 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="다이닝" data-cat="다이닝" data-en="Dining" data-group="living" data-project="baekseok"
+        data-space="dining,living" data-meta="백석아이파크3차 · 2024. 12"
+        data-img="img/work/baekseok-05-dining.jpg" data-alt="아일랜드와 마주 보는 다이닝 테이블과 의자"
+        data-points="아일랜드 옆으로 붙인 다이닝 자리|식탁 위 펜던트를 낮게 맞춤|창가까지 트인 거실 동선">
+        <div class="cap"><span class="k">Dining <b>다이닝</b></span><h3>다이닝</h3><p class="meta">백석아이파크3차 · 2024. 12</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="아일랜드 하부 조명" data-cat="조명" data-en="Lighting" data-group="kitchen" data-project="habil"
+        data-space="kitchen" data-meta="불당동일하이빌 · 2025. 03"
+        data-img="img/work/habil-05-underlight.jpg" data-alt="아일랜드 하부에 선 조명과 상판 아래 그림자"
+        data-points="아일랜드 하부에 감춘 간접조명|상판 두께를 살린 앞면 라인|다운라이트와 겹치지 않게 잡은 조도">
+        <div class="cap"><span class="k">Lighting <b>조명</b></span><h3>아일랜드 하부 조명</h3><p class="meta">불당동일하이빌 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="욕실" data-cat="욕실" data-en="Bath" data-group="bath" data-project="b1023"
+        data-space="bath" data-meta="불당동 1023 · 2024. 08"
+        data-img="img/work/b1023-05-bath.jpg" data-alt="세면대와 욕조가 있는 욕실"
+        data-points="타일과 위생기구 상태 기록|배관 위치와 벽체 두께 확인|환기·방수 범위 점검">
+        <div class="cap"><span class="k">Bath <b>욕실</b></span><h3>욕실</h3><p class="meta">불당동 1023 · 2024. 08</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="붙박이장 도어" data-cat="붙박이장" data-en="Closet" data-group="dress" data-project="asan"
+        data-space="builtin" data-meta="아산모종이편한 · 2025. 07"
+        data-img="img/work/asan-05-wardrobe-door.jpg" data-alt="검정 라인을 넣은 붙박이장 도어를 정면에서 본 컷"
+        data-points="도어를 가로지르는 검정 라인|문짝 분할을 규칙적으로|상단 마감선을 천장에 붙여 정리">
+        <div class="cap"><span class="k">Closet <b>붙박이장</b></span><h3>붙박이장 도어</h3><p class="meta">아산모종이편한 · 2025. 07</p></div>
+      </button>
+
+      <button class="slide" type="button"
         data-title="창가 데스크" data-cat="데스크" data-en="Desk" data-group="desk" data-project="chawon"
         data-space="commercial" data-meta="차원 CHAONE · 2026. 12"
         data-img="img/work/chawon-06-desk.jpg" data-alt="창가를 따라 만든 데스크와 모니터"
@@ -1672,6 +2046,54 @@
         data-img="img/work/eumbong-06-livingwood.jpg" data-alt="우드 패널 벽과 화이트 벽이 마주하는 거실 전경"
         data-points="우드 결 벽과 화이트 벽의 대비|넓은 거실을 비우고 벽으로 무게를 준 구성|창가 라인까지 이어지는 천장 마감">
         <div class="cap"><span class="k">Living <b>거실</b></span><h3>우드 월 거실</h3><p class="meta">음봉포스코3차 · 2026. 11</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="아일랜드와 상부장" data-cat="주방 · 아일랜드" data-en="Kitchen" data-group="kitchen" data-project="cheongdang"
+        data-space="kitchen" data-meta="청당롯데캐슬 · 2026"
+        data-img="img/work/cheongdang-06-kitchen-top.jpg" data-alt="회색 스톤으로 마감한 아일랜드와 크림 상부장, 창가 싱크볼"
+        data-points="회색 스톤으로 마감한 아일랜드 정면|손잡이 없이 홈 라인으로 나눈 전면|창가 싱크볼과 빌트인 오븐을 한 벽에 정리">
+        <div class="cap"><span class="k">Kitchen <b>주방 · 아일랜드</b></span><h3>아일랜드와 상부장</h3><p class="meta">청당롯데캐슬 · 2026</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="창가 자리" data-cat="드레스룸 · 창가" data-en="Window Seat" data-group="dress" data-project="yonggok"
+        data-space="dress" data-meta="용곡한라비발디 · 2025. 03"
+        data-img="img/work/yonggok-06-dress-windowseat.jpg" data-alt="창 옆 좁은 벽에 후크와 상부 수납, 아래에 서랍 벤치를 넣은 드레스룸"
+        data-points="창 옆 좁은 벽도 후크와 상부 수납으로 마감|아래는 서랍 벤치로 앉을 자리를 겸하게|창틀과 수납장 사이 틈을 남기지 않은 마감">
+        <div class="cap"><span class="k">Window Seat <b>드레스룸 · 창가</b></span><h3>창가 자리</h3><p class="meta">용곡한라비발디 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="중문 슬라이딩 도어" data-cat="도어" data-en="Door" data-group="entry" data-project="baekseok"
+        data-space="entry" data-meta="백석아이파크3차 · 2024. 12"
+        data-img="img/work/baekseok-06-door.jpg" data-alt="검정 프레임과 우드 패널로 나눈 슬라이딩 도어"
+        data-points="검정 프레임과 우드 패널의 대비|레일을 상부에 감춘 슬라이딩|복도 폭에 맞춘 문짝 분할">
+        <div class="cap"><span class="k">Door <b>도어</b></span><h3>중문 슬라이딩 도어</h3><p class="meta">백석아이파크3차 · 2024. 12</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="슬라이딩 도어" data-cat="도어" data-en="Door" data-group="entry" data-project="habil"
+        data-space="entry,kitchen" data-meta="불당동일하이빌 · 2025. 03"
+        data-img="img/work/habil-06-sliding.jpg" data-alt="아일랜드 너머로 보이는 검정 프레임 슬라이딩 도어"
+        data-points="검정 프레임으로 선을 세운 슬라이딩|주방과 방을 나누는 유리 도어|문 너머까지 같은 바닥 톤">
+        <div class="cap"><span class="k">Door <b>도어</b></span><h3>슬라이딩 도어</h3><p class="meta">불당동일하이빌 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="중문과 복도" data-cat="입구" data-en="Entry" data-group="entry" data-project="b1023"
+        data-space="entry" data-meta="불당동 1023 · 2024. 08"
+        data-img="img/work/b1023-06-entry.jpg" data-alt="현관에서 복도를 바라본 철거 전 상태"
+        data-points="현관문과 중문 위치 확인|복도 폭 실측|신발장 자리 기록">
+        <div class="cap"><span class="k">Entry <b>입구</b></span><h3>중문과 복도</h3><p class="meta">불당동 1023 · 2024. 08</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="아일랜드 주방" data-cat="주방" data-en="Island" data-group="kitchen" data-project="asan"
+        data-space="kitchen" data-meta="아산모종이편한 · 2025. 07"
+        data-img="img/work/asan-06-island.jpg" data-alt="아일랜드를 중심으로 수납이 이어지는 주방"
+        data-points="아일랜드를 축으로 선 조리 동선|상판 앞면을 얇게 처리|수납과 아일랜드를 같은 톤으로">
+        <div class="cap"><span class="k">Island <b>주방</b></span><h3>아일랜드 주방</h3><p class="meta">아산모종이편한 · 2025. 07</p></div>
       </button>
 
       <button class="slide" type="button"
@@ -1691,6 +2113,54 @@
       </button>
 
       <button class="slide" type="button"
+        data-title="붙박이장 전면" data-cat="안방 · 붙박이장" data-en="Bedroom" data-group="bed" data-project="cheongdang"
+        data-space="builtin" data-meta="청당롯데캐슬 · 2026"
+        data-img="img/work/cheongdang-07-bedroom-front.jpg" data-alt="천장까지 올린 화이트 붙박이장과 침대, 창가 커튼"
+        data-points="천장까지 올린 화이트 붙박이장|손잡이 없이 도어선만 남긴 마감|가운데 한 칸은 오픈 니치로 비워 둠">
+        <div class="cap"><span class="k">Bedroom <b>안방 · 붙박이장</b></span><h3>붙박이장 전면</h3><p class="meta">청당롯데캐슬 · 2026</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="화장대와 거울" data-cat="드레스룸 · 화장대" data-en="Vanity" data-group="dress" data-project="yonggok"
+        data-space="dress" data-meta="용곡한라비발디 · 2025. 03"
+        data-img="img/work/yonggok-07-dress-vanity.jpg" data-alt="장 사이를 비워 만든 화장대와 테두리에 빛을 두른 사각 거울"
+        data-points="장 사이를 비워 만든 화장대 자리|테두리에 빛을 두른 사각 거울|서랍을 얕게 나눠 화장품을 바로 꺼내게">
+        <div class="cap"><span class="k">Vanity <b>드레스룸 · 화장대</b></span><h3>화장대와 거울</h3><p class="meta">용곡한라비발디 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="오븐장과 인덕션" data-cat="주방" data-en="Oven" data-group="kitchen" data-project="baekseok"
+        data-space="kitchen" data-meta="백석아이파크3차 · 2024. 12"
+        data-img="img/work/baekseok-07-oven.jpg" data-alt="인덕션 아래에 빌트인 오븐을 앉힌 조리대"
+        data-points="인덕션과 오븐을 한 기둥에 정렬|빌트인 기기 둘레를 일정한 이격으로|상판 앞면을 얇게 떨어뜨린 마감">
+        <div class="cap"><span class="k">Oven <b>주방</b></span><h3>오븐장과 인덕션</h3><p class="meta">백석아이파크3차 · 2024. 12</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="싱크볼" data-cat="주방" data-en="Sink" data-group="kitchen" data-project="habil"
+        data-space="kitchen" data-meta="불당동일하이빌 · 2025. 03"
+        data-img="img/work/habil-07-sink.jpg" data-alt="스테인리스 싱크볼과 수전, 창가 조리대"
+        data-points="싱크볼 둘레를 최소로 남긴 상판|수전 위치를 창 중심에 맞춤|상판 앞면을 얇게 떨어뜨린 마감">
+        <div class="cap"><span class="k">Sink <b>주방</b></span><h3>싱크볼</h3><p class="meta">불당동일하이빌 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="발코니 창" data-cat="거실" data-en="Living" data-group="living" data-project="b1023"
+        data-space="living" data-meta="불당동 1023 · 2024. 08"
+        data-img="img/work/b1023-07-balcony.jpg" data-alt="발코니 창과 바닥 타일이 보이는 방"
+        data-points="창호와 발코니 경계 확인|바닥 타일 상태 기록|단열·결로 흔적 점검">
+        <div class="cap"><span class="k">Living <b>거실</b></span><h3>발코니 창</h3><p class="meta">불당동 1023 · 2024. 08</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="주방 코너" data-cat="주방" data-en="Kitchen" data-group="kitchen" data-project="asan"
+        data-space="kitchen" data-meta="아산모종이편한 · 2025. 07"
+        data-img="img/work/asan-07-corner.jpg" data-alt="코너를 따라 이어지는 조리대와 상부장"
+        data-points="코너에서 끊기지 않는 상판|상부장과 후드 라인 정리|아일랜드와 마주 보는 조리 자리">
+        <div class="cap"><span class="k">Kitchen <b>주방</b></span><h3>주방 코너</h3><p class="meta">아산모종이편한 · 2025. 07</p></div>
+      </button>
+
+      <button class="slide" type="button"
         data-title="시술실" data-cat="시술" data-en="Treatment" data-group="care" data-project="chawon"
         data-space="commercial" data-meta="차원 CHAONE · 2026. 12"
         data-img="img/work/chawon-08-beds.jpg" data-alt="베드와 기기, 카트를 나란히 배치한 시술실"
@@ -1704,6 +2174,54 @@
         data-img="img/work/eumbong-08-storage.jpg" data-alt="천장까지 올린 화이트 키큰장과 우드 하부 수납장"
         data-points="벽면을 가득 채운 화이트 키큰장|상부 화이트·하부 우드로 시선을 아래로|몰딩 없이 천장까지 맞춘 마감선">
         <div class="cap"><span class="k">Storage <b>수납·가구</b></span><h3>키큰장과 우드 하부 수납</h3><p class="meta">음봉포스코3차 · 2026. 11</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="붙박이장과 창가" data-cat="안방 · 붙박이장" data-en="Bedroom" data-group="bed" data-project="cheongdang"
+        data-space="bed" data-meta="청당롯데캐슬 · 2026"
+        data-img="img/work/cheongdang-08-bedroom-window.jpg" data-alt="침대에서 바라본 붙박이장 벽과 문간, 창가 커튼"
+        data-points="안방 안에서 붙박이장 벽과 창가를 함께|문간을 열어 둔 채 복도까지 이어지는 시선|침대와 붙박이장 사이를 비워 둔 여유">
+        <div class="cap"><span class="k">Bedroom <b>안방 · 붙박이장</b></span><h3>붙박이장과 창가</h3><p class="meta">청당롯데캐슬 · 2026</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="야간 드레스룸" data-cat="드레스룸 · 야간" data-en="Night" data-group="dress" data-project="yonggok"
+        data-space="dress" data-meta="용곡한라비발디 · 2025. 03"
+        data-img="img/work/yonggok-08-dress-night.jpg" data-alt="밤에 코브 조명만 켠 드레스룸 전경과 가운데 벤치"
+        data-points="밤에 본 드레스룸 — 코브 조명만 남긴 상태|복도에서 방 안으로 이어지는 시선|낮과 다른 표정을 만드는 간접조명">
+        <div class="cap"><span class="k">Night <b>드레스룸 · 야간</b></span><h3>야간 드레스룸</h3><p class="meta">용곡한라비발디 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="가전 수납" data-cat="수납" data-en="Storage" data-group="storage" data-project="baekseok"
+        data-space="fridge" data-meta="백석아이파크3차 · 2024. 12"
+        data-img="img/work/baekseok-08-appliance.jpg" data-alt="로봇청소기와 청소기를 넣은 가전 수납장"
+        data-points="가전 키에 맞춘 수납 기둥|문을 열면 안쪽까지 마감한 면|하부를 띄워 만든 충전 자리">
+        <div class="cap"><span class="k">Storage <b>수납</b></span><h3>가전 수납</h3><p class="meta">백석아이파크3차 · 2024. 12</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="거실에서 본 주방" data-cat="거실" data-en="Living" data-group="living" data-project="habil"
+        data-space="living,kitchen" data-meta="불당동일하이빌 · 2025. 03"
+        data-img="img/work/habil-08-living.jpg" data-alt="거실에서 주방과 슬라이딩 도어를 바라본 전경"
+        data-points="거실과 주방을 잇는 개방 구성|아일랜드로 나눈 두 공간|도어와 수납을 한 톤으로 정리">
+        <div class="cap"><span class="k">Living <b>거실</b></span><h3>거실에서 본 주방</h3><p class="meta">불당동일하이빌 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="거실 천장" data-cat="거실" data-en="Living" data-group="living" data-project="b1023"
+        data-space="living" data-meta="불당동 1023 · 2024. 08"
+        data-img="img/work/b1023-08-ceiling.jpg" data-alt="등기구와 몰딩이 있는 거실 천장"
+        data-points="천장고와 등기구 위치 실측|몰딩·커튼박스 상태 확인|조명 배선 위치 기록">
+        <div class="cap"><span class="k">Living <b>거실</b></span><h3>거실 천장</h3><p class="meta">불당동 1023 · 2024. 08</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="거실에서 본 주방" data-cat="거실" data-en="Living" data-group="living" data-project="asan"
+        data-space="living,kitchen" data-meta="아산모종이편한 · 2025. 07"
+        data-img="img/work/asan-08-living.jpg" data-alt="거실에서 아일랜드 주방을 바라본 전경"
+        data-points="거실과 주방을 잇는 개방 구성|아일랜드로 나눈 두 공간|바닥 톤을 한 면으로 정리">
+        <div class="cap"><span class="k">Living <b>거실</b></span><h3>거실에서 본 주방</h3><p class="meta">아산모종이편한 · 2025. 07</p></div>
       </button>
 
       <button class="slide" type="button"
@@ -1723,6 +2241,22 @@
       </button>
 
       <button class="slide" type="button"
+        data-title="문간에서 본 안방" data-cat="안방 · 붙박이장" data-en="Bedroom" data-group="bed" data-project="cheongdang"
+        data-space="bed" data-meta="청당롯데캐슬 · 2026"
+        data-img="img/work/cheongdang-09-bedroom-door.jpg" data-alt="문간에서 바라본 안방의 붙박이장과 침대"
+        data-points="문간에서 안방으로 들어서며 본 구도|붙박이장과 침대가 나란히 놓인 배치|창가 커튼으로 빛을 부드럽게">
+        <div class="cap"><span class="k">Bedroom <b>안방 · 붙박이장</b></span><h3>문간에서 본 안방</h3><p class="meta">청당롯데캐슬 · 2026</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="대리석 벽 주방" data-cat="주방 · 전경" data-en="Kitchen" data-group="kitchen" data-project="yonggok"
+        data-space="kitchen" data-meta="용곡한라비발디 · 2025. 03"
+        data-img="img/work/yonggok-09-kitchen.jpg" data-alt="대리석 벽과 화이트 상하부장으로 마감한 주방 전경"
+        data-points="화이트 도어와 대리석 벽 마감으로 통일한 주방|창을 가운데 두고 조리대를 앞뒤로 나눈 배치|상부장을 천장 가까이 올려 마감선을 맞춤">
+        <div class="cap"><span class="k">Kitchen <b>주방 · 전경</b></span><h3>대리석 벽 주방</h3><p class="meta">용곡한라비발디 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
         data-title="세면과 욕조 욕실" data-cat="욕실" data-en="Bath" data-group="bath" data-project="eumbong"
         data-space="bath" data-meta="음봉포스코3차 · 2026. 11"
         data-img="img/work/eumbong-10-bath.jpg" data-alt="거울장과 벽걸이 세면기, 욕조를 한 벽에 모은 욕실"
@@ -1731,11 +2265,115 @@
       </button>
 
       <button class="slide" type="button"
+        data-title="아기방 안에서" data-cat="작은방(아기방) · 실내 뷰" data-en="Kids" data-group="kids" data-project="cheongdang"
+        data-space="bed" data-meta="청당롯데캐슬 · 2026"
+        data-img="img/work/cheongdang-10-kids-inside.jpg" data-alt="창가 유아 침대와 낮은 수납장, 놀이 매트가 있는 아기방"
+        data-points="방 안에서 창가 쪽을 바라본 컷|유아 침대와 낮은 수납장을 벽을 따라|창 앞을 비워 두어 낮 빛이 바닥까지">
+        <div class="cap"><span class="k">Kids <b>작은방(아기방) · 실내 뷰</b></span><h3>아기방 안에서</h3><p class="meta">청당롯데캐슬 · 2026</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="세이지 그린 세면장" data-cat="욕실 · 세면" data-en="Vanity" data-group="bath" data-project="yonggok"
+        data-space="bath" data-meta="용곡한라비발디 · 2025. 03"
+        data-img="img/work/yonggok-10-bath-vanity.jpg" data-alt="세이지 그린으로 도장한 세면장 두 개와 타원 거울, 벽등"
+        data-points="세이지 그린으로 도장한 세면장 두 개|타원 거울과 벽등을 한 쌍으로 맞춤|하부를 띄워 만든 오픈 수납">
+        <div class="cap"><span class="k">Vanity <b>욕실 · 세면</b></span><h3>세이지 그린 세면장</h3><p class="meta">용곡한라비발디 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
         data-title="세면과 거울장" data-cat="욕실" data-en="Vanity" data-group="bath" data-project="eumbong"
         data-space="bath" data-meta="음봉포스코3차 · 2026. 11"
         data-img="img/work/eumbong-11-vanity.jpg" data-alt="거울장과 벽걸이 세면기, 양변기를 한 벽에 모은 욕실"
         data-points="거울장을 벽에 붙여 상판을 비운 세면 자리|벽걸이 세면기와 양변기를 한 벽에|타일 줄눈에 맞춰 정렬한 기기 중심">
         <div class="cap"><span class="k">Vanity <b>욕실</b></span><h3>세면과 거울장</h3><p class="meta">음봉포스코3차 · 2026. 11</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="책장과 놀이 공간" data-cat="작은방(아기방) · 실내 뷰" data-en="Kids" data-group="kids" data-project="cheongdang"
+        data-space="bed" data-meta="청당롯데캐슬 · 2026"
+        data-img="img/work/cheongdang-11-kids-wide.jpg" data-alt="아이 키에 맞춘 낮은 책장과 침대, 둥근 놀이 매트"
+        data-points="안에서 넓게 담은 컷 — 책장과 침대, 놀이 공간|아이 키에 맞춰 낮게 나눈 책장 칸|바닥에 둥근 매트를 깔아 놀이 자리를 만듦">
+        <div class="cap"><span class="k">Kids <b>작은방(아기방) · 실내 뷰</b></span><h3>책장과 놀이 공간</h3><p class="meta">청당롯데캐슬 · 2026</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="욕실 세면 자리" data-cat="욕실 · 전경" data-en="Bath" data-group="bath" data-project="yonggok"
+        data-space="bath" data-meta="용곡한라비발디 · 2025. 03"
+        data-img="img/work/yonggok-11-bath.jpg" data-alt="문간에서 본 세이지 그린 세면장과 타원 거울, 펜던트 조명"
+        data-points="문간에서 본 세면 자리와 창|펜던트 조명과 타원 거울|타일 줄눈에 맞춰 정렬한 기기">
+        <div class="cap"><span class="k">Bath <b>욕실 · 전경</b></span><h3>욕실 세면 자리</h3><p class="meta">용곡한라비발디 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="중문 유리도어 손잡이" data-cat="도어" data-en="Door" data-group="entry" data-project="eumbong"
+        data-space="entry" data-meta="음봉포스코3차 · 2026. 11"
+        data-img="img/work/eumbong-d01-doorhandle.jpg" data-alt="검정 프레임 유리 중문과 가느다란 바 손잡이, 옆으로 선 화이트 벽"
+        data-points="문틀과 같은 검정으로 맞춘 바 손잡이|유리 두께가 드러나는 모서리 마감|벽면과 문틀 사이를 남긴 그림자선">
+        <div class="cap"><span class="k">Door <b>도어</b></span><h3>중문 유리도어 손잡이</h3><p class="meta">음봉포스코3차 · 2026. 11</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="복도에서 본 아기방" data-cat="작은방(아기방) · 복도에서 본 뷰" data-en="Kids" data-group="kids" data-project="cheongdang"
+        data-space="bed,hall" data-meta="청당롯데캐슬 · 2026"
+        data-img="img/work/cheongdang-12-kids-hall.jpg" data-alt="문간에서 바라본 아기방의 책장과 수납, 안쪽 복도"
+        data-points="문간에서 방 안과 복도 동선을 함께 담은 컷|좌우로 낮은 수납장과 책장을 나란히|아이 물건을 손 닿는 높이에 둔 구성">
+        <div class="cap"><span class="k">Kids <b>작은방(아기방) · 복도에서 본 뷰</b></span><h3>복도에서 본 아기방</h3><p class="meta">청당롯데캐슬 · 2026</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="현관 신발장" data-cat="현관 · 신발장" data-en="Entry" data-group="entry" data-project="yonggok"
+        data-space="entry" data-meta="용곡한라비발디 · 2025. 03"
+        data-img="img/work/yonggok-12-entry-shoe.jpg" data-alt="상부장과 하부장으로 나눈 화이트 신발장과 대리석 바닥"
+        data-points="상부장과 하부장으로 나눈 화이트 신발장|가운데를 비워 두어 소품을 올리는 자리로|대리석 바닥과 도어선을 맞춘 마감">
+        <div class="cap"><span class="k">Entry <b>현관 · 신발장</b></span><h3>현관 신발장</h3><p class="meta">용곡한라비발디 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="욕실 타일과 수건걸이" data-cat="욕실" data-en="Bath" data-group="bath" data-project="eumbong"
+        data-space="bath" data-meta="음봉포스코3차 · 2026. 11"
+        data-img="img/work/eumbong-d02-bathlight.jpg" data-alt="대형 타일 벽에 수건걸이를 달고 위에서 아래로 빛을 떨어뜨린 욕실"
+        data-points="줄눈을 최소로 맞춘 대형 타일|코너 간접조명이 만드는 아래 방향 빛|조명선을 가리지 않게 낮춘 수건걸이">
+        <div class="cap"><span class="k">Bath <b>욕실</b></span><h3>욕실 타일과 수건걸이</h3><p class="meta">음봉포스코3차 · 2026. 11</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="현관 중문도어" data-cat="현관 · 중문" data-en="Door" data-group="entry" data-project="yonggok"
+        data-space="entry" data-meta="용곡한라비발디 · 2025. 03"
+        data-img="img/work/yonggok-13-entry-door.jpg" data-alt="회청색으로 도장한 중문 도어와 가운데 아치 모양 유리, 트라버틴 타일 벽"
+        data-points="회청색 도장으로 마감한 중문 도어|가운데 아치 모양 유리로 빛을 통과시킴|트라버틴 타일 벽과 맞춘 도어 프레임">
+        <div class="cap"><span class="k">Door <b>현관 · 중문</b></span><h3>현관 중문도어</h3><p class="meta">용곡한라비발디 · 2025. 03</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="실링팬과 시스템에어컨" data-cat="마감" data-en="Ceiling" data-group="living" data-project="eumbong"
+        data-space="living" data-meta="음봉포스코3차 · 2026. 11"
+        data-img="img/work/eumbong-d03-ceilfan.jpg" data-alt="천장에 나란히 앉힌 실링팬과 시스템에어컨 마감"
+        data-points="기기 두 대를 천장 한 선에 정렬|토출구 주변을 천장과 같은 면으로 마감|몰딩 없이 떨어지는 천장선">
+        <div class="cap"><span class="k">Ceiling <b>마감</b></span><h3>실링팬과 시스템에어컨</h3><p class="meta">음봉포스코3차 · 2026. 11</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="무몰딩 천장 코너" data-cat="마감" data-en="Ceiling" data-group="living" data-project="eumbong"
+        data-space="living" data-meta="음봉포스코3차 · 2026. 11"
+        data-img="img/work/eumbong-d04-ceilingcorner.jpg" data-alt="몰딩 없이 각지게 만나는 천장과 벽의 코너"
+        data-points="몰딩 없이 각을 살린 천장·벽 코너|실크벽지 위로 떨어지는 직선|코너에서 어긋나지 않는 줄">
+        <div class="cap"><span class="k">Ceiling <b>마감</b></span><h3>무몰딩 천장 코너</h3><p class="meta">음봉포스코3차 · 2026. 11</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="상부장 위 다운라이트" data-cat="조명" data-en="Lighting" data-group="kitchen" data-project="eumbong"
+        data-space="kitchen" data-meta="음봉포스코3차 · 2026. 11"
+        data-img="img/work/eumbong-d05-downlight.jpg" data-alt="상부장 위 천장에 네 구 다운라이트를 나란히 앉힌 주방"
+        data-points="상부장 폭에 맞춰 정렬한 다운라이트 4구|상판에 번지지 않게 조정한 빛 각도|상부장 상단과 천장 사이를 일정하게">
+        <div class="cap"><span class="k">Lighting <b>조명</b></span><h3>상부장 위 다운라이트</h3><p class="meta">음봉포스코3차 · 2026. 11</p></div>
+      </button>
+
+      <button class="slide" type="button"
+        data-title="우드 월과 숨은 도어" data-cat="도어" data-en="Door" data-group="wall" data-project="eumbong"
+        data-space="hall" data-meta="음봉포스코3차 · 2026. 11"
+        data-img="img/work/eumbong-d06-wooddoor.jpg" data-alt="우드 마감 벽과 같은 결로 이어진 숨은 도어 경계"
+        data-points="벽과 문을 한 판으로 이은 우드 결|손잡이 없이 남긴 얇은 홈|복도 끝에서 도어가 사라지는 구성">
+        <div class="cap"><span class="k">Door <b>도어</b></span><h3>우드 월과 숨은 도어</h3><p class="meta">음봉포스코3차 · 2026. 11</p></div>
       </button>
 
     </div>
@@ -1782,6 +2420,12 @@
       <span data-cut data-cat="주방·싱크대" data-title="주방에서 복도로" data-img="img/work/eumbong-09-kitchen-passage.jpg" data-space="kitchen,hall" data-project="eumbong" data-alt="양쪽 우드 카운터 사이로 난 주방 동선과 끝의 유리도어" data-points="양쪽 카운터 사이로 난 주방 동선|끝 유리도어로 빛을 들이는 구성|하부장 아래로 이어 붙인 바닥 조명선"></span>
       <span data-cut data-cat="욕실" data-title="세면과 욕조 욕실" data-img="img/work/eumbong-10-bath.jpg" data-space="bath" data-project="eumbong" data-alt="거울장과 벽걸이 세면기, 욕조를 한 벽에 모은 욕실" data-points="세면·욕조를 한 벽에 모은 구성|타일 줄눈을 세로로 맞춘 정렬|거울 뒤 간접조명으로 만든 은은한 빛"></span>
       <span data-cut data-cat="욕실" data-title="세면과 거울장" data-img="img/work/eumbong-11-vanity.jpg" data-space="bath" data-project="eumbong" data-alt="거울장과 벽걸이 세면기, 양변기를 한 벽에 모은 욕실" data-points="거울장을 벽에 붙여 상판을 비운 세면 자리|벽걸이 세면기와 양변기를 한 벽에|타일 줄눈에 맞춰 정렬한 기기 중심"></span>
+      <span data-cut data-cat="도어" data-title="중문 유리도어 손잡이" data-img="img/work/eumbong-d01-doorhandle.jpg" data-space="entry" data-project="eumbong" data-alt="검정 프레임 유리 중문과 가느다란 바 손잡이, 옆으로 선 화이트 벽" data-points="문틀과 같은 검정으로 맞춘 바 손잡이|유리 두께가 드러나는 모서리 마감|벽면과 문틀 사이를 남긴 그림자선"></span>
+      <span data-cut data-cat="욕실" data-title="욕실 타일과 수건걸이" data-img="img/work/eumbong-d02-bathlight.jpg" data-space="bath" data-project="eumbong" data-alt="대형 타일 벽에 수건걸이를 달고 위에서 아래로 빛을 떨어뜨린 욕실" data-points="줄눈을 최소로 맞춘 대형 타일|코너 간접조명이 만드는 아래 방향 빛|조명선을 가리지 않게 낮춘 수건걸이"></span>
+      <span data-cut data-cat="마감" data-title="실링팬과 시스템에어컨" data-img="img/work/eumbong-d03-ceilfan.jpg" data-space="living" data-project="eumbong" data-alt="천장에 나란히 앉힌 실링팬과 시스템에어컨 마감" data-points="기기 두 대를 천장 한 선에 정렬|토출구 주변을 천장과 같은 면으로 마감|몰딩 없이 떨어지는 천장선"></span>
+      <span data-cut data-cat="마감" data-title="무몰딩 천장 코너" data-img="img/work/eumbong-d04-ceilingcorner.jpg" data-space="living" data-project="eumbong" data-alt="몰딩 없이 각지게 만나는 천장과 벽의 코너" data-points="몰딩 없이 각을 살린 천장·벽 코너|실크벽지 위로 떨어지는 직선|코너에서 어긋나지 않는 줄"></span>
+      <span data-cut data-cat="조명" data-title="상부장 위 다운라이트" data-img="img/work/eumbong-d05-downlight.jpg" data-space="kitchen" data-project="eumbong" data-alt="상부장 위 천장에 네 구 다운라이트를 나란히 앉힌 주방" data-points="상부장 폭에 맞춰 정렬한 다운라이트 4구|상판에 번지지 않게 조정한 빛 각도|상부장 상단과 천장 사이를 일정하게"></span>
+      <span data-cut data-cat="도어" data-title="우드 월과 숨은 도어" data-img="img/work/eumbong-d06-wooddoor.jpg" data-space="hall" data-project="eumbong" data-alt="우드 마감 벽과 같은 결로 이어진 숨은 도어 경계" data-points="벽과 문을 한 판으로 이은 우드 결|손잡이 없이 남긴 얇은 홈|복도 끝에서 도어가 사라지는 구성"></span>
     </div>
 
     <div class="proj" data-id="chawon" data-name="차원 CHAONE" data-en="Chawon · CHAONE"
@@ -1822,6 +2466,74 @@
       <span data-cut data-cat="욕실 · 전경" data-title="욕실 세면 자리" data-img="img/work/yonggok-11-bath.jpg" data-space="bath" data-project="yonggok" data-alt="문간에서 본 세이지 그린 세면장과 타원 거울, 펜던트 조명" data-points="문간에서 본 세면 자리와 창|펜던트 조명과 타원 거울|타일 줄눈에 맞춰 정렬한 기기"></span>
       <span data-cut data-cat="현관 · 신발장" data-title="현관 신발장" data-img="img/work/yonggok-12-entry-shoe.jpg" data-space="entry" data-project="yonggok" data-alt="상부장과 하부장으로 나눈 화이트 신발장과 대리석 바닥" data-points="상부장과 하부장으로 나눈 화이트 신발장|가운데를 비워 두어 소품을 올리는 자리로|대리석 바닥과 도어선을 맞춘 마감"></span>
       <span data-cut data-cat="현관 · 중문" data-title="현관 중문도어" data-img="img/work/yonggok-13-entry-door.jpg" data-space="entry" data-project="yonggok" data-alt="회청색으로 도장한 중문 도어와 가운데 아치 모양 유리, 트라버틴 타일 벽" data-points="회청색 도장으로 마감한 중문 도어|가운데 아치 모양 유리로 빛을 통과시킴|트라버틴 타일 벽과 맞춘 도어 프레임"></span>
+    </div>
+
+    <div class="proj" data-id="baekseok" data-name="백석아이파크3차" data-en="Baekseok iPark 3rd"
+         data-no="SEOLDAM NO.05" data-sub="Island Kitchen &amp; Appliance Storage"
+         data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·다이닝·도어·가전 수납 · 토탈"
+         data-meta="백석아이파크3차 · 2024. 12" data-date="2024. 12" data-cover="img/work/baekseok-01-kitchen-wide.jpg"
+         data-es="img/work/baekseok-01-kitchen-wide.jpg|img/work/baekseok-02-island.jpg"
+         data-alt="아일랜드와 화이트 상부장, 우드 하부장으로 마감한 백석아이파크3차 주방"
+         data-summary="아일랜드를 중심으로 주방과 다이닝을 잇고, 가전과 수납을 벽 안으로 들인 아파트 시공입니다. 화이트 상부장과 우드 하부장을 나눠 톤을 잡고, 중문과 슬라이딩 도어까지 같은 선으로 정리했습니다.">
+      <span data-cut data-cat="주방" data-title="주방 전경" data-img="img/work/baekseok-01-kitchen-wide.jpg" data-space="kitchen" data-project="baekseok" data-alt="아일랜드와 화이트 상부장, 우드 하부장을 한 톤으로 맞춘 주방 전경" data-points="ㄷ자 조리대와 아일랜드를 잇는 동선|상부장을 천장까지 올려 상단 마감선을 정리|우드 하부장으로 바닥 톤과 연결"></span>
+      <span data-cut data-cat="주방" data-title="아일랜드와 방향" data-img="img/work/baekseok-02-island.jpg" data-space="kitchen" data-project="baekseok" data-alt="아일랜드 뒤로 방 복도가 이어지는 주방" data-points="아일랜드를 축으로 세운 조리 동선|아일랜드 하부를 띄워 만든 그림자선|복도와 주방 사이를 비운 개방 구성"></span>
+      <span data-cut data-cat="주방" data-title="창가 조리대" data-img="img/work/baekseok-03-window-run.jpg" data-space="kitchen" data-project="baekseok" data-alt="창을 등지고 선 조리대와 상부장" data-points="창 아래까지 이어 붙인 조리대|창틀과 상부장 사이 간격을 일정하게|후드 하부까지 이어지는 라인 조명"></span>
+      <span data-cut data-cat="주방" data-title="싱크대와 창" data-img="img/work/baekseok-04-sink.jpg" data-space="kitchen" data-project="baekseok" data-alt="창가에 앉힌 스테인리스 싱크볼과 수전" data-points="창 중심에 맞춰 앉힌 싱크볼|상판 두께를 그대로 드러낸 앞면|후드와 상부장 사이를 이은 빛"></span>
+      <span data-cut data-cat="다이닝" data-title="다이닝" data-img="img/work/baekseok-05-dining.jpg" data-space="dining,living" data-project="baekseok" data-alt="아일랜드와 마주 보는 다이닝 테이블과 의자" data-points="아일랜드 옆으로 붙인 다이닝 자리|식탁 위 펜던트를 낮게 맞춤|창가까지 트인 거실 동선"></span>
+      <span data-cut data-cat="도어" data-title="중문 슬라이딩 도어" data-img="img/work/baekseok-06-door.jpg" data-space="entry" data-project="baekseok" data-alt="검정 프레임과 우드 패널로 나눈 슬라이딩 도어" data-points="검정 프레임과 우드 패널의 대비|레일을 상부에 감춘 슬라이딩|복도 폭에 맞춘 문짝 분할"></span>
+      <span data-cut data-cat="주방" data-title="오븐장과 인덕션" data-img="img/work/baekseok-07-oven.jpg" data-space="kitchen" data-project="baekseok" data-alt="인덕션 아래에 빌트인 오븐을 앉힌 조리대" data-points="인덕션과 오븐을 한 기둥에 정렬|빌트인 기기 둘레를 일정한 이격으로|상판 앞면을 얇게 떨어뜨린 마감"></span>
+      <span data-cut data-cat="수납" data-title="가전 수납" data-img="img/work/baekseok-08-appliance.jpg" data-space="fridge" data-project="baekseok" data-alt="로봇청소기와 청소기를 넣은 가전 수납장" data-points="가전 키에 맞춘 수납 기둥|문을 열면 안쪽까지 마감한 면|하부를 띄워 만든 충전 자리"></span>
+    </div>
+
+    <div class="proj" data-id="habil" data-name="불당동일하이빌" data-en="Buldang-dong Ilhaiville"
+         data-no="SEOLDAM NO.06" data-sub="White Cabinet &amp; Shadow Gap"
+         data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·아일랜드·도어 · 주방 토탈"
+         data-meta="불당동일하이빌 · 2025. 03" data-date="2025. 03" data-cover="img/work/habil-01-kitchen-wide.jpg"
+         data-es="img/work/habil-01-kitchen-wide.jpg|img/work/habil-03-island.jpg"
+         data-alt="화이트 상부장과 아일랜드로 마감한 불당동일하이빌 주방"
+         data-summary="화이트 수납으로 벽을 채우고 아일랜드 하나로 조리와 식사를 나눈 주방 시공입니다. 상부장 하단과 상판 앞면을 얇게 떨어뜨려 그림자선을 만들고, 슬라이딩 도어로 거실과 주방 사이를 가볍게 나눴습니다.">
+      <span data-cut data-cat="주방" data-title="주방 전경" data-img="img/work/habil-01-kitchen-wide.jpg" data-space="kitchen" data-project="habil" data-alt="화이트 상부장과 아일랜드로 마감한 주방 전경" data-points="벽면을 가득 채운 화이트 수납|아일랜드 하나로 나눈 조리와 식사|상부장과 천장 사이를 남긴 이격"></span>
+      <span data-cut data-cat="주방" data-title="조리대" data-img="img/work/habil-02-cooktop.jpg" data-space="kitchen" data-project="habil" data-alt="ㄷ자로 이어지는 조리대와 상부장" data-points="ㄷ자로 감싼 조리 동선|후드와 상부장을 한 면으로 정리|상판과 벽면 사이를 맞춘 줄눈"></span>
+      <span data-cut data-cat="주방" data-title="아일랜드" data-img="img/work/habil-03-island.jpg" data-space="kitchen" data-project="habil" data-alt="아일랜드 상판과 오븐, 창가 조리대가 이어지는 주방" data-points="아일랜드에 앉힌 빌트인 오븐|아일랜드 폭에 맞춘 상판 처짐|창가 조리대까지 이어지는 상판 톤"></span>
+      <span data-cut data-cat="주방" data-title="상부장과 창" data-img="img/work/habil-04-upper.jpg" data-space="kitchen" data-project="habil" data-alt="창을 사이에 두고 상부장과 조리대를 이은 주방" data-points="창틀을 피해 나눈 상부장|창 아래로 이어지는 상판|상부장 하단을 한 선으로 맞춤"></span>
+      <span data-cut data-cat="조명" data-title="아일랜드 하부 조명" data-img="img/work/habil-05-underlight.jpg" data-space="kitchen" data-project="habil" data-alt="아일랜드 하부에 선 조명과 상판 아래 그림자" data-points="아일랜드 하부에 감춘 간접조명|상판 두께를 살린 앞면 라인|다운라이트와 겹치지 않게 잡은 조도"></span>
+      <span data-cut data-cat="도어" data-title="슬라이딩 도어" data-img="img/work/habil-06-sliding.jpg" data-space="entry,kitchen" data-project="habil" data-alt="아일랜드 너머로 보이는 검정 프레임 슬라이딩 도어" data-points="검정 프레임으로 선을 세운 슬라이딩|주방과 방을 나누는 유리 도어|문 너머까지 같은 바닥 톤"></span>
+      <span data-cut data-cat="주방" data-title="싱크볼" data-img="img/work/habil-07-sink.jpg" data-space="kitchen" data-project="habil" data-alt="스테인리스 싱크볼과 수전, 창가 조리대" data-points="싱크볼 둘레를 최소로 남긴 상판|수전 위치를 창 중심에 맞춤|상판 앞면을 얇게 떨어뜨린 마감"></span>
+      <span data-cut data-cat="거실" data-title="거실에서 본 주방" data-img="img/work/habil-08-living.jpg" data-space="living,kitchen" data-project="habil" data-alt="거실에서 주방과 슬라이딩 도어를 바라본 전경" data-points="거실과 주방을 잇는 개방 구성|아일랜드로 나눈 두 공간|도어와 수납을 한 톤으로 정리"></span>
+    </div>
+
+    <div class="proj" data-id="b1023" data-name="불당동 1023" data-en="Buldang-dong 1023"
+         data-no="SEOLDAM NO.07" data-sub="Site Survey Before Demolition"
+         data-kind="주거" data-kind-label="주거 · 아파트" data-scope="실측·철거 전 기록 · 전 구간"
+         data-meta="불당동 1023 · 2024. 08" data-date="2024. 08" data-cover="img/work/b1023-01-living.jpg"
+         data-es="img/work/b1023-01-living.jpg|img/work/b1023-04-kitchen.jpg"
+         data-alt="철거 전 실측 단계에서 담은 불당동 1023 거실"
+         data-summary="철거 전 실측 단계에서 남긴 현장 기록입니다. 방마다 창과 문, 수납 자리, 설비 위치를 같은 각도로 담아 두고 이 기록을 기준으로 새 도면을 잡습니다. 완공 컷이 아니라 착공 전 상태입니다.">
+      <span data-cut data-cat="거실" data-title="거실에서 주방" data-img="img/work/b1023-01-living.jpg" data-space="living" data-project="b1023" data-alt="빈 거실에서 주방을 바라본 철거 전 현장" data-points="철거 전 실측 기준으로 남긴 전경|주방과 거실 경계 확인|바닥·벽 마감 상태 기록"></span>
+      <span data-cut data-cat="안방" data-title="안방" data-img="img/work/b1023-02-bedroom.jpg" data-space="bed" data-project="b1023" data-alt="창과 붙박이 자리를 확인한 안방" data-points="붙박이장 자리와 창 위치 실측|문 위치와 동선 확인|마감 교체 범위 기록"></span>
+      <span data-cut data-cat="거실" data-title="창가" data-img="img/work/b1023-03-window.jpg" data-space="living" data-project="b1023" data-alt="창을 등진 방의 바닥과 벽 상태" data-points="창틀과 벽체 상태 확인|바닥 수평과 마감 상태|커튼박스 유무 기록"></span>
+      <span data-cut data-cat="주방" data-title="주방" data-img="img/work/b1023-04-kitchen.jpg" data-space="kitchen" data-project="b1023" data-alt="수납과 조리대가 놓인 주방 전경" data-points="기존 수납과 상판 상태 기록|후드·조리대 위치 실측|급배수 위치 확인"></span>
+      <span data-cut data-cat="욕실" data-title="욕실" data-img="img/work/b1023-05-bath.jpg" data-space="bath" data-project="b1023" data-alt="세면대와 욕조가 있는 욕실" data-points="타일과 위생기구 상태 기록|배관 위치와 벽체 두께 확인|환기·방수 범위 점검"></span>
+      <span data-cut data-cat="입구" data-title="중문과 복도" data-img="img/work/b1023-06-entry.jpg" data-space="entry" data-project="b1023" data-alt="현관에서 복도를 바라본 철거 전 상태" data-points="현관문과 중문 위치 확인|복도 폭 실측|신발장 자리 기록"></span>
+      <span data-cut data-cat="거실" data-title="발코니 창" data-img="img/work/b1023-07-balcony.jpg" data-space="living" data-project="b1023" data-alt="발코니 창과 바닥 타일이 보이는 방" data-points="창호와 발코니 경계 확인|바닥 타일 상태 기록|단열·결로 흔적 점검"></span>
+      <span data-cut data-cat="거실" data-title="거실 천장" data-img="img/work/b1023-08-ceiling.jpg" data-space="living" data-project="b1023" data-alt="등기구와 몰딩이 있는 거실 천장" data-points="천장고와 등기구 위치 실측|몰딩·커튼박스 상태 확인|조명 배선 위치 기록"></span>
+    </div>
+
+    <div class="proj" data-id="asan" data-name="아산모종이편한" data-en="Asan Mojong"
+         data-no="SEOLDAM NO.08" data-sub="Fridge Wall &amp; Sliding Storage"
+         data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·냉장고장·붙박이장 · 수납 중심"
+         data-meta="아산모종이편한 · 2025. 07" data-date="2025. 07" data-cover="img/work/asan-01-fridge.jpg"
+         data-es="img/work/asan-01-fridge.jpg|img/work/asan-02-kitchen-dining.jpg"
+         data-alt="냉장고와 수납장을 한 면으로 맞춘 아산모종이편한 냉장고장"
+         data-summary="냉장고 두 대를 수납장과 한 면으로 묶고, 복도 벽을 붙박이장으로 채운 아파트 시공입니다. 화이트 도어에 검정 라인 하나로 리듬을 만들고, 아일랜드 주방과 다이닝을 같은 톤으로 이었습니다.">
+      <span data-cut data-cat="냉장고장" data-title="냉장고장" data-img="img/work/asan-01-fridge.jpg" data-space="fridge" data-project="asan" data-alt="냉장고 두 대를 수납장과 한 면으로 맞춘 냉장고장" data-points="냉장고를 수납장과 같은 면으로|키 높이를 맞춘 상부 수납|기기 둘레를 일정하게 남긴 이격"></span>
+      <span data-cut data-cat="주방" data-title="주방과 다이닝" data-img="img/work/asan-02-kitchen-dining.jpg" data-space="kitchen,dining" data-project="asan" data-alt="주방 아일랜드와 다이닝 테이블이 이어지는 전경" data-points="아일랜드와 식탁을 나란히 놓은 구성|상부장 하단을 한 선으로 정리|창가까지 트인 동선"></span>
+      <span data-cut data-cat="도어" data-title="주방과 우드 도어" data-img="img/work/asan-03-wooddoor.jpg" data-space="kitchen,entry" data-project="asan" data-alt="화이트 수납 사이로 우드 도어를 세운 주방" data-points="우드 도어로 시선을 모으는 구성|수납장과 문틀 사이를 맞춘 줄|상부·하부 수납을 같은 톤으로"></span>
+      <span data-cut data-cat="붙박이장" data-title="붙박이장" data-img="img/work/asan-04-wardrobe.jpg" data-space="builtin,hall" data-project="asan" data-alt="복도 벽을 따라 이어지는 화이트 붙박이장" data-points="벽 길이에 맞춰 나눈 문짝|손잡이 없이 남긴 홈|천장까지 올려 마감선을 감춤"></span>
+      <span data-cut data-cat="붙박이장" data-title="붙박이장 도어" data-img="img/work/asan-05-wardrobe-door.jpg" data-space="builtin" data-project="asan" data-alt="검정 라인을 넣은 붙박이장 도어를 정면에서 본 컷" data-points="도어를 가로지르는 검정 라인|문짝 분할을 규칙적으로|상단 마감선을 천장에 붙여 정리"></span>
+      <span data-cut data-cat="주방" data-title="아일랜드 주방" data-img="img/work/asan-06-island.jpg" data-space="kitchen" data-project="asan" data-alt="아일랜드를 중심으로 수납이 이어지는 주방" data-points="아일랜드를 축으로 선 조리 동선|상판 앞면을 얇게 처리|수납과 아일랜드를 같은 톤으로"></span>
+      <span data-cut data-cat="주방" data-title="주방 코너" data-img="img/work/asan-07-corner.jpg" data-space="kitchen" data-project="asan" data-alt="코너를 따라 이어지는 조리대와 상부장" data-points="코너에서 끊기지 않는 상판|상부장과 후드 라인 정리|아일랜드와 마주 보는 조리 자리"></span>
+      <span data-cut data-cat="거실" data-title="거실에서 본 주방" data-img="img/work/asan-08-living.jpg" data-space="living,kitchen" data-project="asan" data-alt="거실에서 아일랜드 주방을 바라본 전경" data-points="거실과 주방을 잇는 개방 구성|아일랜드로 나눈 두 공간|바닥 톤을 한 면으로 정리"></span>
     </div>
 
   </div>
