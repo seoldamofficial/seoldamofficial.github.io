@@ -795,6 +795,43 @@
   .more-link span{font-family:var(--latin);font-size:13px;line-height:1;transition:transform .4s var(--ease)}
   .more-link:hover span{transform:translateX(5px)}
 
+  /* ── 한 화면에 한 섹션씩 부드럽게 자리 잡기 (r16) ────────────
+     scroll-snap-type 은 mandatory 가 아니라 proximity. 스와이프·휠 한 번이
+     섹션 경계에 가까워졌을 때만 그 시작선으로 부드럽게 끌어당기고,
+     Projects·Contact 처럼 한 화면보다 긴 섹션 안에서는 스크롤을 붙잡지 않는다.
+     Atelier·Essential 은 min-height:100svh + 세로 가운데 정렬로, 화면 높이가
+     어떤 값이든 딱 한 화면에 앉고 남는 여백은 위아래로 고르게 나뉜다. */
+  html{scroll-snap-type:y proximity}
+  @media (min-width:861px){
+    .fs-hero,.at,.fl,.es,.pj,.contact{scroll-snap-align:start}
+
+    /* 한 화면 = 한 섹션. 내용이 화면보다 길어지면 섹션이 그만큼 늘어난다(잘리지 않는다). */
+    .at,.es{display:flex;flex-direction:column;justify-content:center;min-height:100svh}
+
+    /* 상하 여백·간격도 화면 높이에 맞춘다 — 짧은 노트북 화면에서
+       섹션이 반쯤 잘리지 않도록. (vw 만 쓰면 900px 높이에서 넘쳤다) */
+    .at{padding-top:clamp(64px,min(8.4vw,10svh),124px);padding-bottom:clamp(40px,min(7vw,6.4svh),96px)}
+    .at-title{font-size:clamp(30px,min(5.6vw,7.4svh),82px)}
+    .at-grid{margin-top:clamp(26px,min(4.6vw,4.4svh),58px)}
+    .at-card:nth-child(2){margin-top:clamp(22px,min(5vw,4.6svh),76px)}
+    .at-shot{max-height:33svh}
+
+    .es{padding-top:clamp(60px,min(8.4vw,10svh),124px);padding-bottom:clamp(40px,min(8.4vw,6svh),124px)}
+    .es-title{font-size:clamp(32px,min(5.2vw,7svh),76px)}
+    .es-grid{margin-top:clamp(26px,min(5vw,3.4svh),64px)}
+    .es-card:nth-child(2){margin-top:clamp(0px,min(3.2vw,3svh),52px)}
+    .es-card:nth-child(3){margin-top:clamp(0px,min(1.6vw,1.6svh),26px)}
+    .es-shot{max-height:34svh}
+
+    /* 현장 필름도 한 화면 */
+    .fl{height:100svh;min-height:520px;max-height:none}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-snap-type:none}
+  }
+
+
   /* ── r14 헤더 보정 (상담신청 알약 · 모바일 노출) ─────────── */
   .hdr .nav-cta{
     background:var(--terra);color:#fff;border-color:var(--terra);
@@ -1309,7 +1346,7 @@
           <p class="sec-label2"><span class="n">03</span><span class="bar"></span>Projects</p>
           <h2 class="pj-title">Selected <em>Projects</em></h2>
         </div>
-        <p class="pj-desc">세 현장 32컷. 카드를 누르면 완공 사진을 넘겨 볼 수 있고, 현장 히스토리에서 철거부터 마감까지의 과정을 함께 봅니다.</p>
+        <p class="pj-desc">네 현장 45컷. 카드를 누르면 완공 사진을 넘겨 볼 수 있고, 현장 히스토리에서 철거부터 마감까지의 과정을 함께 봅니다.</p>
       </div>
 
       <div class="pj-bar" id="pj-filter" role="group" aria-label="프로젝트 분류"></div>
@@ -1366,6 +1403,24 @@
           <div class="pj-btns">
             <button type="button" data-open-project="chawon">완공 사진 9컷 <i aria-hidden="true">→</i></button>
             <button class="is-hist" type="button" data-open-history="chawon">현장 히스토리 <i aria-hidden="true">→</i></button>
+          </div>
+        </article>
+
+        <article class="pj-card rv" data-rv data-kind="주거">
+          <button class="pj-open" type="button" data-open-project="yonggok" aria-label="용곡한라비발디 완공 사진 13컷 보기">
+            <span class="pj-ph">
+              <span class="pj-no">SEOLDAM NO.04</span>
+              <img src="img/work/wide-yonggok.jpg" alt="창가 벤치와 서랍을 붙인 용곡한라비발디 드레스룸" width="1600" height="900" loading="lazy" decoding="async">
+            </span>
+            <span class="pj-body">
+              <span class="pj-k">SEOLDAM NO.04<span class="kind">주거 · 아파트</span></span>
+              <span class="pj-n">용곡한라비발디<span class="pj-sub">Fluted Panels &amp; Brass Line</span></span>
+              <span class="pj-go">13컷 <i aria-hidden="true">→</i></span>
+            </span>
+          </button>
+          <div class="pj-btns">
+            <button type="button" data-open-project="yonggok">완공 사진 13컷 <i aria-hidden="true">→</i></button>
+            <button class="is-hist" type="button" data-open-history="yonggok">현장 히스토리 <i aria-hidden="true">→</i></button>
           </div>
         </article>
       </div>
@@ -1662,6 +1717,27 @@
       <span data-cut data-cat="시술" data-title="원장실 · 1인 시술실" data-img="img/work/chawon-09-director.jpg" data-space="commercial" data-project="chawon" data-alt="커튼월 옆에 베드를 놓은 1인 시술실" data-points="원장실로 쓰는 1인 시술실|커튼월 바로 옆에 놓은 베드|낮 시간 빛을 받도록 창가에 잡은 자리"></span>
     </div>
 
+    <div class="proj" data-id="yonggok" data-name="용곡한라비발디" data-en="Yonggok Halla Vivaldi"
+         data-no="SEOLDAM NO.04" data-sub="Fluted Panels &amp; Brass Line"
+         data-kind="주거" data-kind-label="주거 · 아파트" data-scope="드레스룸·주방·욕실·현관 · 토탈"
+         data-meta="용곡한라비발디 · 2025. 03" data-date="2025. 03" data-cover="img/work/yonggok-03-dress-drawer.jpg"
+         data-alt="창가 벤치와 서랍을 붙인 용곡한라비발디 드레스룸"
+         data-summary="안방을 드레스룸으로 바꾼 아파트 시공입니다. 양쪽 벽을 화이트 키큰장과 유리장으로 채우고 가운데에 아일랜드와 벤치를 두었습니다. 세로 홈을 새긴 도어에 브론즈 손잡이를 맞추고, 주방·욕실·현관까지 같은 톤으로 정리했습니다.">
+      <span data-cut data-cat="드레스룸 · 전경" data-title="창가까지 이어진 드레스룸" data-img="img/work/yonggok-01-dress-window.jpg" data-space="dress" data-project="yonggok" data-alt="양쪽 벽을 화이트 키큰장과 유리장으로 채우고 창가에 낮은 수납과 벤치를 둔 드레스룸" data-points="양쪽 벽을 화이트 키큰장과 유리장으로 가득 채운 구성|가운데 창가 쪽을 낮춰 앉을 자리와 수납을 함께|세로 홈 도어에 브론즈 긴 손잡이를 맞춘 전면"></span>
+      <span data-cut data-cat="드레스룸 · 아일랜드" data-title="아일랜드를 세운 드레스룸" data-img="img/work/yonggok-02-dress-island.jpg" data-space="dress" data-project="yonggok" data-alt="가운데 아일랜드 수납과 벤치를 두고 양쪽을 옷장으로 채운 드레스룸" data-points="가운데 아일랜드를 세워 양쪽으로 동선을 나눈 배치|천장 코브 조명을 벽 위로 돌려 옷장 앞을 고르게|왼쪽 유리장과 오른쪽 홈 패널 장으로 나눈 마감"></span>
+      <span data-cut data-cat="드레스룸 · 벤치" data-title="벤치코너와 서랍" data-img="img/work/yonggok-03-dress-drawer.jpg" data-space="dress,builtin" data-project="yonggok" data-alt="아일랜드에 붙인 패브릭 벤치와 그 아래 서랍, 옆의 유리장" data-points="아일랜드에 붙여 만든 패브릭 벤치와 그 아래 서랍|옷을 고르며 앉을 자리를 수납과 한 몸으로|유리장 옆 서랍장으로 작은 물건 자리를 따로"></span>
+      <span data-cut data-cat="드레스룸 · 창가" data-title="플릿 패널과 창가 벤치" data-img="img/work/yonggok-04-dress-panel.jpg" data-space="builtin,dress" data-project="yonggok" data-alt="세로 홈을 새긴 화이트 패널 도어와 창가 쪽 낮은 벤치" data-points="세로 홈을 새긴 플릿 패널 도어를 천장까지|창가 쪽에 낮춰 만든 벤치와 등받이 패널|패널의 세로선과 긴 손잡이를 같은 축에 맞춤"></span>
+      <span data-cut data-cat="드레스룸 · 후크월" data-title="후크월 벤치" data-img="img/work/yonggok-05-dress-hook.jpg" data-space="dress" data-project="yonggok" data-alt="세로 패널 벽감에 브론즈 후크를 한 줄로 단 후크월과 아래 벤치" data-points="벽감 안쪽을 세로 패널로 마감하고 브론즈 후크를 한 줄로|벽감 아래는 서랍과 쿠션 벤치, 위에는 상부 수납|자주 쓰는 가방·스카프를 걸어 두는 자리"></span>
+      <span data-cut data-cat="드레스룸 · 창가" data-title="창가 자리" data-img="img/work/yonggok-06-dress-windowseat.jpg" data-space="dress" data-project="yonggok" data-alt="창 옆 좁은 벽에 후크와 상부 수납, 아래에 서랍 벤치를 넣은 드레스룸" data-points="창 옆 좁은 벽도 후크와 상부 수납으로 마감|아래는 서랍 벤치로 앉을 자리를 겸하게|창틀과 수납장 사이 틈을 남기지 않은 마감"></span>
+      <span data-cut data-cat="드레스룸 · 화장대" data-title="화장대와 거울" data-img="img/work/yonggok-07-dress-vanity.jpg" data-space="dress" data-project="yonggok" data-alt="장 사이를 비워 만든 화장대와 테두리에 빛을 두른 사각 거울" data-points="장 사이를 비워 만든 화장대 자리|테두리에 빛을 두른 사각 거울|서랍을 얕게 나눠 화장품을 바로 꺼내게"></span>
+      <span data-cut data-cat="드레스룸 · 야간" data-title="야간 드레스룸" data-img="img/work/yonggok-08-dress-night.jpg" data-space="dress" data-project="yonggok" data-alt="밤에 코브 조명만 켠 드레스룸 전경과 가운데 벤치" data-points="밤에 본 드레스룸 — 코브 조명만 남긴 상태|복도에서 방 안으로 이어지는 시선|낮과 다른 표정을 만드는 간접조명"></span>
+      <span data-cut data-cat="주방 · 전경" data-title="대리석 벽 주방" data-img="img/work/yonggok-09-kitchen.jpg" data-space="kitchen" data-project="yonggok" data-alt="대리석 벽과 화이트 상하부장으로 마감한 주방 전경" data-points="화이트 도어와 대리석 벽 마감으로 통일한 주방|창을 가운데 두고 조리대를 앞뒤로 나눈 배치|상부장을 천장 가까이 올려 마감선을 맞춤"></span>
+      <span data-cut data-cat="욕실 · 세면" data-title="세이지 그린 세면장" data-img="img/work/yonggok-10-bath-vanity.jpg" data-space="bath" data-project="yonggok" data-alt="세이지 그린으로 도장한 세면장 두 개와 타원 거울, 벽등" data-points="세이지 그린으로 도장한 세면장 두 개|타원 거울과 벽등을 한 쌍으로 맞춤|하부를 띄워 만든 오픈 수납"></span>
+      <span data-cut data-cat="욕실 · 전경" data-title="욕실 세면 자리" data-img="img/work/yonggok-11-bath.jpg" data-space="bath" data-project="yonggok" data-alt="문간에서 본 세이지 그린 세면장과 타원 거울, 펜던트 조명" data-points="문간에서 본 세면 자리와 창|펜던트 조명과 타원 거울|타일 줄눈에 맞춰 정렬한 기기"></span>
+      <span data-cut data-cat="현관 · 신발장" data-title="현관 신발장" data-img="img/work/yonggok-12-entry-shoe.jpg" data-space="entry" data-project="yonggok" data-alt="상부장과 하부장으로 나눈 화이트 신발장과 대리석 바닥" data-points="상부장과 하부장으로 나눈 화이트 신발장|가운데를 비워 두어 소품을 올리는 자리로|대리석 바닥과 도어선을 맞춘 마감"></span>
+      <span data-cut data-cat="현관 · 중문" data-title="현관 중문도어" data-img="img/work/yonggok-13-entry-door.jpg" data-space="entry" data-project="yonggok" data-alt="회청색으로 도장한 중문 도어와 가운데 아치 모양 유리, 트라버틴 타일 벽" data-points="회청색 도장으로 마감한 중문 도어|가운데 아치 모양 유리로 빛을 통과시킴|트라버틴 타일 벽과 맞춘 도어 프레임"></span>
+    </div>
+
   </div>
 
 </main>
@@ -1861,6 +1937,47 @@
      {
       "src": "img/work/chawon-01-reception.jpg",
       "cap": "완공한 차원 CHAONE 리셉션"
+     }
+    ]
+   }
+  ]
+ },
+ "yonggok": {
+  "no": "SEOLDAM NO.04",
+  "name": "용곡한라비발디",
+  "sub": "Fluted Panels & Brass Line",
+  "scope": "드레스룸·주방·욕실·현관 · 토탈",
+  "steps": [
+   {
+    "no": "01",
+    "t": "실측 · 철거",
+    "d": "2025. 02",
+    "x": "안방 수납과 문틀을 걷어 내고, 벽·바닥 상태와 콘센트 위치를 확인해 도면에 옮겼습니다.",
+    "photos": []
+   },
+   {
+    "no": "02",
+    "t": "목공 · 장·도어",
+    "d": "2025. 03",
+    "x": "드레스룸 양쪽 키큰장과 유리장, 가운데 아일랜드를 제작해 들이고 도어를 맞췄습니다.",
+    "photos": []
+   },
+   {
+    "no": "03",
+    "t": "마감 · 조명·손잡이",
+    "d": "2025. 03",
+    "x": "브론즈 손잡이와 후크, 천장 코브 조명을 올리고 주방·욕실·현관 마감을 이어서 정리했습니다.",
+    "photos": []
+   },
+   {
+    "no": "04",
+    "t": "완공 · 점검",
+    "d": "2025. 03. 30~31",
+    "x": "도어 유격과 수평을 확인하고 청소한 뒤 완공 사진 13컷을 남겼습니다.",
+    "photos": [
+     {
+      "src": "img/work/yonggok-01-dress-window.jpg",
+      "cap": "완공한 용곡한라비발디 드레스룸"
      }
     ]
    }
@@ -3204,8 +3321,8 @@
 
     var LABELS = [['living', '거실'], ['kitchen', '주방'], ['dining', '다이닝'],
                   ['fridge', '냉장고장'], ['vitrine', '장식장(유리장)'], ['builtin', '붙박이장'],
-                  ['entry', '현관·중문'], ['hall', '복도'], ['bed', '안방·아기방'],
-                  ['bath', '욕실'], ['commercial', '상가·아치']];
+                  ['dress', '드레스룸'], ['entry', '현관·중문'], ['hall', '복도'],
+                  ['bed', '안방·아기방'], ['bath', '욕실'], ['commercial', '상가·아치']];
 
     var cuts = all('.proj-src span[data-cut]').map(function(c){
       return {
@@ -3234,7 +3351,7 @@
 
     function buildSpaceBar(){
       spaceBar.innerHTML = '';
-      var groups = [['all', '전체 32컷', cuts.length]].concat(LABELS.map(function(l){
+      var groups = [['all', '전체 ' + cuts.length + '컷', cuts.length]].concat(LABELS.map(function(l){
         return [l[0], l[1], cuts.filter(function(c){ return c.spaces.indexOf(l[0]) >= 0; }).length];
       }).filter(function(g){ return g[2] > 0; }));
 
