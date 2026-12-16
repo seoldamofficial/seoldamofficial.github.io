@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>r25 probe</title>
+<style>html,body{margin:0;background:#111}iframe{border:0;display:block}</style></head>
+<body>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var w = +(q.get('w') || 1440), h = +(q.get('h') || 900), u = q.get('u') || 'index.html';
+  var fr = document.createElement('iframe');
+  fr.style.width = w + 'px'; fr.style.height = h + 'px';
+  fr.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 'cb=' + Date.now();
+  document.body.appendChild(fr);
+  fr.addEventListener('load', function(){
+    var d = fr.contentDocument;
+    var hold = q.get('hold') || '';
+    if (hold === '1'){
+      var hv = d.getElementById('hero-reel');
+      if (hv) try { hv.pause(); } catch(e){}
+      var med = d.querySelector('.fs-media'); if (med) med.classList.remove('is-video');
+      var v = d.getElementById('hero-reel'); if (v) v.style.opacity = '0';
+    }
+  });
+})();
+</script>
+</body></html>
