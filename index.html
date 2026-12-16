@@ -4152,8 +4152,10 @@
     all('.pj-card').forEach(function(card){
       var open = card.querySelector('.pj-open');
       if (!open) return;
+      /* 사진 영역(.pj-ph) 전체를 스와이프 대상으로 — 사진 위 어디를 끌어도 넘어가고,
+         끌고 난 클릭은 삼켜서 팝업이 열리지 않는다(화살표·배지 위에서 끌어도 같다). */
       photoCard(card, {
-        box: '.pj-slides',
+        box: '.pj-ph',
         auto: false,
         swipe: true,
         counter: '.pj-cnt',
