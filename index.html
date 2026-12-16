@@ -180,7 +180,7 @@
     color:var(--hfg);background:var(--hbg);border-bottom:1px solid var(--hhair);
     transition:height .45s var(--ease),background .45s var(--ease),border-color .45s var(--ease),color .35s ease;
   }
-  .hdr .nav{display:flex;align-items:center;gap:clamp(12px,2.2vw,28px);height:100%}
+  .hdr .nav{display:flex;align-items:center;gap:clamp(12px,1.9vw,26px);height:100%}
   .hdr.scrolled,body.no-hero .hdr{
     height:60px;--hfg:var(--ink);--hbg:rgba(246,242,234,.97);--hhair:var(--hair);
     --cta-bg:var(--ink);--cta-fg:var(--paper);--tel-br:var(--hair-strong);
@@ -201,6 +201,8 @@
   .nav .link:hover{opacity:1}
   .nav .link:hover::after,.nav .link[aria-current="page"]::after{transform:scaleX(1)}
   .nav .link[aria-current="page"]{opacity:1}
+  .lk-ext{font-style:normal;font-family:var(--latin);font-size:.62em;line-height:1;margin-left:4px;opacity:.6;vertical-align:.3em}
+  .nav .lk-ext{font-size:9px;vertical-align:.12em}
   .nav .tel{
     font-family:var(--num);font-weight:600;font-size:12.5px;letter-spacing:.05em;font-variant-numeric:lining-nums;
     border:1px solid var(--tel-br);
@@ -540,44 +542,29 @@
   .at-bars button{width:20px;height:2px;background:var(--hair-strong);padding:0;transition:background .3s,width .3s}
   .at-bars button[aria-current="true"]{background:var(--ink);width:30px}
 
-  /* ── 3. Film (풀와이드 현장 영상) ───────────────────────── */
-  .fl{position:relative;height:clamp(480px,88svh,940px);overflow:hidden;background:#141110;color:#fff}
-  .fl-media{position:absolute;inset:0;overflow:hidden}
-  .fl-media img,.fl-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;display:block}
-  .fl-media video{opacity:0;transition:opacity 1.1s ease}
-  .fl-media video.on{opacity:1}
-  .fl.video-on .fl-sound{display:inline-flex}
-  .fl::after{
-    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:linear-gradient(180deg,rgba(16,13,10,.34) 0%,rgba(16,13,10,0) 26%,rgba(16,13,10,.04) 54%,rgba(16,13,10,.72) 100%);
+  /* ── 사진 카드 좌우 넘김 버튼 · 사진 수 카운터 (r17) ───────
+     버튼·카운터는 사진 위에 얹고, 손으로 넘겨도 자동 넘김과 같은 자리(show)로 간다.
+     사진 수는 마크업에서 세므로 3장이든 10장이든 그대로 돈다. */
+  .sl-nav{
+    position:absolute;top:50%;z-index:3;width:34px;height:34px;margin-top:-17px;
+    display:grid;place-items:center;border-radius:50%;color:#fff;
+    background:rgba(26,21,17,.4);border:1px solid rgba(255,255,255,.34);
+    -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+    transition:background .3s,transform .3s var(--ease);
   }
-  .fl-in{
-    position:absolute;inset:auto 0 0 0;z-index:2;
-    padding:0 clamp(20px,5.4vw,84px) clamp(28px,5vh,64px);
+  .sl-nav:hover{background:rgba(26,21,17,.72)}
+  .sl-nav:active{transform:scale(.94)}
+  .sl-nav.prev{left:10px}
+  .sl-nav.next{right:10px}
+  .sl-nav i{font-style:normal;font-family:var(--latin);font-size:17px;line-height:1;margin-top:-2px}
+  .sl-count{
+    position:absolute;left:10px;bottom:10px;z-index:3;padding:4px 8px 3px;
+    font-family:var(--latin);font-size:9px;letter-spacing:.18em;font-variant-numeric:tabular-nums;
+    color:#fff;background:rgba(26,21,17,.42);
+    -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
   }
-  .fl-k{
-    font-family:var(--latin);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;
-    color:rgba(255,255,255,.72);
-  }
-  .fl-k b{font-weight:400;color:#fff;letter-spacing:.22em}
-  .fl-h{
-    margin:14px 0 0;font-family:var(--serif);font-weight:200;
-    font-size:clamp(26px,4.2vw,56px);line-height:1.16;letter-spacing:.02em;color:#fff;
-    text-shadow:0 10px 40px rgba(10,8,6,.4);
-  }
-  .fl-p{margin-top:clamp(12px,1.6vw,18px);max-width:34ch;font-size:clamp(12.5px,1vw,14px);line-height:1.95;color:rgba(255,255,255,.82)}
-  .lm--light{color:#fff;border-color:rgba(255,255,255,.6);margin-top:clamp(18px,2.4vw,26px)}
-  .lm--light:hover{color:#fff;border-color:#fff}
-  .fl-sound{
-    position:absolute;right:clamp(20px,5.4vw,84px);bottom:clamp(28px,5vh,64px);z-index:3;
-    display:none;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;
-    border:1px solid rgba(255,255,255,.34);color:rgba(255,255,255,.9);
-    font-family:var(--latin);font-size:9px;letter-spacing:.22em;text-transform:uppercase;
-    transition:background .3s,border-color .3s;
-  }
-  .fl-sound:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.6)}
 
-  /* ── 4. Our Essential ──────────────────────────────────── */
+  /* ── 3. Our Essential ──────────────────────────────────── */
   .es{position:relative;padding:clamp(58px,8.4vw,124px) 0;background:var(--paper-warm);overflow:hidden}
   .es-head{position:relative}
   .es-title{
@@ -597,15 +584,32 @@
   }
   .spin .ring{position:absolute;inset:0;width:100%;height:100%;animation:fsSpin 40s linear infinite}
   .spin .ring text{fill:var(--taupe);font-family:var(--latin);font-size:12.4px;letter-spacing:.1em;text-transform:uppercase}
-  .spin .dot{width:7px;height:7px;border:1px solid var(--bronze);border-radius:50%}
+  /* 배지 가운데: 작은 동그라미 대신 설담 심볼 마크 */
+  .spin .mk{width:clamp(19px,2.4vw,27px);height:auto;color:var(--bronze);stroke-width:1.45;opacity:.95}
 
-  .es-grid{
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,24px);
-    margin-top:clamp(30px,5vw,64px);align-items:start;
+  .es-wrap{position:relative;margin-top:clamp(30px,5vw,64px)}
+  .es-track{
+    display:flex;gap:clamp(12px,1.8vw,24px);align-items:flex-start;
+    overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+    scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px;
   }
-  .es-card{margin:0;min-width:0}
+  .es-track::-webkit-scrollbar{display:none}
+  .es-card{margin:0;min-width:0;flex:0 0 calc((100% - 2 * clamp(12px,1.8vw,24px)) / 3);scroll-snap-align:start}
   .es-card:nth-child(2){margin-top:clamp(0px,3.2vw,52px)}
   .es-card:nth-child(3){margin-top:clamp(0px,1.6vw,26px)}
+  /* 현장이 늘어난 만큼 넘겨 보는 좌우 버튼 */
+  .es-nav{
+    position:absolute;top:120px;z-index:4;width:38px;height:38px;   /* top 은 JS가 사진 가운데로 맞춘다 */
+    display:grid;place-items:center;border-radius:50%;color:var(--ink);
+    background:rgba(246,242,234,.9);border:1px solid var(--hair-strong);
+    box-shadow:0 10px 26px -16px rgba(30,24,20,.7);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    transition:background .3s,transform .3s var(--ease);
+  }
+  .es-nav:hover{background:var(--paper);transform:translateY(-1px)}
+  .es-nav.prev{left:-14px}
+  .es-nav.next{right:-14px}
+  .es-nav i{font-style:normal;font-family:var(--latin);font-size:18px;line-height:1;margin-top:-2px}
   .es-shot{position:relative;display:block;overflow:hidden;background:var(--paper-3);aspect-ratio:3/4}
   .es-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity 1.1s ease,transform 2.4s linear;will-change:transform,opacity}
   .es-shot img.on{opacity:1;transform:scale(1.08)}
@@ -638,10 +642,30 @@
   .pj-list{display:grid;gap:clamp(38px,5.4vw,84px);margin-top:clamp(30px,4.4vw,56px)}
   .pj-card{margin:0;min-width:0}
   .pj-card[hidden]{display:none}
-  .pj-open{display:block;width:100%;padding:0;text-align:left;color:inherit}
+  .pj-open{display:block;width:100%;padding:0;text-align:left;color:inherit;position:relative;cursor:pointer}
   .pj-ph{position:relative;display:block;overflow:hidden;background:var(--paper-3);aspect-ratio:16/9}
-  .pj-ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 1.6s var(--ease)}
-  .pj-open:hover .pj-ph img{transform:scale(1.055)}
+  /* 카드 안에서 사진을 넘긴다 — 한 장씩 겹쳐 두고 opacity 로 바꾼다 (r17) */
+  .pj-slides{position:absolute;inset:0;display:block;z-index:0}
+  .pj-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.02);transition:opacity .6s ease,transform 1.6s var(--ease)}
+  .pj-slides img.on{opacity:1}
+  .pj-open:hover .pj-slides img.on{transform:scale(1.05)}
+  .pj-cnt{
+    position:absolute;right:14px;top:14px;z-index:2;padding:6px 10px 5px;
+    font-family:var(--latin);font-size:9px;letter-spacing:.2em;font-variant-numeric:tabular-nums;color:#fff;
+    background:rgba(20,16,13,.48);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .pj-nav{
+    position:absolute;top:50%;z-index:3;width:44px;height:44px;margin-top:-22px;
+    display:grid;place-items:center;border-radius:50%;color:#fff;
+    background:rgba(20,16,13,.42);border:1px solid rgba(255,255,255,.32);
+    -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+    transition:background .3s,transform .3s var(--ease);
+  }
+  .pj-nav:hover{background:rgba(20,16,13,.72)}
+  .pj-nav:active{transform:scale(.95)}
+  .pj-nav.prev{left:14px}
+  .pj-nav.next{right:14px}
+  .pj-nav i{font-style:normal;font-family:var(--latin);font-size:20px;line-height:1;margin-top:-2px}
   .pj-ph .pj-no{
     position:absolute;left:16px;top:16px;z-index:2;padding:6px 11px 5px;
     font-family:var(--latin);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#fff;
@@ -681,21 +705,27 @@
     .at-cards{grid-template-columns:1fr;gap:34px}
     .at-card:nth-child(2){margin-top:0}
     .at-shot{aspect-ratio:4/5}
-    .es-grid{
-      display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
-      margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);padding-bottom:8px;
+    .es-track{
+      gap:12px;margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);padding-bottom:8px;
       -webkit-overflow-scrolling:touch;
     }
     .es-card{flex:0 0 76%;scroll-snap-align:start}
     .es-card:nth-child(2),.es-card:nth-child(3){margin-top:0}
-    .fl{height:auto;aspect-ratio:auto;min-height:0;padding:0}
-    .fl-media{position:relative;inset:auto;width:100%;aspect-ratio:9/16;max-height:86svh}
-    .fl-in{position:static;padding:clamp(20px,5vw,28px) clamp(20px,5.4vw,60px) clamp(26px,6vw,36px);background:#141110}
-    .fl::after{display:none}
-    .fl-sound{display:none}
+    .es-nav{width:36px;height:36px}
+    .es-nav.prev{left:-2px}
+    .es-nav.next{right:-2px}
     .inq{width:52px;bottom:calc(12px + env(safe-area-inset-bottom));font-size:9.5px}
     .inq b{font-size:10px}
     .pj-ph{aspect-ratio:4/3}
+    /* 터치에서는 화살표를 손가락에 맞춰 키운다 */
+    .pj-nav{width:46px;height:46px;margin-top:-23px}
+    .pj-nav.prev{left:10px}
+    .pj-nav.next{right:10px}
+    .pj-nav i{font-size:21px}
+    .pj-cnt{right:10px;top:10px}
+    .sl-nav{width:40px;height:40px;margin-top:-20px}
+    .sl-nav.prev{left:8px}
+    .sl-nav.next{right:8px}
   }
   @media (prefers-reduced-motion:reduce){
     .fs-slogan,.fs-badge,.inq{opacity:1!important;transform:none!important;animation:none!important}
@@ -803,7 +833,7 @@
      어떤 값이든 딱 한 화면에 앉고 남는 여백은 위아래로 고르게 나뉜다. */
   html{scroll-snap-type:y proximity}
   @media (min-width:861px){
-    .fs-hero,.at,.fl,.es,.pj,.contact{scroll-snap-align:start}
+    .fs-hero,.at,.es,.pj,.contact{scroll-snap-align:start}
 
     /* 한 화면 = 한 섹션. 내용이 화면보다 길어지면 섹션이 그만큼 늘어난다(잘리지 않는다). */
     .at,.es{display:flex;flex-direction:column;justify-content:center;min-height:100svh}
@@ -818,13 +848,10 @@
 
     .es{padding-top:clamp(60px,min(8.4vw,10svh),124px);padding-bottom:clamp(40px,min(8.4vw,6svh),124px)}
     .es-title{font-size:clamp(32px,min(5.2vw,7svh),76px)}
-    .es-grid{margin-top:clamp(26px,min(5vw,3.4svh),64px)}
+    .es-wrap{margin-top:clamp(26px,min(5vw,3.4svh),64px)}
     .es-card:nth-child(2){margin-top:clamp(0px,min(3.2vw,3svh),52px)}
     .es-card:nth-child(3){margin-top:clamp(0px,min(1.6vw,1.6svh),26px)}
     .es-shot{width:100%;max-height:34svh}
-
-    /* 현장 필름도 한 화면 */
-    .fl{height:100svh;min-height:520px;max-height:none}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -1158,6 +1185,7 @@
       </span>
     </a>
     <a class="link" href="#work">시공 사례</a>
+    <a class="link" href="https://instagram.com/seoldam_home" target="_blank" rel="noopener">인스타그램<em class="lk-ext" aria-hidden="true">↗</em></a>
     <a class="link" href="https://www.instagram.com/reel/Db1x3kUBO5B/" target="_blank" rel="noopener">찾아오시는 길<em class="lk-ext" aria-hidden="true">↗</em></a>
     <a class="nav-cta" href="#contact">상담신청</a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">
@@ -1176,7 +1204,8 @@
   <nav>
     <a href="#work"><span class="n">01</span>시공 사례</a>
     <a href="#contact"><span class="n">02</span>상담하기</a>
-    <a href="https://www.instagram.com/reel/Db1x3kUBO5B/" target="_blank" rel="noopener"><span class="n">03</span>찾아오시는 길</a>
+    <a href="https://instagram.com/seoldam_home" target="_blank" rel="noopener"><span class="n">03</span>인스타그램<em class="lk-ext" aria-hidden="true">↗</em></a>
+    <a href="https://www.instagram.com/reel/Db1x3kUBO5B/" target="_blank" rel="noopener"><span class="n">04</span>찾아오시는 길<em class="lk-ext" aria-hidden="true">↗</em></a>
   </nav>
   <button class="menu-cta" type="button" data-open-consult>인테리어 상담 신청서 작성 <em>Apply →</em></button>
   <div class="m-foot">
@@ -1248,11 +1277,14 @@
 
         <div class="at-cards">
           <figure class="at-card" data-slider>
-            <div class="at-k"><b>No.02</b> Linear Lighting &amp; Wood Island</div>
+            <div class="at-k"><b>NO.02</b> Linear Lighting &amp; Wood Island</div>
             <span class="at-shot">
-              <img class="on" src="img/work/card-eumbong-07-island.jpg" alt="화이트 상부장과 우드 하부장, 아일랜드를 세운 음봉포스코3차 주방" width="1280" height="1600" loading="lazy" decoding="async">
-              <img src="img/work/card-eumbong-03-hall.jpg" alt="다운라이트를 한 줄로 세운 음봉포스코3차 복도와 끝의 우드 도어" width="1200" height="1600" loading="lazy" decoding="async">
-              <img src="img/work/card-eumbong-05-living.jpg" alt="우드 월과 천장 간접조명이 이어지는 음봉포스코3차 거실" width="1200" height="1600" loading="lazy" decoding="async">
+              <img class="on" src="img/work/card-eumbong-07-island.jpg" alt="우드 하부장과 화이트 상부장, 아일랜드를 세운 주방 전경" width="1280" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/card-eumbong-03-hall.jpg" alt="다운라이트를 한 줄로 세운 복도와 끝의 우드 도어" width="1280" height="1600" loading="lazy" decoding="async">
+              <img data-src="img/work/card-eumbong-05-living.jpg" alt="우드 월과 천장 간접조명, 실링팬이 있는 거실에서 주방까지 보이는 전경" width="1280" height="1600" loading="lazy" decoding="async">
+              <button class="sl-nav prev" type="button" data-nav="-1" aria-label="이전 사진"><i aria-hidden="true">‹</i></button>
+              <button class="sl-nav next" type="button" data-nav="1" aria-label="다음 사진"><i aria-hidden="true">›</i></button>
+              <span class="sl-count" aria-hidden="true">01 / 03</span>
             </span>
             <div class="at-n">음봉포스코3차</div>
             <p class="at-d">선형 조명과 우드 아일랜드 · 주거 토탈</p>
@@ -1260,11 +1292,14 @@
           </figure>
 
           <figure class="at-card" data-slider>
-            <div class="at-k"><b>No.03</b> Living Vitrine &amp; Bespoke Storage</div>
+            <div class="at-k"><b>NO.03</b> Living Vitrine &amp; Bespoke Storage</div>
             <span class="at-shot">
-              <img class="on" src="img/work/cheongdang-01-living-shelf.jpg" alt="거실 장식장과 수납이 한 벽으로 이어지는 청당롯데캐슬" width="1600" height="1200" loading="lazy" decoding="async">
-              <img src="img/work/cheongdang-03-living-glass.jpg" alt="조명을 넣은 유리장과 우드 수납장" width="1600" height="1200" loading="lazy" decoding="async">
-              <img src="img/work/cheongdang-05-kitchen-island.jpg" alt="무광 스톤 상판과 아일랜드를 세운 청당롯데캐슬 주방" width="1600" height="1200" loading="lazy" decoding="async">
+              <img class="on" src="img/work/cheongdang-01-living-shelf.jpg" alt="TV 니치와 오픈 선반, 서랍 수납을 한 벽에 모은 거실 장식장" width="1600" height="1200" loading="lazy" decoding="async">
+              <img data-src="img/work/cheongdang-03-living-glass.jpg" alt="우드 프레임 유리장과 다이닝 테이블, 회색 스톤 벽에 붙인 TV" width="1600" height="1200" loading="lazy" decoding="async">
+              <img data-src="img/work/cheongdang-05-kitchen-island.jpg" alt="유리장과 아일랜드, 창가 다이닝이 한눈에 들어오는 주방" width="1600" height="1200" loading="lazy" decoding="async">
+              <button class="sl-nav prev" type="button" data-nav="-1" aria-label="이전 사진"><i aria-hidden="true">‹</i></button>
+              <button class="sl-nav next" type="button" data-nav="1" aria-label="다음 사진"><i aria-hidden="true">›</i></button>
+              <span class="sl-count" aria-hidden="true">01 / 03</span>
             </span>
             <div class="at-n">청당롯데캐슬</div>
             <p class="at-d">거실 장식장과 맞춤 수납 · 주거 토탈</p>
@@ -1275,23 +1310,7 @@
     </div>
   </section>
 
-  <!-- ── 03 Film (풀와이드 현장 영상) ──────────────────────── -->
-  <section class="fl" id="film" data-sec="Film">
-  <div class="fl-media">
-    <img class="fl-poster" src="img/work/field-poster.jpg" alt="음봉포스코3차 주방 아일랜드로 들어서는 풍경" width="1600" height="900" loading="lazy" decoding="async">
-    <video id="film-video" poster="img/work/field-poster.jpg" preload="metadata" playsinline muted loop autoplay
-           data-desktop="img/work/field-film.mp4" data-mobile="img/work/field-film-m.mp4" aria-hidden="true"></video>
-  </div>
-    <div class="fl-in">
-      <p class="fl-k">Seoldam <b>No.02</b> · Field Film</p>
-      <h2 class="fl-h">음봉포스코3차</h2>
-      <p class="fl-p">주방 아일랜드로 천천히 들어서는 10초. 완공된 공간의 선과 빛을 그대로 담았습니다.</p>
-      <button class="lm lm--light" type="button" data-open-project="eumbong">View More <i aria-hidden="true">→</i></button>
-    </div>
-    <button class="fl-sound" id="fl-toggle" type="button" aria-label="현장 영상 잠시 멈추기">Pause</button>
-  </section>
-
-  <!-- ── 04 Our Essential ──────────────────────────────────── -->
+  <!-- ── 03 Our Essential ──────────────────────────────────── -->
   <section class="es" id="essential" data-sec="Essential">
     <div class="wrap">
       <div class="es-head">
@@ -1305,40 +1324,19 @@
             <defs><path id="ring-es" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs>
             <text><textPath href="#ring-es" startOffset="0" textLength="528" lengthAdjust="spacing">SEOLDAM · SPACE DESIGN · CHANGE YOUR LIFE · </textPath></text>
           </svg>
-          <span class="dot"></span>
+          <svg class="sym mk" viewBox="0 0 44 84" aria-hidden="true"><use href="#sym-seoldam"/></svg>
         </div>
       </div>
 
-      <div class="es-grid">
-        <figure class="es-card" data-slider>
-          <span class="es-shot">
-            <img class="on" src="img/work/cheongdang-02-living-wide.jpg" alt="햇빛이 드는 청당롯데캐슬 거실 전경" width="1600" height="1200" loading="lazy" decoding="async">
-            <img src="img/work/cheongdang-04-kitchen-dining.jpg" alt="다이닝과 주방이 이어지는 청당롯데캐슬" width="1200" height="1600" loading="lazy" decoding="async">
-          </span>
-          <div class="es-meta"><span class="es-n">청당롯데캐슬</span><span class="es-s">No.03</span></div>
-          <p class="es-sub">Living Vitrine &amp; Bespoke Storage</p>
-        </figure>
-        <figure class="es-card" data-slider>
-          <span class="es-shot">
-            <img class="on" src="img/work/eumbong-05-living.jpg" alt="실링팬과 천장 간접조명이 있는 음봉포스코3차 거실" width="1600" height="901" loading="lazy" decoding="async">
-            <img src="img/work/eumbong-07-island.jpg" alt="우드 하부장과 화이트 상부장, 아일랜드를 세운 주방" width="1600" height="901" loading="lazy" decoding="async">
-          </span>
-          <div class="es-meta"><span class="es-n">음봉포스코3차</span><span class="es-s">No.02</span></div>
-          <p class="es-sub">Linear Lighting &amp; Wood Island</p>
-        </figure>
-        <figure class="es-card" data-slider>
-          <span class="es-shot">
-            <img class="on" src="img/work/chawon-01-reception.jpg" alt="CHAONE 사인과 핑크 톤 카운터로 마감한 차원 CHAONE 리셉션" width="918" height="1374" loading="lazy" decoding="async">
-            <img src="img/work/chawon-02-arch.jpg" alt="아치 형태로 세운 둥근 기둥과 기둥 위 간접조명" width="980" height="1467" loading="lazy" decoding="async">
-          </span>
-          <div class="es-meta"><span class="es-n">차원 CHAONE</span><span class="es-s">No.01</span></div>
-          <p class="es-sub">Arch &amp; Travertine Aesthetic</p>
-        </figure>
+      <div class="es-wrap">
+        <button class="es-nav prev" type="button" data-es-nav="-1" aria-label="이전 현장"><i aria-hidden="true">‹</i></button>
+        <div class="es-track" id="es-track" role="list"></div>
+        <button class="es-nav next" type="button" data-es-nav="1" aria-label="다음 현장"><i aria-hidden="true">›</i></button>
       </div>
     </div>
   </section>
 
-  <!-- ── 05 Projects (프로젝트별로 보기) ────────────────────── -->
+  <!-- ── 04 Projects (프로젝트별로 보기) ────────────────────── -->
   <section class="pj" id="work" data-sec="Projects">
     <div class="wrap">
       <div class="pj-head">
@@ -1353,17 +1351,33 @@
 
       <div class="pj-list">
         <article class="pj-card rv" data-rv data-kind="주거">
-          <button class="pj-open" type="button" data-open-project="cheongdang" aria-label="청당롯데캐슬 완공 사진 12컷 보기">
+          <div class="pj-open" role="button" tabindex="0" data-open-project="cheongdang" data-open-idx="0" aria-label="청당롯데캐슬 완공 사진 12컷 — 좌우 화살표로 넘기고 가운데를 누르면 크게 봅니다">
             <span class="pj-ph">
+              <span class="pj-slides">
+                <img class="on" src="img/work/cheongdang-01-living-shelf.jpg" alt="TV 니치와 오픈 선반, 서랍 수납을 한 벽에 모은 거실 장식장" width="1600" height="1200" data-cut-idx="0" loading="lazy" decoding="async">
+                <img data-src="img/work/cheongdang-02-living-wide.jpg" alt="우드 장식장 벽과 소파, 창가 블라인드가 이어지는 거실 전경" width="1600" height="1200" data-cut-idx="1" loading="lazy" decoding="async">
+                <img data-src="img/work/cheongdang-03-living-glass.jpg" alt="우드 프레임 유리장과 다이닝 테이블, 회색 스톤 벽에 붙인 TV" width="1600" height="1200" data-cut-idx="2" loading="lazy" decoding="async">
+                <img data-src="img/work/cheongdang-04-kitchen-dining.jpg" alt="다이닝 테이블 너머로 아일랜드와 상부장이 이어지는 주방" width="1200" height="1600" data-cut-idx="3" loading="lazy" decoding="async">
+                <img data-src="img/work/cheongdang-05-kitchen-island.jpg" alt="유리장과 아일랜드, 창가 다이닝이 한눈에 들어오는 주방" width="1600" height="1200" data-cut-idx="4" loading="lazy" decoding="async">
+                <img data-src="img/work/cheongdang-06-kitchen-top.jpg" alt="회색 스톤으로 마감한 아일랜드와 크림 상부장, 창가 싱크볼" width="1200" height="1600" data-cut-idx="5" loading="lazy" decoding="async">
+                <img data-src="img/work/cheongdang-07-bedroom-front.jpg" alt="천장까지 올린 화이트 붙박이장과 침대, 창가 커튼" width="1200" height="1600" data-cut-idx="6" loading="lazy" decoding="async">
+                <img data-src="img/work/cheongdang-08-bedroom-window.jpg" alt="침대에서 바라본 붙박이장 벽과 문간, 창가 커튼" width="1200" height="1600" data-cut-idx="7" loading="lazy" decoding="async">
+                <img data-src="img/work/cheongdang-09-bedroom-door.jpg" alt="문간에서 바라본 안방의 붙박이장과 침대" width="1200" height="1600" data-cut-idx="8" loading="lazy" decoding="async">
+                <img data-src="img/work/cheongdang-10-kids-inside.jpg" alt="창가 유아 침대와 낮은 수납장, 놀이 매트가 있는 아기방" width="1600" height="1600" data-cut-idx="9" loading="lazy" decoding="async">
+                <img data-src="img/work/cheongdang-11-kids-wide.jpg" alt="아이 키에 맞춘 낮은 책장과 침대, 둥근 놀이 매트" width="1600" height="1600" data-cut-idx="10" loading="lazy" decoding="async">
+                <img data-src="img/work/cheongdang-12-kids-hall.jpg" alt="문간에서 바라본 아기방의 책장과 수납, 안쪽 복도" width="1600" height="1600" data-cut-idx="11" loading="lazy" decoding="async">
+              </span>
               <span class="pj-no">SEOLDAM NO.03</span>
-              <img src="img/work/wide-cheongdang.jpg" alt="거실 장식장과 주방 아일랜드가 이어지는 청당롯데캐슬" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="pj-cnt" aria-hidden="true">01 / 12</span>
+              <button class="pj-nav prev" type="button" data-nav="-1" aria-label="청당롯데캐슬 이전 사진"><i aria-hidden="true">‹</i></button>
+              <button class="pj-nav next" type="button" data-nav="1" aria-label="청당롯데캐슬 다음 사진"><i aria-hidden="true">›</i></button>
             </span>
             <span class="pj-body">
               <span class="pj-k">SEOLDAM NO.03<span class="kind">주거 · 아파트</span></span>
               <span class="pj-n">청당롯데캐슬<span class="pj-sub">Living Vitrine &amp; Bespoke Storage</span></span>
               <span class="pj-go">12컷 <i aria-hidden="true">→</i></span>
             </span>
-          </button>
+          </div>
           <div class="pj-btns">
             <button type="button" data-open-project="cheongdang">완공 사진 12컷 <i aria-hidden="true">→</i></button>
             <button class="is-hist" type="button" data-open-history="cheongdang">현장 히스토리 <i aria-hidden="true">→</i></button>
@@ -1371,17 +1385,32 @@
         </article>
 
         <article class="pj-card rv" data-rv data-kind="주거">
-          <button class="pj-open" type="button" data-open-project="eumbong" aria-label="음봉포스코3차 완공 사진 11컷 보기">
+          <div class="pj-open" role="button" tabindex="0" data-open-project="eumbong" data-open-idx="6" aria-label="음봉포스코3차 완공 사진 11컷 — 좌우 화살표로 넘기고 가운데를 누르면 크게 봅니다">
             <span class="pj-ph">
+              <span class="pj-slides">
+                <img class="on" src="img/work/eumbong-07-island.jpg" alt="우드 하부장과 화이트 상부장, 아일랜드를 세운 주방 전경" width="1600" height="901" data-cut-idx="6" loading="lazy" decoding="async">
+                <img data-src="img/work/eumbong-01-entry.jpg" alt="열린 선반과 돌 상판, 미닫이 수납장으로 마감한 현관 수납" width="901" height="1600" data-cut-idx="0" loading="lazy" decoding="async">
+                <img data-src="img/work/eumbong-02-dress.jpg" alt="문을 열면 우드로 마감된 안쪽이 보이는 화이트 수납장" width="901" height="1600" data-cut-idx="1" loading="lazy" decoding="async">
+                <img data-src="img/work/eumbong-03-hall.jpg" alt="다운라이트를 한 줄로 세운 복도와 끝의 우드 도어" width="901" height="1600" data-cut-idx="2" loading="lazy" decoding="async">
+                <img data-src="img/work/eumbong-04-hallwood.jpg" alt="양쪽을 우드 패널로 감싼 복도와 안쪽으로 이어지는 빛" width="901" height="1600" data-cut-idx="3" loading="lazy" decoding="async">
+                <img data-src="img/work/eumbong-05-living.jpg" alt="우드 월과 천장 간접조명, 실링팬이 있는 거실에서 주방까지 보이는 전경" width="1600" height="901" data-cut-idx="4" loading="lazy" decoding="async">
+                <img data-src="img/work/eumbong-06-livingwood.jpg" alt="우드 패널 벽과 화이트 벽이 마주하는 거실 전경" width="1600" height="901" data-cut-idx="5" loading="lazy" decoding="async">
+                <img data-src="img/work/eumbong-08-storage.jpg" alt="천장까지 올린 화이트 키큰장과 우드 하부 수납장" width="901" height="1600" data-cut-idx="7" loading="lazy" decoding="async">
+                <img data-src="img/work/eumbong-09-kitchen-passage.jpg" alt="양쪽 우드 카운터 사이로 난 주방 동선과 끝의 유리도어" width="901" height="1600" data-cut-idx="8" loading="lazy" decoding="async">
+                <img data-src="img/work/eumbong-10-bath.jpg" alt="거울장과 벽걸이 세면기, 욕조를 한 벽에 모은 욕실" width="1600" height="901" data-cut-idx="9" loading="lazy" decoding="async">
+                <img data-src="img/work/eumbong-11-vanity.jpg" alt="거울장과 벽걸이 세면기, 양변기를 한 벽에 모은 욕실" width="901" height="1600" data-cut-idx="10" loading="lazy" decoding="async">
+              </span>
               <span class="pj-no">SEOLDAM NO.02</span>
-              <img src="img/work/hero-01-island.jpg" alt="화이트 상부장과 우드 하부장, 아일랜드로 마감한 음봉포스코3차 주방" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="pj-cnt" aria-hidden="true">01 / 11</span>
+              <button class="pj-nav prev" type="button" data-nav="-1" aria-label="음봉포스코3차 이전 사진"><i aria-hidden="true">‹</i></button>
+              <button class="pj-nav next" type="button" data-nav="1" aria-label="음봉포스코3차 다음 사진"><i aria-hidden="true">›</i></button>
             </span>
             <span class="pj-body">
               <span class="pj-k">SEOLDAM NO.02<span class="kind">주거 · 아파트</span></span>
               <span class="pj-n">음봉포스코3차<span class="pj-sub">Linear Lighting &amp; Wood Island</span></span>
               <span class="pj-go">11컷 <i aria-hidden="true">→</i></span>
             </span>
-          </button>
+          </div>
           <div class="pj-btns">
             <button type="button" data-open-project="eumbong">완공 사진 11컷 <i aria-hidden="true">→</i></button>
             <button class="is-hist" type="button" data-open-history="eumbong">현장 히스토리 <i aria-hidden="true">→</i></button>
@@ -1389,17 +1418,30 @@
         </article>
 
         <article class="pj-card rv" data-rv data-kind="상가">
-          <button class="pj-open" type="button" data-open-project="chawon" aria-label="차원 CHAONE 완공 사진 9컷 보기">
+          <div class="pj-open" role="button" tabindex="0" data-open-project="chawon" data-open-idx="0" aria-label="차원 CHAONE 완공 사진 9컷 — 좌우 화살표로 넘기고 가운데를 누르면 크게 봅니다">
             <span class="pj-ph">
+              <span class="pj-slides">
+                <img class="on" src="img/work/chawon-01-reception.jpg" alt="CHAONE 사인과 핑크 톤 카운터로 마감한 리셉션" width="918" height="1374" data-cut-idx="0" loading="lazy" decoding="async">
+                <img data-src="img/work/chawon-02-arch.jpg" alt="아치 형태로 세운 둥근 기둥과 기둥 위 간접조명" width="980" height="1467" data-cut-idx="1" loading="lazy" decoding="async">
+                <img data-src="img/work/chawon-03-signwall.jpg" alt="곡면 벽에 붙인 CHAONE 사인" width="1046" height="1565" data-cut-idx="2" loading="lazy" decoding="async">
+                <img data-src="img/work/chawon-04-signarch.jpg" alt="아치 기둥 너머로 겹쳐 보이는 CHAONE 사인" width="981" height="1467" data-cut-idx="3" loading="lazy" decoding="async">
+                <img data-src="img/work/chawon-05-consult.jpg" alt="곡면 벽과 가로로 긴 창으로 마감한 상담실" width="932" height="1394" data-cut-idx="4" loading="lazy" decoding="async">
+                <img data-src="img/work/chawon-06-desk.jpg" alt="창가를 따라 만든 데스크와 모니터" width="869" height="1301" data-cut-idx="5" loading="lazy" decoding="async">
+                <img data-src="img/work/chawon-07-table.jpg" alt="커튼월 창가의 원형 테이블과 작은 트리" width="1016" height="1520" data-cut-idx="6" loading="lazy" decoding="async">
+                <img data-src="img/work/chawon-08-beds.jpg" alt="베드와 기기, 카트를 나란히 배치한 시술실" width="914" height="1368" data-cut-idx="7" loading="lazy" decoding="async">
+                <img data-src="img/work/chawon-09-director.jpg" alt="커튼월 옆에 베드를 놓은 1인 시술실" width="774" height="1159" data-cut-idx="8" loading="lazy" decoding="async">
+              </span>
               <span class="pj-no">SEOLDAM NO.01</span>
-              <img src="img/work/hero-02-reception.jpg" alt="CHAONE 사인과 핑크 톤 카운터로 마감한 차원 CHAONE 리셉션" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="pj-cnt" aria-hidden="true">01 / 09</span>
+              <button class="pj-nav prev" type="button" data-nav="-1" aria-label="차원 CHAONE 이전 사진"><i aria-hidden="true">‹</i></button>
+              <button class="pj-nav next" type="button" data-nav="1" aria-label="차원 CHAONE 다음 사진"><i aria-hidden="true">›</i></button>
             </span>
             <span class="pj-body">
               <span class="pj-k">SEOLDAM NO.01<span class="kind">상가 · 상업공간</span></span>
               <span class="pj-n">차원 CHAONE<span class="pj-sub">Arch &amp; Travertine Aesthetic</span></span>
               <span class="pj-go">9컷 <i aria-hidden="true">→</i></span>
             </span>
-          </button>
+          </div>
           <div class="pj-btns">
             <button type="button" data-open-project="chawon">완공 사진 9컷 <i aria-hidden="true">→</i></button>
             <button class="is-hist" type="button" data-open-history="chawon">현장 히스토리 <i aria-hidden="true">→</i></button>
@@ -1407,17 +1449,34 @@
         </article>
 
         <article class="pj-card rv" data-rv data-kind="주거">
-          <button class="pj-open" type="button" data-open-project="yonggok" aria-label="용곡한라비발디 완공 사진 13컷 보기">
+          <div class="pj-open" role="button" tabindex="0" data-open-project="yonggok" data-open-idx="2" aria-label="용곡한라비발디 완공 사진 13컷 — 좌우 화살표로 넘기고 가운데를 누르면 크게 봅니다">
             <span class="pj-ph">
+              <span class="pj-slides">
+                <img class="on" src="img/work/yonggok-03-dress-drawer.jpg" alt="아일랜드에 붙인 패브릭 벤치와 그 아래 서랍, 옆의 유리장" width="1200" height="1600" data-cut-idx="2" loading="lazy" decoding="async">
+                <img data-src="img/work/yonggok-01-dress-window.jpg" alt="양쪽 벽을 화이트 키큰장과 유리장으로 채우고 창가에 낮은 수납과 벤치를 둔 드레스룸" width="1600" height="1200" data-cut-idx="0" loading="lazy" decoding="async">
+                <img data-src="img/work/yonggok-02-dress-island.jpg" alt="가운데 아일랜드 수납과 벤치를 두고 양쪽을 옷장으로 채운 드레스룸" width="1600" height="1200" data-cut-idx="1" loading="lazy" decoding="async">
+                <img data-src="img/work/yonggok-04-dress-panel.jpg" alt="세로 홈을 새긴 화이트 패널 도어와 창가 쪽 낮은 벤치" width="1200" height="1600" data-cut-idx="3" loading="lazy" decoding="async">
+                <img data-src="img/work/yonggok-05-dress-hook.jpg" alt="세로 패널 벽감에 브론즈 후크를 한 줄로 단 후크월과 아래 벤치" width="1200" height="1600" data-cut-idx="4" loading="lazy" decoding="async">
+                <img data-src="img/work/yonggok-06-dress-windowseat.jpg" alt="창 옆 좁은 벽에 후크와 상부 수납, 아래에 서랍 벤치를 넣은 드레스룸" width="1200" height="1600" data-cut-idx="5" loading="lazy" decoding="async">
+                <img data-src="img/work/yonggok-07-dress-vanity.jpg" alt="장 사이를 비워 만든 화장대와 테두리에 빛을 두른 사각 거울" width="1600" height="1200" data-cut-idx="6" loading="lazy" decoding="async">
+                <img data-src="img/work/yonggok-08-dress-night.jpg" alt="밤에 코브 조명만 켠 드레스룸 전경과 가운데 벤치" width="1600" height="1200" data-cut-idx="7" loading="lazy" decoding="async">
+                <img data-src="img/work/yonggok-09-kitchen.jpg" alt="대리석 벽과 화이트 상하부장으로 마감한 주방 전경" width="1600" height="1200" data-cut-idx="8" loading="lazy" decoding="async">
+                <img data-src="img/work/yonggok-10-bath-vanity.jpg" alt="세이지 그린으로 도장한 세면장 두 개와 타원 거울, 벽등" width="1600" height="1200" data-cut-idx="9" loading="lazy" decoding="async">
+                <img data-src="img/work/yonggok-11-bath.jpg" alt="문간에서 본 세이지 그린 세면장과 타원 거울, 펜던트 조명" width="1200" height="1600" data-cut-idx="10" loading="lazy" decoding="async">
+                <img data-src="img/work/yonggok-12-entry-shoe.jpg" alt="상부장과 하부장으로 나눈 화이트 신발장과 대리석 바닥" width="1200" height="1600" data-cut-idx="11" loading="lazy" decoding="async">
+                <img data-src="img/work/yonggok-13-entry-door.jpg" alt="회청색으로 도장한 중문 도어와 가운데 아치 모양 유리, 트라버틴 타일 벽" width="1200" height="1600" data-cut-idx="12" loading="lazy" decoding="async">
+              </span>
               <span class="pj-no">SEOLDAM NO.04</span>
-              <img src="img/work/wide-yonggok.jpg" alt="창가 벤치와 서랍을 붙인 용곡한라비발디 드레스룸" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="pj-cnt" aria-hidden="true">01 / 13</span>
+              <button class="pj-nav prev" type="button" data-nav="-1" aria-label="용곡한라비발디 이전 사진"><i aria-hidden="true">‹</i></button>
+              <button class="pj-nav next" type="button" data-nav="1" aria-label="용곡한라비발디 다음 사진"><i aria-hidden="true">›</i></button>
             </span>
             <span class="pj-body">
               <span class="pj-k">SEOLDAM NO.04<span class="kind">주거 · 아파트</span></span>
               <span class="pj-n">용곡한라비발디<span class="pj-sub">Fluted Panels &amp; Brass Line</span></span>
               <span class="pj-go">13컷 <i aria-hidden="true">→</i></span>
             </span>
-          </button>
+          </div>
           <div class="pj-btns">
             <button type="button" data-open-project="yonggok">완공 사진 13컷 <i aria-hidden="true">→</i></button>
             <button class="is-hist" type="button" data-open-history="yonggok">현장 히스토리 <i aria-hidden="true">→</i></button>
@@ -1665,6 +1724,7 @@
          data-no="SEOLDAM NO.03" data-sub="Living Vitrine &amp; Bespoke Storage"
          data-kind="주거" data-kind-label="주거 · 아파트" data-scope="거실·주방·안방·아기방 · 토탈"
          data-meta="청당롯데캐슬 · 2026" data-date="2026" data-cover="img/work/cheongdang-01-living-shelf.jpg"
+         data-es="img/work/cheongdang-02-living-wide.jpg|img/work/cheongdang-04-kitchen-dining.jpg"
          data-alt="거실 장식장과 주방 아일랜드가 이어지는 청당롯데캐슬"
          data-summary="거실과 주방을 잇는 장식장과 유리장, 안방 붙박이장, 아기방 수납까지 한 톤으로 맞춘 아파트 시공입니다. 거실뷰·주방뷰의 장식장을 같은 우드 결로 묶고, 방마다 수납으로 선을 정리했습니다.">
       <span data-cut data-cat="거실 · 장식장(거실뷰)" data-title="거실 장식장" data-img="img/work/cheongdang-01-living-shelf.jpg" data-space="vitrine,living" data-project="cheongdang" data-alt="TV 니치와 오픈 선반, 서랍 수납을 한 벽에 모은 거실 장식장" data-points="소파에서 바라본 거실 장식장 — TV 니치와 오픈 선반, 아래 서랍 수납|선반마다 넣은 LED 라인조명이 우드 결을 살림|장식장에서 주방 아일랜드까지 시선이 이어지는 구성"></span>
@@ -1685,6 +1745,7 @@
          data-no="SEOLDAM NO.02" data-sub="Linear Lighting &amp; Wood Island"
          data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·수납·도어·욕실 · 토탈"
          data-meta="음봉포스코3차 · 2026. 11" data-date="2026. 11" data-cover="img/work/eumbong-07-island.jpg"
+         data-es="img/work/eumbong-05-living.jpg|img/work/eumbong-07-island.jpg"
          data-alt="화이트 상부장과 우드 하부장, 아일랜드로 마감한 음봉포스코3차 주방"
          data-summary="주방과 수납, 도어, 욕실까지 한 번에 맞춘 아파트 토탈 시공입니다. 화이트 상부장과 우드 하부장을 맞추고, 복도와 거실 벽을 같은 우드 결로 이어 붙였습니다.">
       <span data-cut data-cat="입구" data-title="현관 수납과 상판" data-img="img/work/eumbong-01-entry.jpg" data-space="entry" data-project="eumbong" data-alt="열린 선반과 돌 상판, 미닫이 수납장으로 마감한 현관 수납" data-points="현관에서 바로 쓰는 열린 선반과 서랍 수납|상판을 돌로 마감해 물건을 바로 놓을 수 있게|수납장 하부를 띄워 바닥과 나눈 그림자선"></span>
@@ -1704,6 +1765,7 @@
          data-no="SEOLDAM NO.01" data-sub="Arch &amp; Travertine Aesthetic"
          data-kind="상가" data-kind-label="상가 · 상업공간" data-scope="리셉션·상담·시술 · 에스테틱"
          data-meta="차원 CHAONE · 2026. 12" data-date="2026. 12" data-cover="img/work/chawon-01-reception.jpg"
+         data-es="img/work/chawon-01-reception.jpg|img/work/chawon-02-arch.jpg"
          data-alt="CHAONE 사인과 핑크 톤 카운터로 마감한 차원 CHAONE 리셉션"
          data-summary="인디 핑크 톤으로 벽과 기둥을 통일한 에스테틱 상가입니다. 아치 기둥으로 리셉션과 시술 공간을 나누고, 간접조명으로 빛을 정리했습니다.">
       <span data-cut data-cat="리셉션" data-title="리셉션 카운터" data-img="img/work/chawon-01-reception.jpg" data-space="commercial" data-project="chawon" data-alt="CHAONE 사인과 핑크 톤 카운터로 마감한 리셉션" data-points="벽에 붙인 CHAONE 사인과 리셉션 카운터|기둥과 카운터를 같은 핑크 톤으로 통일|카운터 아래 간접조명으로 띄운 바닥선"></span>
@@ -1721,6 +1783,7 @@
          data-no="SEOLDAM NO.04" data-sub="Fluted Panels &amp; Brass Line"
          data-kind="주거" data-kind-label="주거 · 아파트" data-scope="드레스룸·주방·욕실·현관 · 토탈"
          data-meta="용곡한라비발디 · 2025. 03" data-date="2025. 03" data-cover="img/work/yonggok-03-dress-drawer.jpg"
+         data-es="img/work/yonggok-01-dress-window.jpg|img/work/yonggok-09-kitchen.jpg"
          data-alt="창가 벤치와 서랍을 붙인 용곡한라비발디 드레스룸"
          data-summary="안방을 드레스룸으로 바꾼 아파트 시공입니다. 양쪽 벽을 화이트 키큰장과 유리장으로 채우고 가운데에 아일랜드와 벤치를 두었습니다. 세로 홈을 새긴 도어에 브론즈 손잡이를 맞추고, 주방·욕실·현관까지 같은 톤으로 정리했습니다.">
       <span data-cut data-cat="드레스룸 · 전경" data-title="창가까지 이어진 드레스룸" data-img="img/work/yonggok-01-dress-window.jpg" data-space="dress" data-project="yonggok" data-alt="양쪽 벽을 화이트 키큰장과 유리장으로 채우고 창가에 낮은 수납과 벤치를 둔 드레스룸" data-points="양쪽 벽을 화이트 키큰장과 유리장으로 가득 채운 구성|가운데 창가 쪽을 낮춰 앉을 자리와 수납을 함께|세로 홈 도어에 브론즈 긴 손잡이를 맞춘 전면"></span>
@@ -2325,23 +2388,6 @@
     setTimeout(function(){ if (!timer && !document.hidden) restart(); }, introEl ? 2200 : 0);
   });
 
-  /* ── 현장 필름 ────────────────────────────────────────── */
-  safe(function(){
-    var v = el('film-video'), btn = el('film-play');
-    if (!v || !btn) return;
-    var wrap = btn.closest('.film-frame');
-    function play(){
-      v.play().then(function(){ if (wrap) wrap.classList.add('playing'); }).catch(function(){});
-    }
-    btn.addEventListener('click', function(e){ e.preventDefault(); play(); });
-    v.addEventListener('click', function(){
-      if (v.paused) play();
-      else { v.pause(); if (wrap) wrap.classList.remove('playing'); }
-    });
-    v.addEventListener('pause', function(){ if (wrap) wrap.classList.remove('playing'); });
-    v.addEventListener('play', function(){ if (wrap) wrap.classList.add('playing'); });
-  });
-
   /* ── 시공 사례 데이터 (뷰어 · 시공 사례 뷰가 함께 씀) ─── */
   var rail = el('rail');
   var slides = rail ? all('.slide', rail) : [];
@@ -2387,6 +2433,7 @@
       meta: p.dataset.meta || '',
       date: p.dataset.date || '',
       cover: p.dataset.cover || '',
+      es: p.dataset.es || '',
       alt: p.dataset.alt || '',
       summary: p.dataset.summary || '',
       cuts: cuts
@@ -2685,6 +2732,10 @@
         if (b.dataset.cut){
           p.cuts.forEach(function(c, k){ if (c.title === b.dataset.cut) start = k; });
         }
+        /* 카드 안에서 사진을 넘겨 보고 있었다면 그 컷에서 연다 */
+        if (b.dataset.openIdx !== undefined && b.dataset.openIdx !== ''){
+          start = Math.max(0, parseInt(b.dataset.openIdx, 10) || 0);
+        }
         setTimeout(function(){ openViewer(p.cuts, start, p.name, p); }, 60);
       });
     });
@@ -2963,81 +3014,210 @@
     });
   });
 
-  /* ── 현장 필름: 화면에 보일 때만 재생 ───────────────────── */
-  safe(function(){
-    var f = el('film-video'), b = el('fl-toggle');
-    if (f && f.dataset.desktop){
-      var fm = window.matchMedia('(max-width:760px)').matches;
-      if (f.getAttribute('src') !== (fm ? f.dataset.mobile : f.dataset.desktop)){
-        f.setAttribute('src', fm ? f.dataset.mobile : f.dataset.desktop);
-        try { f.load(); } catch (err){}
-      }
-    }
-    if (f){
-      f.addEventListener('playing', function(){
-        f.classList.add('on');
-        var sec = el('film'); if (sec) sec.classList.add('video-on');
+  /* ── 사진 카드 (Atelier · Essential · Projects) ────────
+     한 카드 안의 사진을 자동으로도, 손으로도(좌우 버튼·스와이프) 넘긴다.
+     사진 수는 그 카드의 <img> 개수에서 나온다 — 카드 사진을 3장에서
+     10장으로 늘려도 인디케이터·카운터·자동 넘김이 그대로 따라온다. */
+  function photoCard(card, opt){
+    opt = opt || {};
+    var box = card.querySelector(opt.box || '.at-shot, .es-shot');
+    if (!box) return null;
+    var imgs = all('img', box);
+    if (!imgs.length) return null;
+
+    var bars = opt.bars ? card.querySelector(opt.bars) : null;
+    var cnt = opt.counter ? card.querySelector(opt.counter) : null;
+    var idx = 0, timer = null, hold = 0, paused = false;
+    var EVERY = 2500, HOLD = 4200;
+
+    function pad2(n){ return (n < 9 ? '0' : '') + (n + 1); }
+    function paint(){
+      imgs.forEach(function(im, k){ im.classList.toggle('on', k === idx); });
+      if (bars) Array.prototype.forEach.call(bars.children, function(b, k){
+        b.setAttribute('aria-current', k === idx ? 'true' : 'false');
       });
-      f.addEventListener('error', function(){
-        var sec = el('film'); if (sec) sec.classList.remove('video-on');
-      });
+      if (cnt) cnt.textContent = pad2(idx) + ' / ' + String(imgs.length).padStart(2, '0');
     }
-    if (f && 'IntersectionObserver' in window){
-      new IntersectionObserver(function(es){
-        es.forEach(function(e){
-          if (e.isIntersecting){ var p = f.play(); if (p && p.catch) p.catch(function(){}); }
-          else f.pause();
-        });
-      }, { threshold: 0.2 }).observe(f);
+    /* 다음 사진을 미리 받아 둔다 (지금 보이는 사진은 그대로) */
+    function warm(i){
+      var n = imgs[(i + 1) % imgs.length];
+      if (n && !n.getAttribute('src') && n.dataset.src){ n.src = n.dataset.src; }
     }
-    if (!f || !b) return;
-    b.addEventListener('click', function(){
-      if (f.paused){
-        f.play(); b.textContent = 'Pause'; b.setAttribute('aria-label', '현장 영상 잠시 멈추기');
+    function show(i, noWarm){
+      idx = (i + imgs.length) % imgs.length;
+      var im = imgs[idx];
+      if (im.dataset.src && !im.getAttribute('src')){
+        /* 아직 안 받은 사진은 다 받은 뒤에 바꿔 끼운다 — 빈 칸이 보이지 않게 */
+        var done = function(){
+          im.removeEventListener('load', done);
+          if (imgs[idx] === im) paint();
+        };
+        im.addEventListener('load', done);
+        im.src = im.dataset.src;
+        if (im.complete) done();
       } else {
-        f.pause(); b.textContent = 'Play'; b.setAttribute('aria-label', '현장 영상 재생');
+        paint();
       }
+      if (!noWarm) warm(idx);
+      if (opt.onShow) opt.onShow(idx, im);
+    }
+    function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+    function restart(withHold){
+      stop();
+      if (!opt.auto || reduce || imgs.length < 2) return;
+      if (withHold) hold = Date.now();
+      timer = setInterval(function(){
+        if (document.hidden || paused) return;
+        if (hold && Date.now() - hold < HOLD) return;
+        show(idx + 1);
+      }, EVERY);
+    }
+
+    if (bars && imgs.length > 1){
+      bars.innerHTML = '';
+      imgs.forEach(function(_, k){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', (k + 1) + '번째 사진');
+        b.setAttribute('aria-current', k === 0 ? 'true' : 'false');
+        b.addEventListener('click', function(e){ e.preventDefault(); show(k); restart(true); });
+        bars.appendChild(b);
+      });
+    }
+
+    all('[data-nav]', card).forEach(function(b){
+      b.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();          /* 카드 가운데를 누를 때(팝업)와 분리 */
+        show(idx + (parseInt(b.dataset.nav, 10) || 1));
+        restart(true);
+      });
     });
-  });
 
-  /* ── 2.5초 자동 슬라이드 카드 (Atelier · Our Essential) ──── */
-  safe(function(){
-    var cards = all('[data-slider]');
-    if (!cards.length) return;
-    var EVERY = 2500;
-    cards.forEach(function(card){
-      var box = card.querySelector('.at-shot, .es-shot');
-      if (!box) return;
-      var imgs = all('img', box);
-      if (imgs.length < 2) return;
-      var bars = card.querySelector('.at-bars');
-      var idx = 0, timer = null, paused = false;
-
-      function show(i){
-        idx = (i + imgs.length) % imgs.length;
-        imgs.forEach(function(im, k){ im.classList.toggle('on', k === idx); });
-        if (bars) Array.prototype.forEach.call(bars.children, function(b, k){
-          b.setAttribute('aria-current', k === idx ? 'true' : 'false');
-        });
-      }
-      if (bars){
-        imgs.forEach(function(_, k){
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.setAttribute('aria-label', (k + 1) + '번째 사진');
-          b.setAttribute('aria-current', k === 0 ? 'true' : 'false');
-          b.addEventListener('click', function(){ show(k); restart(); });
-          bars.appendChild(b);
-        });
-      }
-      function restart(){
-        if (timer) clearInterval(timer);
-        timer = setInterval(function(){ if (!paused && !document.hidden) show(idx + 1); }, EVERY);
-      }
+    if (opt.swipe !== false){
+      swipeable(box, {
+        onStart: stop,
+        onRest: function(){ restart(true); },
+        onSwipe: function(dir){ show(idx + dir); restart(true); }
+      });
+    }
+    if (fine){
       card.addEventListener('pointerenter', function(){ paused = true; });
       card.addEventListener('pointerleave', function(){ paused = false; });
-      show(0);
-      restart();
+    }
+
+    show(0, true);
+    warm(0);
+    restart(false);
+    return { show: show, count: imgs.length };
+  }
+
+  /* ── Our Essential: PROJECTS 에 등록된 현장이 모두 가로 트랙에 들어간다 ──
+     seoldam_photos.py 에 현장을 더하면 카드도 저절로 따라온다. */
+  safe(function(){
+    var track = el('es-track');
+    if (!track || !projects.length) return;
+    track.innerHTML = '';
+
+    projects.forEach(function(p){
+      var pics = (p.es ? p.es.split('|') : (p.cuts || []).slice(0, 2).map(function(c){ return c.img; }))
+                 .filter(Boolean);
+      if (!pics.length && p.cover) pics = [p.cover];
+
+      var card = document.createElement('figure');
+      card.className = 'es-card';
+      card.setAttribute('data-slider', '');
+      card.setAttribute('role', 'listitem');
+
+      var shot = document.createElement('span');
+      shot.className = 'es-shot';
+      pics.forEach(function(src, k){
+        var img = document.createElement('img');
+        if (k === 0) img.className = 'on';
+        img.src = src;
+        img.alt = k === 0 ? (p.alt || p.name) : (p.name + ' 시공 사진');
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        shot.appendChild(img);
+      });
+
+      var meta = document.createElement('div');
+      meta.className = 'es-meta';
+      var nm = document.createElement('span');
+      nm.className = 'es-n';
+      nm.textContent = p.name;
+      var no = document.createElement('span');
+      no.className = 'es-s';
+      no.textContent = (p.no || '').replace('SEOLDAM ', '');
+      meta.appendChild(nm);
+      meta.appendChild(no);
+
+      var sub = document.createElement('p');
+      sub.className = 'es-sub';
+      sub.textContent = p.sub || '';
+
+      card.appendChild(shot);
+      card.appendChild(meta);
+      card.appendChild(sub);
+      track.appendChild(card);
+    });
+
+    /* 좌우 버튼: 카드 한 장 폭 + 간격만큼 민다. 세로 위치는 사진 가운데에 맞춘다 */
+    var wrap = track.parentNode;
+    function step(){
+      var kid = track.firstElementChild;
+      var cs = window.getComputedStyle(track);
+      var gap = parseFloat(cs.columnGap || cs.gap) || 0;
+      return kid ? kid.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+    }
+    function centerNav(){
+      var kid = track.firstElementChild;
+      var shot = kid ? kid.querySelector('.es-shot') : null;
+      if (!shot) return;
+      var y = Math.max(44, shot.getBoundingClientRect().height / 2);
+      all('.es-nav', wrap).forEach(function(b){
+        b.style.top = (y - 19) + 'px';
+      });
+    }
+    all('[data-es-nav]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var d = (parseInt(b.dataset.esNav, 10) || 1) * step();
+        try { track.scrollBy({ left: d, behavior: 'smooth' }); }
+        catch (err){ track.scrollLeft += d; }
+      });
+    });
+    centerNav();
+    window.addEventListener('resize', centerNav);
+    setTimeout(centerNav, 700);
+  });
+
+  /* ── 카드별 사진 넘김 초기화 (Atelier · Essential · Projects) ── */
+  safe(function(){
+    all('.at-card[data-slider]').forEach(function(card){
+      photoCard(card, { box: '.at-shot', bars: '.at-bars', counter: '.sl-count', auto: true, swipe: true });
+    });
+    all('.es-card[data-slider]').forEach(function(card){
+      photoCard(card, { box: '.es-shot', auto: true, swipe: false });
+    });
+    all('.pj-card').forEach(function(card){
+      var open = card.querySelector('.pj-open');
+      if (!open) return;
+      photoCard(card, {
+        box: '.pj-slides',
+        auto: false,
+        swipe: true,
+        counter: '.pj-cnt',
+        onShow: function(i, im){
+          if (im && im.dataset.cutIdx !== undefined) open.dataset.openIdx = im.dataset.cutIdx;
+        }
+      });
+      /* 키보드로도 카드 가운데를 누른 것과 같게 */
+      open.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){
+          e.preventDefault();
+          open.click();
+        }
+      });
     });
   });
 
