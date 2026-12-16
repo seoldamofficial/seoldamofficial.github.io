@@ -638,10 +638,10 @@
      touch-action:pan-y — 세로 스크롤은 브라우저에 그대로 맡기고 가로 끌기만
      포인터 이벤트로 받는다(이게 없으면 폰에서 가로 스와이프가 페이지 스크롤에 먹힌다).
      사진은 포인터를 통과시켜 끌 때 브라우저 이미지 드래그가 끼어들지 않게 한다. */
-  .at-shot,.pj-slides{touch-action:pan-y;-webkit-user-select:none;user-select:none}
-  .at-shot img,.pj-slides img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
-  .at-shot.swiping,.pj-slides.swiping,.v-stage.swiping{cursor:grabbing;-webkit-user-select:none;user-select:none}
-  .at-shot.swiping *,.pj-slides.swiping *,.v-stage.swiping *{-webkit-user-select:none;user-select:none}
+  .at-shot,.pj-ph{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+  .at-shot img,.pj-ph img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+  .at-shot.swiping,.pj-ph.swiping,.v-stage.swiping{cursor:grabbing;-webkit-user-select:none;user-select:none}
+  .at-shot.swiping *,.pj-ph.swiping *,.v-stage.swiping *{-webkit-user-select:none;user-select:none}
   .pj-cnt{
     position:absolute;right:14px;top:14px;z-index:2;padding:6px 10px 5px;
     font-family:var(--latin);font-size:9px;letter-spacing:.2em;font-variant-numeric:tabular-nums;color:#fff;
