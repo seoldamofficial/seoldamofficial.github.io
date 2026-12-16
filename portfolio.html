@@ -3216,11 +3216,14 @@
         }
         if (href.indexOf('sent.html') > -1){ toSuccess(); return; }
         var t = Date.now() - started;
-        if (t > 15000 && !warned){
-          warned = true;
+        if (t > 15000 && warned === false){
+          warned = 1;
           say('아직 보내는 중입니다. 서버가 느려 시간이 걸리고 있습니다. 창을 닫지 마세요.', 'busy');
+        } else if (t > 60000 && warned === 1){
+          warned = 2;
+          say('조금 더 걸리고 있습니다. 창을 닫지 마세요. 급하시면 010-4900-8923으로 전화 주세요.', 'busy');
         }
-        if (t > 75000) toFallback();
+        if (t > 150000) toFallback();
       }, 500);
     }
 
