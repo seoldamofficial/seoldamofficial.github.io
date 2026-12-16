@@ -23,6 +23,18 @@ iframe{border:0;display:block}
   fr.addEventListener('load', function(){
     var d = fr.contentDocument, win = fr.contentWindow;
     t0 = win.performance.now();
+    /* 정지 캡처: hold=1 이면 영상이 공개되기 전(스틸 ①) 상태로 멈춘다 */
+    var hold = q.get('hold') || '';
+    var vtPause = q.get('vt') ? +q.get('vt') : null;
+    if (hold === '1'){ var hv = d.getElementById('hero-reel'); if (hv) try { hv.pause(); } catch(e){} }
+    if (vtPause !== null){
+      (function tick(){
+        var vv = d.getElementById('hero-reel');
+        if (!vv) return;
+        if ((vv.currentTime || 0) >= vtPause){ try { vv.pause(); window.__pausedAt = +vv.currentTime.toFixed(2); } catch(e){} return; }
+        win.requestAnimationFrame(tick);
+      })();
+    }
     /* iframe 안 rAF 프레임 간격 */
     var last = t0;
     function raf(ts){
