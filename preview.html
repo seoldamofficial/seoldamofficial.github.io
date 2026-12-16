@@ -1097,6 +1097,7 @@
   .fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
   .fld input::placeholder,.fld textarea::placeholder{color:var(--stone);opacity:.8}
   .fld.err input[type=text],.fld.err input[type=tel]{border-bottom-color:#A8503F}
+  .f-err{font-size:11.5px;color:#A8503F;margin-top:6px;line-height:1.6}
   .fld .sub{display:block;font-size:11.5px;letter-spacing:.05em;color:var(--taupe);margin:12px 0 6px}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
   .fchip{position:relative;display:inline-flex;margin:0}
@@ -3580,7 +3581,11 @@
 
     form.addEventListener('submit', function(e){
       e.preventDefault();
-      Array.prototype.forEach.call(form.querySelectorAll('.fld'), function(f){ f.classList.remove('err'); });
+      Array.prototype.forEach.call(form.querySelectorAll('.fld'), function(f){
+        f.classList.remove('err');
+        var old = f.querySelector('.f-err');
+        if (old) old.parentNode.removeChild(old);
+      });
 
       var missing = [];
       if (!cv('cf-name')) missing.push('cf-name');
@@ -3589,7 +3594,12 @@
         missing.forEach(function(id){
           var n = el(id);
           var f = n && n.closest('.fld');
-          if (f) f.classList.add('err');
+          if (!f) return;
+          f.classList.add('err');
+          var p = document.createElement('p');
+          p.className = 'f-err';
+          p.textContent = id === 'cf-tel' ? '연락처를 적어 주세요.' : '성함을 적어 주세요.';
+          f.appendChild(p);
         });
         var first = el(missing[0]);
         if (first){
