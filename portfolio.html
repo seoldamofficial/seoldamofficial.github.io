@@ -1104,10 +1104,6 @@
   .cf-status[data-state=busy]{color:var(--ink-soft)}
   .cf-actions .btn[aria-busy=true]{opacity:.7;pointer-events:none}
   .cf-actions .btn[disabled]{cursor:default}
-  .cf-sent{grid-column:1 / -1;border:1px solid var(--hair-strong);background:var(--paper-2);padding:clamp(18px,2.6vw,26px) clamp(18px,2.8vw,28px)}
-  .cf-sent-t{font-size:15px;letter-spacing:.02em;color:var(--ink);margin:0 0 8px}
-  .cf-sent-p{font-size:12.5px;line-height:1.85;color:var(--ink-soft);margin:0}
-  .cf-sent-p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
   @media (max-width:700px){ .cform{grid-template-columns:1fr} }
 
   /* ── 등장 · 진행 · 커서 ────────────────────────────────── */
@@ -2457,10 +2453,6 @@
           <button type="submit" class="btn solid" id="cf-send">상담 신청 보내기</button>
           <a class="btn ghost" href="tel:01049008923">전화 상담 010-4900-8923</a>
         </div>
-        <div class="cf-sent" id="cf-sent" hidden>
-          <p class="cf-sent-t">상담 신청이 접수되었습니다.</p>
-          <p class="cf-sent-p">확인 후 설담이 직접 연락드립니다. 급하시면 <a href="tel:01049008923">010-4900-8923</a>으로 전화 주세요.</p>
-        </div>
         <p class="cf-note">보내주신 내용은 상담 목적으로만 사용합니다. 전송이 어려우면 같은 번호로 전화·문자 주셔도 됩니다.</p>
         <p class="cf-status" id="cf-status" role="status" aria-live="polite" hidden></p>
       </form>
@@ -3127,12 +3119,11 @@
     }
   });
 
-  /* 공개본: 상담 신청서 전송 — AJAX 먼저 시도하고, 막히면 예전처럼 POST 로 넘긴다. */
+  /* 공개본: 상담 신청서 전송 — 폼을 formsubmit.co 로 그대로 보내고, 보내는 동안 안내를 띄운다. */
   safe(function(){
     var form = el('consult-form');
     var btn = el('cf-send');
     var status = el('cf-status');
-    var panel = el('cf-sent');
     if (!form || !btn) return;
     var idleText = btn.textContent;
 
@@ -3143,38 +3134,22 @@
       status.textContent = msg || '';
       if (state) status.setAttribute('data-state', state); else status.removeAttribute('data-state');
     }
-    function busy(on){
-      btn.disabled = !!on;
-      btn.setAttribute('aria-busy', on ? 'true' : 'false');
-      btn.textContent = on ? '보내는 중…' : idleText;
-    }
-    function finish(){
-      busy(false);
-      say('', '');
-      if (!panel) return;
-      Array.prototype.forEach.call(form.children, function(node){
-        if (node !== panel) node.style.display = 'none';
-      });
-      panel.hidden = false;
-      panel.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    }
-    function postNative(msg){
-      say(msg, 'busy');
-      form.submit();
-    }
-
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
+    function clearErrors(){
       Array.prototype.forEach.call(form.querySelectorAll('.fld'), function(f){
         f.classList.remove('err');
         var old = f.querySelector('.f-err');
         if (old) old.parentNode.removeChild(old);
       });
+    }
+
+    form.addEventListener('submit', function(e){
+      clearErrors();
 
       var missing = [];
       if (!cv('cf-name')) missing.push('cf-name');
       if (!cv('cf-tel')) missing.push('cf-tel');
       if (missing.length){
+        e.preventDefault();
         missing.forEach(function(id){
           var n = el(id);
           var f = n && n.closest('.fld');
@@ -3194,37 +3169,17 @@
         return;
       }
 
-      busy(true);
-      var fileInput = el('cf-file');
-      if (fileInput && fileInput.files && fileInput.files.length){
-        postNative('사진까지 함께 보내고 있습니다. 보통 10~60초 걸리고, 그동안 화면이 그대로여도 정상입니다.');
+      if (navigator.onLine === false){
+        e.preventDefault();
+        say('인터넷 연결이 끊겨 있습니다. 연결을 확인하신 뒤 다시 보내 주시거나 010-4900-8923으로 전화 주세요.', 'error');
         return;
       }
 
-      say('상담 신청을 보내고 있습니다. 잠시만 기다려 주세요.', 'busy');
-      var body = new URLSearchParams();
-      new FormData(form).forEach(function(v, k){
-        if (typeof v === 'string' && k !== '_honey' && k !== '_next') body.append(k, v);
-      });
-      var ctrl = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 15000);
-
-      fetch('https://formsubmit.co/ajax/seoldam.official@gmail.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'Accept': 'application/json' },
-        body: body.toString(),
-        signal: ctrl ? ctrl.signal : undefined
-      }).then(function(res){
-        clearTimeout(timer);
-        if (!res.ok) throw new Error('status ' + res.status);
-        return res.json();
-      }).then(function(json){
-        if (json && (json.success === 'true' || json.success === true)) finish();
-        else throw new Error('not accepted');
-      }).catch(function(){
-        clearTimeout(timer);
-        postNative('연결이 느려 다른 방식으로 보내고 있습니다. 화면이 그대로여도 정상이고, 끝나면 접수 안내로 넘어갑니다. 급하시면 010-4900-8923으로 전화 주세요.');
-      });
+      /* 한 번만 보낸다 — 전송 중에는 버튼을 잠그고 안내를 띄운 채로 넘어간다. */
+      btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      btn.textContent = '보내는 중…';
+      say('상담 신청을 보내고 있습니다. 보통 10~30초 걸리고, 끝나면 접수 안내 화면으로 넘어갑니다. 창을 닫지 마세요. 급하시면 010-4900-8923으로 전화 주세요.', 'busy');
     });
   });
 
