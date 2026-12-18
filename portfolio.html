@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>주방·싱크대 시공 사례 | 설담 SEOLDAM</title>
+<title>주방·상가 시공 사례 — 대전 월드컵패밀리 49평 · 베이킹시티 | 설담 SEOLDAM</title>
 <!-- ── 검색·공유 메타 ─────────────────────────────────────── -->
-<meta name="description" content="천안·아산 주방·싱크대 시공 사례. 청당롯데캐슬 아파트 거실·주방·안방 수납, 음봉포스코3차 주거 토탈, 차원 CHAONE 상가의 완공 사진·자재 설명. 상담 010-4900-8923">
-<meta name="keywords" content="천안 주방 시공 사례, 아산 싱크대 교체, 주방 리모델링 사례, 냉장고장, 드레스룸, 도어 교체, 상가 인테리어, 리폼, 설담, SEOLDAM">
+<meta name="description" content="대전 월드컵패밀리 49평(주방·드레스룸·수납 토탈), 수원 인계 푸르지오 주방·냉장고장, 베이킹시티 컨셉룸·클래스 상가, 신방 삼부르네상스, 용곡아이파크, 청당롯데캐슬, 음봉포스코3차, 차원 CHAONE 상가의 완공 사진·시공 전 중 후 과정·현장 영상. 상담 010-4900-8923">
+<meta name="keywords" content="대전 월드컵패밀리 49평, 수원 인계 푸르지오, 베이킹시티, 신방 삼부르네상스, 용곡아이파크, 천안 주방 시공 사례, 아산 싱크대 교체, 주방 리모델링 사례, 냉장고장, 드레스룸, 도어 교체, 상가 인테리어, 리폼, 설담, SEOLDAM">
 <meta name="author" content="설담 SEOLDAM">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://seoldamofficial.github.io/portfolio.html">
@@ -16,13 +16,13 @@
 <meta property="og:site_name" content="설담 SEOLDAM">
 <meta property="og:url" content="https://seoldamofficial.github.io/portfolio.html">
 <meta property="og:title" content="시공 사례 | 설담 SEOLDAM">
-<meta property="og:description" content="현장별 완공 사진과 자재 설명. 청당롯데캐슬 주거 수납 · 음봉포스코3차 주거 토탈 · 차원 CHAONE 에스테틱 상가.">
+<meta property="og:description" content="현장별 완공 사진과 시공 전·중·후 과정, 현장 영상. 대전 월드컵패밀리 49평 · 수원 인계 푸르지오 · 베이킹시티 상가 · 신방 삼부르네상스 · 용곡아이파크.">
 <meta property="og:image" content="https://seoldamofficial.github.io/img/work/hero-01-island.jpg">
 <meta property="og:image:secure_url" content="https://seoldamofficial.github.io/img/work/hero-01-island.jpg">
 <meta property="og:image:alt" content="화이트 상부장과 우드 하부장, 아일랜드로 마감한 주방 시공 사례">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="시공 사례 | 설담 SEOLDAM">
-<meta name="twitter:description" content="현장별 완공 사진과 자재 설명. 청당롯데캐슬 주거 수납 · 음봉포스코3차 주거 토탈 · 차원 CHAONE 에스테틱 상가.">
+<meta name="twitter:description" content="현장별 완공 사진과 시공 전·중·후 과정, 현장 영상. 대전 월드컵패밀리 49평 · 수원 인계 푸르지오 · 베이킹시티 상가 · 신방 삼부르네상스 · 용곡아이파크.">
 <meta name="twitter:image" content="https://seoldamofficial.github.io/img/work/hero-01-island.jpg">
 
 <!-- ── 구조화 데이터 (목록) ───────────────────────────────── -->
@@ -1125,7 +1125,19 @@
   .pf-shots .pcard .cap{display:block;padding:10px 2px 0}
   .pf-shots .pcard .k{font-family:var(--sans);font-size:10.5px;letter-spacing:.03em;text-transform:none;color:var(--stone)}
   .pf-shots .pcard .h{font-size:clamp(14px,1.4vw,17px);margin-top:3px}
-  @media (max-width:900px){ .pf-shots{columns:2} .pfd-head{grid-template-columns:1fr} .pfd-act{justify-self:start} }
+  /* r30: 현장 영상(세로 9:16) — 가로 스크롤 카드, 인라인 재생 */
+  .pfd-vblock{margin-top:clamp(16px,2.2vw,24px)}
+  .pfd-vlabel{margin:0 0 9px;font-family:var(--sans);font-size:10px;letter-spacing:.18em;color:var(--terra)}
+  .pfd-videos{display:flex;gap:clamp(10px,1.2vw,16px);overflow-x:auto;padding:0 0 8px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .pfd-video{flex:0 0 auto;width:clamp(168px,17vw,214px);margin:0;scroll-snap-align:start}
+  .pfd-video video{display:block;width:100%;aspect-ratio:9/16;max-height:min(58vh,480px);object-fit:cover;background:#0e0c0a;border:1px solid var(--hair);border-radius:2px}
+  .pfd-video figcaption{padding:8px 2px 0;font-size:11.5px;line-height:1.5;letter-spacing:.02em;color:var(--ink-soft)}
+  .pfd-video figcaption b{display:block;font-family:var(--sans);font-weight:400;font-size:9.5px;letter-spacing:.14em;color:var(--stone);margin-bottom:2px}
+  .pf-spaces.pf-stages{margin-top:clamp(16px,2.2vw,24px);margin-bottom:0}
+  .pf-stages button[aria-pressed="true"]{background:var(--terra);color:#fff;border-color:var(--terra)}
+  .pf-stages[hidden]{display:none}
+  .pf-stages + .pf-spaces{margin-top:8px}
+  @media (max-width:900px){ .pf-shots{columns:2} .pfd-head{grid-template-columns:1fr} .pfd-act{justify-self:start} .pfd-video{width:clamp(150px,42vw,190px)} }
   @media (max-width:520px){ .pf-shots{columns:1} }
 
   /* ── 모달 (사진 뷰어 · 상담 신청) ─────────────────────── */
@@ -1360,7 +1372,7 @@
     <div class="wrap pf-head">
       <p class="eyebrow">시공 사례</p>
       <h1 id="pf-title">시공 사례</h1>
-      <p class="d">여덟 현장, 92컷. 현장을 누르면 그 현장의 시공 사례가 열리고, 거실·주방·복도·현관·욕실·드레스룸처럼 공간별로 골라 볼 수 있습니다.</p>
+      <p class="d">열세 현장, 205컷. 현장을 누르면 그 현장의 시공 사례가 열리고, 거실·주방·복도·현관·욕실·드레스룸·컨셉룸처럼 공간별로 골라 볼 수 있습니다. 시공 전·중·후 과정과 현장 영상도 함께 담았습니다.</p>
     </div>
     <div class="wrap pf-filter" id="pf-filter" role="group" aria-label="분야 선택"></div>
     <div class="wrap pf-grid" id="pf-grid"></div>
@@ -2282,6 +2294,168 @@
       <span data-cut data-cat="거실" data-title="거실에서 본 주방" data-img="img/work/asan-08-living.jpg" data-space="living,kitchen" data-project="asan" data-alt="거실에서 아일랜드 주방을 바라본 전경" data-points="거실과 주방을 잇는 개방 구성|아일랜드로 나눈 두 공간|바닥 톤을 한 면으로 정리"></span>
     </div>
 
+    <div class="proj" data-id="worldcup" data-name="대전 월드컵패밀리 49평" data-en="Daejeon World Cup Family 49"
+         data-no="SEOLDAM NO.09" data-sub="49평 주방·드레스룸·수납 토탈"
+         data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·복도·전실·현관·드레스룸·런드리룸 · 토탈"
+         data-meta="대전 월드컵패밀리 49평 · 2025. 08" data-date="2025. 08" data-cover="img/work/worldcup-a01-kitchen.jpg" data-card="img/work/pjc-worldcup.jpg"
+         data-es="img/work/worldcup-a01-kitchen.jpg|img/work/worldcup-a02-kitchen-top.jpg"
+         data-alt="화이트 도어와 스톤 상판, 수전으로 마감한 대전 월드컵패밀리 49평 주방"
+         data-summary="49평 아파트의 주방과 드레스룸, 복도·전실·현관 수납, 런드리룸까지 한 번에 정리한 토탈 시공입니다. 화이트 도어에 검정 먹선 하나를 넣은 주방과 붙박이 수납을 같은 톤으로 맞추고, 시공 전·중·후 과정과 현장 영상을 함께 남겼습니다.">
+      <span data-cut data-stage="before" data-cat="주방" data-title="시공 전 기존 주방" data-img="img/work/worldcup-b01-kitchen-front.jpg" data-space="kitchen" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 시공 전 기존 주방 정면" data-points="싱크대와 아일랜드가 있던 기존 주방|철거 전 상판·수납·후드 위치를 같은 각도로 기록|새 도면을 잡기 위한 시공 전 기준 컷"></span>
+      <span data-cut data-stage="before" data-cat="주방" data-title="시공 전 주방 좌측" data-img="img/work/worldcup-b02-kitchen-side.jpg" data-space="kitchen" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 시공 전 주방 좌측 사선" data-points="기존 싱크대와 냉장고 자리|철거 전 설비와 수납 구조 확인|시공 후 같은 자리와 비교하는 기준"></span>
+      <span data-cut data-stage="before" data-cat="드레스룸" data-title="도어 교체 전 안방 붙박이장" data-img="img/work/worldcup-b03-dress-door.jpg" data-space="dress" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 도어 교체 전 안방 붙박이장" data-points="기존 안방 붙박이장의 루버 도어|교체 전 도어와 문틀 상태|드레스룸 시공 전 방 안 모습"></span>
+      <span data-cut data-stage="before" data-cat="드레스룸" data-title="몰딩과 창가 상태" data-img="img/work/worldcup-b04-dress-molding.jpg" data-space="dress" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 드레스룸 몰딩과 창가 시공 전 상태" data-points="창가 벽의 기존 몰딩 상태|드레스룸으로 바꾸기 전 창·커튼 박스 위치"></span>
+      <span data-cut data-stage="before" data-cat="런드리룸" data-title="시공 전 런드리룸" data-img="img/work/worldcup-b05-laundry.jpg" data-space="laundry" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 시공 전 런드리룸 진입로" data-points="세탁기가 놓여 있던 원래 런드리룸|진입로 폭과 창·블라인드 위치 확인|수납으로 바꿀 공간의 기존 모습"></span>
+      <span data-cut data-stage="before" data-cat="전실" data-title="시공 전 전실" data-img="img/work/worldcup-b06-anteroom.jpg" data-space="anteroom" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 시공 전 전실 창문 쪽" data-points="창가에 카트를 두고 쓰던 기존 전실|창과 선반, 바닥 상태 기록|전실 신발장으로 바꾸기 전 모습"></span>
+      <span data-cut data-stage="before" data-cat="현관·신발장" data-title="시공 전 현관 신발장" data-img="img/work/worldcup-b07-entry-shoe.jpg" data-space="entryshoe" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 시공 전 현관 신발장" data-points="기존 화이트 루버 신발장과 현관|신발장을 새로 맞추기 전 도어·수납 구조 확인"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="주방 마감 철거" data-img="img/work/worldcup-m01-demolish.jpg" data-space="kitchen" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 주방 기존 벽면 마감을 걷어 내는 철거 중" data-points="기존 벽면 타일과 마감재를 걷어 내는 중|철거 뒤 드러난 벽 상태 확인"></span>
+      <span data-cut data-stage="during" data-cat="드레스룸" data-title="드레스룸 바닥 보양과 조명" data-img="img/work/worldcup-m02-dress.jpg" data-space="dress" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 드레스룸 바닥 보양과 천장 다운라이트 시공 중" data-points="바닥을 보양재로 덮은 드레스룸 공정|천장 다운라이트 배치가 끝난 모습"></span>
+      <span data-cut data-stage="during" data-cat="드레스룸" data-title="드레스룸 목공 프레임" data-img="img/work/worldcup-m03-dress-frame.jpg" data-space="dress" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 드레스룸 목공 프레임 설치 중" data-points="바닥에 목공 프레임을 올린 드레스룸|붙박이장과 수납을 세우기 전 단계|천장 다운라이트와 간접조명 배선 정리"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="싱크대 하부 배관" data-img="img/work/worldcup-m04-pipe.jpg" data-space="kitchen" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 주방 싱크대 하부 배관 정리 중" data-points="싱크대 하부 급배수 배관 정리|음식물처리기·정수기 배관을 한 자리로 모음"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="세라믹 상판 양중" data-img="img/work/worldcup-m05-hoist.jpg" data-space="kitchen" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 고층 아파트로 세라믹 상판을 양중하는 현장" data-points=" 고층 아파트로 세라믹 상판을 양중하기 전 사다리차 대기|창문 진입 여부를 먼저 실측해 두고 진행"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="철거 중인 주방" data-img="img/work/worldcup-m06-sink-demo.jpg" data-space="kitchen" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 주방 철거 및 설비 정리 중" data-points="기존 싱크대를 걷어 내고 벽·바닥 상태를 확인|새 주방 배관·배선 위치를 잡는 단계"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="싱크대 하부장과 배관" data-img="img/work/worldcup-m07-sink-frame.jpg" data-space="kitchen" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 주방 싱크대 하부장 설치와 배관 연결 중" data-points="하부장 몸체를 세우고 내부 배관을 연결|상부 레일과 수납장 위치를 맞추는 중"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="하부장 내부 정리" data-img="img/work/worldcup-m08-sink-frame2.jpg" data-space="kitchen" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 주방 하부장 내부 배관 정리 중" data-points="하부장 안쪽 배관과 밸브를 정리|서랍·수납함 자리를 맞추기 전 단계"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="상부장 설치" data-img="img/work/worldcup-m09-sink-top.jpg" data-space="kitchen" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 주방 상부장 설치 중" data-points="상부장 몸체를 벽면 레일에 맞춰 거는 중|상판을 올리기 전 하부장과 상부장 정렬"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="스톤 상판과 수전" data-img="img/work/worldcup-a01-kitchen.jpg" data-space="kitchen" data-project="worldcup" data-alt="화이트 도어와 스톤 상판, 수전으로 마감한 대전 월드컵패밀리 49평 주방" data-points="화이트 도어에 검정 먹선을 넣은 상부장|대리석 결 스톤 상판과 드롭인 싱크볼|수전과 화병으로 마감한 작업 공간"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="화병 올린 상판 코너" data-img="img/work/worldcup-a02-kitchen-top.jpg" data-space="kitchen" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 주방 스톤 상판 모서리와 화병" data-points="스톤 상판 모서리에 화병과 액자를 올린 컷|벽면까지 같은 결로 이어지는 스톤 마감"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="아일랜드와 키큰장" data-img="img/work/worldcup-a03-island.jpg" data-space="kitchen" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 주방 아일랜드와 화이트 키큰장" data-points="스톤으로 마감한 아일랜드|벽면을 가득 채운 화이트 키큰장|아일랜드 옆면에 쓸 수 있게 낸 콘센트 자리"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="홈바 수납장" data-img="img/work/worldcup-a04-homebar.jpg" data-space="kitchen" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 주방 홈바 수납장과 글라스 도어" data-points="커피머신을 올리는 홈바 수납장|유리 도어 너머로 보이는 냉장고 자리|복도와 이어지는 주방 동선"></span>
+      <span data-cut data-stage="after" data-cat="복도" data-title="복도 런드리 입구 수납장" data-img="img/work/worldcup-a05-hall.jpg" data-space="hall" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 복도 런드리 입구 오픈 수납장" data-points="복도 벽을 채운 오픈 선반 수납장|바스켓으로 정리한 생활용품 수납|런드리룸으로 들어가는 입구 옆 수납"></span>
+      <span data-cut data-stage="after" data-cat="전실" data-title="전실 신발장" data-img="img/work/worldcup-a06-anteroom.jpg" data-space="anteroom" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 전실 신발장" data-points="복도에서 전실로 이어지는 신발장 벽|세로 슬랫으로 마감한 화이트 도어|기존 전실을 신발장으로 바꾼 공간"></span>
+      <span data-cut data-stage="after" data-cat="전실" data-title="전실 신발장 슬랫 디테일" data-img="img/work/worldcup-a07-anteroom-detail.jpg" data-space="anteroom" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 전실 신발장 슬랫 도어 디테일" data-points="세로 슬랫 패턴을 넣은 도어 마감|문선 없이 맞춘 도어 이음선"></span>
+      <span data-cut data-stage="after" data-cat="현관·신발장" data-title="현관 신발장" data-img="img/work/worldcup-a08-entry-shoe.jpg" data-space="entryshoe" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 현관 신발장" data-points="현관 벽을 따라 천장까지 올린 신발장|바닥을 띄운 하부와 미닫이 수납"></span>
+      <span data-cut data-stage="after" data-cat="드레스룸" data-title="도어 교체 후 안방 붙박이장" data-img="img/work/worldcup-a09-dress.jpg" data-space="dress" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 도어를 교체한 안방 붙박이장" data-points="기존 붙박이장에 새 화이트 도어를 맞춘 안방|문선과 손잡이 없이 정리한 도어선"></span>
+      <span data-cut data-stage="after" data-cat="드레스룸" data-title="드레스룸 안쪽장" data-img="img/work/worldcup-a10-dress-inside.jpg" data-space="dress" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 드레스룸 안쪽 오픈 선반장" data-points="안쪽 벽을 채운 화이트 오픈 선반|유리 선반과 도어로 정리한 수납장|바닥까지 붙여 만든 수납"></span>
+      <span data-cut data-stage="after" data-cat="런드리룸" data-title="런드리룸 세탁·건조기 수납" data-img="img/work/worldcup-a11-laundry.jpg" data-space="laundry" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 런드리룸 세탁·건조기 수납" data-points="세탁기와 건조기를 세로로 쌓아 넣은 수납|옆면을 화이트 도어로 마감한 런드리룸"></span>
+      <span data-cut data-stage="after" data-cat="런드리룸" data-title="런드리룸 세면대" data-img="img/work/worldcup-a12-laundry-sink.jpg" data-space="laundry" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 런드리룸 세면대와 세탁기" data-points="빨래 전용 작은 세면대와 수전|세탁기 옆면과 배관을 정리한 런드리룸|창가 채광을 살린 배치"></span>
+      <span data-vid="img/work/film-worldcup-dress.mp4" data-poster="img/work/film-worldcup-dress.jpg" data-title="드레스룸 투어" data-cat="드레스룸" data-alt="대전 월드컵패밀리 49평 완공 드레스룸 투어 영상" data-points="옷을 걸어 정리한 드레스룸 안쪽과 아일랜드|5.5초 현장 투어"></span>
+      <span data-vid="img/work/film-worldcup-window.mp4" data-poster="img/work/film-worldcup-window.jpg" data-title="세라믹 반입 창문 실측" data-cat="주방" data-alt="대전 월드컵패밀리 49평 세라믹 상판 반입을 위한 창문 실측 영상" data-points="세라믹 상판이 창문으로 들어오는지 확인|2.4초 실측 기록"></span>
+      <span data-vid="img/work/film-worldcup-dressroom.mp4" data-poster="img/work/film-worldcup-dressroom.jpg" data-title="입구방 드레스룸 완공" data-cat="드레스룸" data-alt="대전 월드컵패밀리 49평 입구방 드레스룸 완공 영상" data-points="화이트 오픈 선반으로 마감한 입구방 드레스룸|3.8초 완공 기록"></span>
+    </div>
+
+    <div class="proj" data-id="suwon" data-name="수원 인계 푸르지오" data-en="Suwon Ingye Prugio"
+         data-no="SEOLDAM NO.10" data-sub="주방 카운터와 냉장고장·세탁기 수납"
+         data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·냉장고장·세탁기 수납·공용부 · 주방 토탈"
+         data-meta="수원 인계 푸르지오 · 2025. 11" data-date="2025. 11" data-cover="img/work/suwon-a01-counter.jpg" data-card="img/work/pjc-suwon.jpg"
+         data-es="img/work/suwon-a01-counter.jpg|img/work/suwon-a02-front-1.jpg"
+         data-alt="대리석 결 스톤 상판과 화이트 도어로 마감한 수원 인계 푸르지오 주방 카운터"
+         data-summary="기존 주방을 철거하고 카운터형 아일랜드와 냉장고장, 세탁기 수납까지 한 벽으로 정리한 아파트 주방 시공입니다. 화이트 도어에 대리석 결 스톤 상판을 얹고, 간접조명과 쿡탑·싱크 위치를 동선에 맞춰 잡았습니다. 실측 메모와 도면, 철거 후·장 설치·완공 과정을 함께 담았습니다.">
+      <span data-cut data-stage="before" data-cat="주방" data-title="철거 전 주방" data-img="img/work/suwon-b01-kitchen-before.jpg" data-space="kitchen" data-project="suwon" data-alt="수원 인계 푸르지오 시공 전 기존 주방" data-points="기존 주방 아일랜드와 싱크대|철거 전 벽·수납·설비 위치 기록"></span>
+      <span data-cut data-stage="before" data-cat="설계·실측" data-title="설계 도면 가공" data-img="img/work/suwon-b02-plan.jpg" data-space="plan" data-project="suwon" data-alt="수원 인계 푸르지오 시공 전 설계 도면 작업" data-points="주방 도면을 출력해 치수와 구조를 확인|현장 실측값을 도면에 옮기는 작업"></span>
+      <span data-cut data-stage="before" data-cat="설계·실측" data-title="실측 벽면 메모" data-img="img/work/suwon-b03-wall-memo.jpg" data-space="plan" data-project="suwon" data-alt="수원 인계 푸르지오 시공 전 실측 벽면 메모" data-points="벽면에 직접 적은 가로·세로 실측 치수|장 크기와 위치를 잡기 위한 현장 메모"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="간접조명 배선" data-img="img/work/suwon-m01-light-wiring.jpg" data-space="kitchen" data-project="suwon" data-alt="수원 인계 푸르지오 주방 간접조명 배선 설치 중" data-points="상부장 아래 간접조명 배선 연결|조명 밝기와 색온도를 현장에서 확인"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="철거 후 주방 1" data-img="img/work/suwon-m02-demolish-1.jpg" data-space="kitchen" data-project="suwon" data-alt="수원 인계 푸르지오 주방 철거 후 — 기존 마감을 걷어 낸 상태" data-points="기존 싱크대와 상부장 철거|철거 후 벽면과 바닥 상태 확인"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="철거 후 주방 2" data-img="img/work/suwon-m03-demolish-2.jpg" data-space="kitchen" data-project="suwon" data-alt="수원 인계 푸르지오 주방 철거 후 벽면 정리" data-points="기존 상부 가구를 걷어 낸 벽면|새 장 위치를 맞추기 전 바닥 정리"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="철거 후 주방 3" data-img="img/work/suwon-m04-demolish-4.jpg" data-space="kitchen" data-project="suwon" data-alt="수원 인계 푸르지오 주방 철거 후 전경" data-points="천장과 벽면이 드러난 철거 후 전경|새 주방 동선과 수납 위치를 잡는 단계"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="냉장고장 설치" data-img="img/work/suwon-m05-fridge-cabinet.jpg" data-space="kitchen" data-project="suwon" data-alt="수원 인계 푸르지오 주방 냉장고장 설치 중" data-points="냉장고 자리를 비운 채 상부장과 패널 설치|벽면을 따라 이어지는 수납 라인"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 카운터" data-img="img/work/suwon-a01-counter.jpg" data-space="kitchen" data-project="suwon" data-alt="대리석 결 스톤 상판과 화이트 도어로 마감한 수원 인계 푸르지오 주방 카운터" data-points="대리석 결 스톤 상판으로 마감한 카운터|화이트 도어와 일체형 손잡이 라인|카운터 너머 거실·다이닝으로 이어지는 동선"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 정면" data-img="img/work/suwon-a02-front-1.jpg" data-space="kitchen" data-project="suwon" data-alt="수원 인계 푸르지오 주방 정면 전경" data-points="냉장고·수납장·카운터를 한 줄로 이은 주방 정면|상부장 아래 간접조명으로 밝힌 작업면|창가 방향으로 이어지는 긴 동선"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 정면 2" data-img="img/work/suwon-a03-front-2.jpg" data-space="kitchen" data-project="suwon" data-alt="수원 인계 푸르지오 주방 정면 전경 2" data-points="펜던트 조명 아래 카운터와 싱크대|벽면 간접조명과 블라인드 창"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="카운터 개수대뷰" data-img="img/work/suwon-a04-counter-sink.jpg" data-space="kitchen" data-project="suwon" data-alt="수원 인계 푸르지오 주방 개수대와 카운터" data-points="블라인드 창 앞 개수대와 드롭인 싱크볼|카운터와 이어지는 스톤 상판|창가 채광을 받는 작업 공간"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="쿡탑뷰" data-img="img/work/suwon-a05-cooktop.jpg" data-space="kitchen" data-project="suwon" data-alt="수원 인계 푸르지오 주방 쿡탑과 수납장 뷰" data-points="인덕션 쿡탑을 넣은 작업대|간접조명이 떨어지는 상부장 라인|창 옆으로 자리 잡은 주방"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="개수대 디테일" data-img="img/work/suwon-a06-sink-detail.jpg" data-space="kitchen" data-project="suwon" data-alt="수원 인계 푸르지오 주방 개수대와 수전 디테일" data-points="고아치형 수전과 드롭인 싱크볼|대리석 결 스톤 상판과 벽면 마감|건조대와 수세미 거치 자리"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="냉장고장과 세탁기 수납" data-img="img/work/suwon-a07-fridge-washer.jpg" data-space="kitchen" data-project="suwon" data-alt="수원 인계 푸르지오 주방 냉장고장과 세탁기 수납" data-points="냉장고와 오븐을 한 벽의 수납장으로 정리|방 문 옆 세탁기 자리를 수납장 안에 넣음"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="좌측 수납장(열림)" data-img="img/work/suwon-a08-pantry-open.jpg" data-space="kitchen" data-project="suwon" data-alt="수원 인계 푸르지오 주방 냉장고장 좌측 팬트리 수납장을 연 모습" data-points="문을 열면 나오는 높은 팬트리 수납|칸마다 나뉜 서랍형 선반"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="좌측 수납장(닫힘)" data-img="img/work/suwon-a09-pantry-closed.jpg" data-space="kitchen" data-project="suwon" data-alt="수원 인계 푸르지오 주방 냉장고장 좌측 수납장" data-points="문을 닫으면 벽면과 한 면으로 보이는 키큰장|냉장고 옆 수납장과 이어지는 라인"></span>
+      <span data-cut data-stage="after" data-cat="공용부" data-title="공용부 엘리베이터 보양" data-img="img/work/suwon-a10-common.jpg" data-space="common" data-project="suwon" data-alt="수원 인계 푸르지오 공용부 엘리베이터 보양 완료" data-points="공사 중 엘리베이터와 복도를 보양재로 보호|자재 반입 뒤 공용부 정리 상태"></span>
+      <span data-vid="img/work/film-suwon-kitchen.mp4" data-poster="img/work/film-suwon-kitchen.jpg" data-title="시공 중 주방" data-cat="주방" data-alt="수원 인계 푸르지오 시공 중 주방 영상" data-points="상판과 수납장에 보양 필름을 붙인 시공 중 주방|씽크볼·쿡탑 위치와 간접조명 확인|22.9초 현장 기록"></span>
+    </div>
+
+    <div class="proj" data-id="baking" data-name="베이킹시티" data-en="Baking City"
+         data-no="SEOLDAM NO.11" data-sub="컨셉룸 4색과 클래스·입구 카운터"
+         data-kind="상가" data-kind-label="상가 · 상업공간" data-scope="입구 카운터·성인 클래스·키즈 클래스·컨셉룸 4색 · 상가 전체"
+         data-meta="베이킹시티 · 2023. 10" data-date="2023. 10" data-cover="img/work/baking-a04-kids-pink-bar.jpg" data-card="img/work/pjc-baking.jpg"
+         data-es="img/work/baking-a04-kids-pink-bar.jpg|img/work/baking-a15-blue-front.jpg"
+         data-alt="핑크 카운터와 화이트 스툴, 구름 조명으로 마감한 베이킹시티 키즈 클래스"
+         data-summary="베이킹 공간 전체를 핑크·블루·화이트·블랙 네 가지 컨셉룸과 어른·아이 클래스룸으로 나눠 시공한 상가입니다. 입구 카운터에서 클래스 테이블, 컨셉룸마다 싱크·오븐·수납 위치를 색에 맞춰 잡고, 각 공간이 한눈에 구분되도록 마감과 조명을 공간별로 달리했습니다.">
+      <span data-cut data-stage="during" data-cat="성인 클래스" data-title="성인 클래스 테이블 전경" data-img="img/work/baking-m01-adult-wide.jpg" data-space="adult" data-project="baking" data-alt="베이킹시티 성인 클래스 테이블과 창 전경 시공 중" data-points="통창 옆으로 길게 놓은 시멘트·우드 테이블|철거 후 바닥과 천장 다운라이트 정리 상태"></span>
+      <span data-cut data-stage="during" data-cat="성인 클래스" data-title="성인 클래스 테이블 정면" data-img="img/work/baking-m02-adult-front.jpg" data-space="adult" data-project="baking" data-alt="베이킹시티 성인 클래스 테이블 정면 시공 중" data-points="우드 베이스 위에 시멘트 상판을 올린 긴 테이블|테이블 양옆 동선을 비운 배치"></span>
+      <span data-cut data-stage="during" data-cat="성인 클래스" data-title="성인 클래스 테이블 상판" data-img="img/work/baking-m03-adult-side.jpg" data-space="adult" data-project="baking" data-alt="베이킹시티 성인 클래스 테이블 상판 디테일 시공 중" data-points="시멘트 상판에 매립 콘센트 자리를 미리 뚫어 둔 모습|테이블 상판과 창가 블라인드"></span>
+      <span data-cut data-stage="during" data-cat="성인 클래스" data-title="성인 클래스 오븐·발효기" data-img="img/work/baking-m04-adult-oven.jpg" data-space="adult" data-project="baking" data-alt="베이킹시티 성인 클래스 오븐과 발효기 자리 시공 중" data-points="데크 오븐과 발효기를 미리 배치한 자리|벽면 전기·설비 위치 확인"></span>
+      <span data-cut data-stage="during" data-cat="입구 카운터" data-title="입구 카운터 목공 프레임" data-img="img/work/baking-m05-counter-frame.jpg" data-space="counter" data-project="baking" data-alt="베이킹시티 입구 카운터 목공 프레임 설치 중" data-points="입구 카운터의 합판 프레임과 싱크 자리|상판과 마감재를 올리기 전 단계"></span>
+      <span data-cut data-stage="after" data-cat="입구 카운터" data-title="입구 카운터 정면" data-img="img/work/baking-a01-counter-front.jpg" data-space="counter" data-project="baking" data-alt="베이킹시티 입구 카운터와 BAKING CITY 사인 정면" data-points="짙은 톤으로 마감한 입구 카운터|카운터 너머 BAKING CITY 사인 벽|상부 코브 조명으로 밝힌 카운터"></span>
+      <span data-cut data-stage="after" data-cat="입구 카운터" data-title="입구 카운터 좌측" data-img="img/work/baking-a02-counter-side.jpg" data-space="counter" data-project="baking" data-alt="베이킹시티 입구 카운터 좌측 전경" data-points="창가 쪽에서 본 입구 카운터|카운터 뒤 에스프레소 머신과 선반|입구 통창으로 들어오는 채광"></span>
+      <span data-cut data-stage="after" data-cat="입구 카운터" data-title="입구 카운터 라운지" data-img="img/work/baking-a03-counter-lounge.jpg" data-space="counter" data-project="baking" data-alt="베이킹시티 입구 카운터 라운지 공간" data-points="창가를 따라 만든 긴 벤치와 스툴|거울과 선반으로 마감한 벽면|화분 한 그루로 채운 라운지"></span>
+      <span data-cut data-stage="after" data-cat="키즈 클래스" data-title="키즈 클래스 핑크 바" data-img="img/work/baking-a04-kids-pink-bar.jpg" data-space="kidsclass" data-project="baking" data-alt="핑크 카운터와 화이트 스툴, 구름 조명으로 마감한 베이킹시티 키즈 클래스" data-points="핑크 도어로 마감한 키즈 클래스 바 카운터|화이트 라운드 스툴과 구름 조명|옆 창으로 들어오는 빛"></span>
+      <span data-cut data-stage="after" data-cat="키즈 클래스" data-title="키즈 클래스 핑크 아일랜드" data-img="img/work/baking-a05-kids-pink-island.jpg" data-space="kidsclass" data-project="baking" data-alt="베이킹시티 키즈 클래스 핑크 아일랜드" data-points="핑크 도어와 민트빛 상판을 맞춘 아일랜드|아이 키에 맞춘 아일랜드 높이"></span>
+      <span data-cut data-stage="after" data-cat="키즈 클래스" data-title="키즈 클래스 블루 아일랜드" data-img="img/work/baking-a06-kids-blue-island.jpg" data-space="kidsclass" data-project="baking" data-alt="베이킹시티 키즈 클래스 블루 아일랜드" data-points="민트빛 도어의 아일랜드와 라운드 스툴|창가에 붙여 놓은 아일랜드"></span>
+      <span data-cut data-stage="after" data-cat="키즈 클래스" data-title="키즈 클래스 블루 카운터" data-img="img/work/baking-a07-kids-blue-counter.jpg" data-space="kidsclass" data-project="baking" data-alt="베이킹시티 키즈 클래스 블루 카운터" data-points="싱크와 오븐을 한 벽에 모은 키즈 클래스 카운터|블루 톤 도어와 타일 백스플래시"></span>
+      <span data-cut data-stage="after" data-cat="키즈 클래스" data-title="키즈 클래스 싱크 카운터" data-img="img/work/baking-a08-kids-sink-counter.jpg" data-space="kidsclass" data-project="baking" data-alt="베이킹시티 키즈 클래스 싱크 카운터" data-points="아이 손이 닿는 높이에 맞춘 두 개의 싱크볼|모자이크 타일 벽면과 수전"></span>
+      <span data-cut data-stage="after" data-cat="키즈 클래스" data-title="키즈 클래스 오븐 카운터" data-img="img/work/baking-a09-kids-oven-counter.jpg" data-space="kidsclass" data-project="baking" data-alt="베이킹시티 키즈 클래스 오븐 카운터" data-points="데크 오븐 두 대를 올린 카운터|오븐 옆 작업대와 수납장"></span>
+      <span data-cut data-stage="after" data-cat="키즈 클래스" data-title="키즈 클래스 재료 세팅" data-img="img/work/baking-a10-kids-material.jpg" data-space="kidsclass" data-project="baking" data-alt="베이킹시티 키즈 클래스 재료 세팅 테이블" data-points="수업 전 재료와 도구를 세팅한 테이블|오븐·발효기가 놓인 클래스 공간"></span>
+      <span data-cut data-stage="after" data-cat="키즈 클래스" data-title="키즈 클래스 복도" data-img="img/work/baking-a11-kids-hall.jpg" data-space="kidsclass" data-project="baking" data-alt="베이킹시티 키즈 클래스 복도와 구름 조명" data-points="파스텔 톤 벽으로 마감한 복도|천장 구름 조명과 창가 벤치"></span>
+      <span data-cut data-stage="after" data-cat="핑크 컨셉룸" data-title="핑크 컨셉룸 정면" data-img="img/work/baking-a12-pink-front.jpg" data-space="pink" data-project="baking" data-alt="베이킹시티 핑크 컨셉룸 정면" data-points="핑크 도어와 타일 백스플래시로 통일한 싱크 카운터|핑크 톤 오픈 선반|손잡이까지 같은 핑크로 맞춘 마감"></span>
+      <span data-cut data-stage="after" data-cat="핑크 컨셉룸" data-title="핑크 컨셉룸 의자와 냉장고" data-img="img/work/baking-a13-pink-chair.jpg" data-space="pink" data-project="baking" data-alt="베이킹시티 핑크 컨셉룸 의자와 미니 냉장고" data-points="핑크 의자 두 개와 핑크 미니 냉장고|벽부터 바닥까지 핑크 톤으로 맞춘 코너"></span>
+      <span data-cut data-stage="after" data-cat="핑크 컨셉룸" data-title="핑크 컨셉룸 오븐·믹서" data-img="img/work/baking-a14-pink-oven.jpg" data-space="pink" data-project="baking" data-alt="베이킹시티 핑크 컨셉룸 오븐과 스탠드 믹서" data-points="핑크 카운터 위 데크 오븐과 스탠드 믹서|핑크 타일 백스플래시와 선반"></span>
+      <span data-cut data-stage="after" data-cat="블루 컨셉룸" data-title="블루 컨셉룸 정면" data-img="img/work/baking-a15-blue-front.jpg" data-space="blue" data-project="baking" data-alt="베이킹시티 블루 컨셉룸 정면 전경" data-points="블루 톤 도어와 타일 벽면으로 통일한 컨셉룸|싱크·오븐·믹서를 한 벽에 모은 카운터|파란 의자로 포인트를 준 공간"></span>
+      <span data-cut data-stage="after" data-cat="블루 컨셉룸" data-title="블루 컨셉룸 테이블" data-img="img/work/baking-a16-blue-table.jpg" data-space="blue" data-project="baking" data-alt="베이킹시티 블루 컨셉룸 테이블과 의자" data-points="블루 부스 테이블과 파란 의자 두 개|벽면 선반과 화분"></span>
+      <span data-cut data-stage="after" data-cat="블루 컨셉룸" data-title="블루 컨셉룸 오븐·믹서" data-img="img/work/baking-a17-blue-oven.jpg" data-space="blue" data-project="baking" data-alt="베이킹시티 블루 컨셉룸 오븐과 민트빛 스탠드 믹서" data-points="데크 오븐과 민트빛 스탠드 믹서|매립 콘센트와 반죽 매트를 둔 작업대"></span>
+      <span data-cut data-stage="after" data-cat="화이트 컨셉룸" data-title="화이트 컨셉룸 라운지" data-img="img/work/baking-a18-white-lounge.jpg" data-space="white" data-project="baking" data-alt="베이킹시티 화이트 컨셉룸 라운지" data-points="낮은 원형 테이블과 라탄 방석을 둔 라운지|화이트 카운터와 스트라이프 러그"></span>
+      <span data-cut data-stage="after" data-cat="화이트 컨셉룸" data-title="화이트 컨셉룸 정면" data-img="img/work/baking-a19-white-front.jpg" data-space="white" data-project="baking" data-alt="베이킹시티 화이트 컨셉룸 오븐과 믹서 정면" data-points="화이트 카운터 위 데크 오븐과 스탠드 믹서|화이트 타일과 선반으로 마감한 벽면"></span>
+      <span data-cut data-stage="after" data-cat="화이트 컨셉룸" data-title="화이트 컨셉룸 싱크" data-img="img/work/baking-a20-white-sink.jpg" data-space="white" data-project="baking" data-alt="베이킹시티 화이트 컨셉룸 싱크와 수전" data-points="화이트 타일 백스플래시와 드롭인 싱크볼|화이트 선반과 수전"></span>
+      <span data-cut data-stage="after" data-cat="블랙 컨셉룸" data-title="블랙 컨셉룸 카운터" data-img="img/work/baking-a21-black-wide.jpg" data-space="black" data-project="baking" data-alt="베이킹시티 블랙 컨셉룸 카운터 전경" data-points="블랙 도어와 검정 타일 벽면으로 통일한 카운터|검정 선반 위 커피 머신과 도구|무드 있는 조명 아래 블랙 컨셉룸"></span>
+      <span data-cut data-stage="after" data-cat="블랙 컨셉룸" data-title="블랙 컨셉룸 카운터 정면" data-img="img/work/baking-a22-black-front.jpg" data-space="black" data-project="baking" data-alt="베이킹시티 블랙 컨셉룸 카운터 정면" data-points="블랙 카운터 정면과 상부 선반|검정 타일과 스틸 소품"></span>
+      <span data-cut data-stage="after" data-cat="블랙 컨셉룸" data-title="블랙 컨셉룸 싱크" data-img="img/work/baking-a23-black-sink.jpg" data-space="black" data-project="baking" data-alt="베이킹시티 블랙 컨셉룸 싱크 정면" data-points="블랙 타일 벽면과 싱크볼, 골드빛 수전|싱크 위 스틸 선반과 도구"></span>
+    </div>
+
+    <div class="proj" data-id="sambu" data-name="신방 삼부르네상스" data-en="Sinbang Sambu Renaissance"
+         data-no="SEOLDAM NO.12" data-sub="주방 냉장고장과 드레스룸 붙박이장"
+         data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·냉장고장·드레스룸 붙박이장·거실 · 토탈"
+         data-meta="신방 삼부르네상스 · 2023. 06" data-date="2023. 06" data-cover="img/work/sambu-a01-living-wide.jpg" data-card="img/work/pjc-sambu.jpg"
+         data-es="img/work/sambu-a01-living-wide.jpg|img/work/sambu-a07-kitchen-wide.jpg"
+         data-alt="창가 소파와 주방이 이어지는 신방 삼부르네상스 거실 전경"
+         data-summary="주방 싱크대와 냉장고장, 드레스룸 붙박이장을 같은 화이트 톤으로 맞춘 아파트 시공입니다. 냉장고 자리를 벽면 수납과 한 면으로 묶고, 드레스룸은 천장 다운라이트까지 정리했습니다. 거실 콘솔과 식탁이 이어지는 공간 흐름도 함께 담았습니다.">
+      <span data-cut data-stage="during" data-cat="드레스룸" data-title="드레스룸 붙박이장 설치 1" data-img="img/work/sambu-m01-dress-1.jpg" data-space="dress" data-project="sambu" data-alt="신방 삼부르네상스 드레스룸 붙박이장 설치 중" data-points="벽면을 따라 붙박이장을 세운 드레스룸|화장대 자리와 마주 보는 수납 배치"></span>
+      <span data-cut data-stage="during" data-cat="드레스룸" data-title="드레스룸 붙박이장 설치 2" data-img="img/work/sambu-m02-dress-3.jpg" data-space="dress" data-project="sambu" data-alt="신방 삼부르네상스 드레스룸 붙박이장과 다운라이트" data-points="침대 옆 붙박이장과 천장 다운라이트|장 위로 떨어지는 빛을 확인하는 단계"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="냉장고장 설치 1" data-img="img/work/sambu-m03-fridge-1.jpg" data-space="kitchen" data-project="sambu" data-alt="신방 삼부르네상스 주방 냉장고장 설치 중" data-points="냉장고 자리를 비운 냉장고장 프레임|오븐장과 수납장을 세우는 중"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="냉장고장 설치 2" data-img="img/work/sambu-m04-fridge-4.jpg" data-space="kitchen" data-project="sambu" data-alt="신방 삼부르네상스 주방 냉장고장과 오븐장 설치 중" data-points="냉장고 자리와 오븐장, 오픈 선반까지 한 면으로|상부장을 올리기 전 몸체 정렬"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="싱크대 상부장 설치" data-img="img/work/sambu-m05-sink-detail.jpg" data-space="kitchen" data-project="sambu" data-alt="신방 삼부르네상스 주방 싱크대 상부장 설치 중" data-points="보양 필름을 붙인 상부장을 거는 중|후드와 상부장 위치 맞춤"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="싱크대 설치 1" data-img="img/work/sambu-m06-sink-1.jpg" data-space="kitchen" data-project="sambu" data-alt="신방 삼부르네상스 주방 싱크대 설치 중" data-points="아일랜드와 하부장 몸체 설치|상부장과 후드를 올리기 전 단계"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="싱크대 설치 2" data-img="img/work/sambu-m07-sink-3.jpg" data-space="kitchen" data-project="sambu" data-alt="신방 삼부르네상스 주방 싱크대 설치 전경" data-points="아일랜드와 벽면 싱크대를 설치하는 중|펜던트 조명과 식탁 자리"></span>
+      <span data-cut data-stage="after" data-cat="거실" data-title="거실 전경" data-img="img/work/sambu-a01-living-wide.jpg" data-space="living" data-project="sambu" data-alt="창가 소파와 주방이 이어지는 신방 삼부르네상스 거실 전경" data-points="창가 소파와 펜던트 조명 아래 식탁|거실에서 주방까지 한눈에 보이는 전경|베이지 톤으로 통일한 거실과 주방"></span>
+      <span data-cut data-stage="after" data-cat="거실" data-title="거실 소파뷰" data-img="img/work/sambu-a02-living-sofa.jpg" data-space="living" data-project="sambu" data-alt="신방 삼부르네상스 거실 소파와 주방 뷰" data-points="오렌지 쿠션으로 포인트를 준 소파|소파 뒤로 이어지는 식탁과 주방"></span>
+      <span data-cut data-stage="after" data-cat="거실" data-title="거실 콘솔" data-img="img/work/sambu-a03-living-console.jpg" data-space="living" data-project="sambu" data-alt="신방 삼부르네상스 거실 콘솔과 화병" data-points="복도 벽을 따라 놓은 낮은 콘솔|꽃과 소품으로 채운 거실 한쪽"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="식탁뷰 1" data-img="img/work/sambu-a04-dining-1.jpg" data-space="kitchen" data-project="sambu" data-alt="신방 삼부르네상스 주방 식탁과 아일랜드" data-points="우드 식탁과 화이트 의자|아일랜드를 사이에 둔 식탁과 주방"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="식탁뷰 2" data-img="img/work/sambu-a05-dining-2.jpg" data-space="kitchen" data-project="sambu" data-alt="신방 삼부르네상스 주방 식탁과 펜던트 조명" data-points="우드 식탁 위 펜던트 조명 세 개|식탁 뒤 아일랜드와 주방"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="식탁 디테일" data-img="img/work/sambu-a06-dining-detail.jpg" data-space="kitchen" data-project="sambu" data-alt="신방 삼부르네상스 주방 식탁 위 화병 디테일" data-points="유리 화병에 꽂은 잎과 식탁의 우드 결|뒤로 보이는 싱크대와 오븐장"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 전경" data-img="img/work/sambu-a07-kitchen-wide.jpg" data-space="kitchen" data-project="sambu" data-alt="신방 삼부르네상스 주방 싱크대와 식탁 전경" data-points="아일랜드와 벽면 싱크대, 식탁이 이어지는 주방|화이트 도어에 블랙 라인을 넣은 수납|냉장고장과 오픈 선반"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 정면" data-img="img/work/sambu-a08-kitchen-front-1.jpg" data-space="kitchen" data-project="sambu" data-alt="신방 삼부르네상스 주방 싱크대 정면과 거실" data-points="주방에서 거실 창까지 이어지는 시선|검정 라인으로 정리한 키큰장과 아일랜드"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 정면 2" data-img="img/work/sambu-a09-kitchen-front-2.jpg" data-space="kitchen" data-project="sambu" data-alt="신방 삼부르네상스 주방 싱크대 정면 2" data-points="싱크대와 후드, 상부장을 한 벽에 정리|블랙 도어의 냉장고장과 체커 러그"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 측면" data-img="img/work/sambu-a10-kitchen-side.jpg" data-space="kitchen" data-project="sambu" data-alt="신방 삼부르네상스 주방 싱크대 측면" data-points="아일랜드 옆면과 싱크대 측면|식탁과 이어지는 주방 동선"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="냉장고장" data-img="img/work/sambu-a11-fridge-cabinet.jpg" data-space="kitchen" data-project="sambu" data-alt="신방 삼부르네상스 주방 냉장고장과 오픈 선반" data-points="냉장고를 품은 키큰장|유리 도어와 오픈 선반으로 마감한 수납"></span>
+      <span data-cut data-stage="after" data-cat="거실" data-title="거실 콘솔 2" data-img="img/work/sambu-a12-living-console2.jpg" data-space="living" data-project="sambu" data-alt="신방 삼부르네상스 거실 콘솔과 벽면" data-points="창가 옆 벽면에 놓은 화이트 콘솔|화분과 소품으로 정리한 거실 벽"></span>
+    </div>
+
+    <div class="proj" data-id="ipark" data-name="용곡아이파크" data-en="Yonggok iPark"
+         data-no="SEOLDAM NO.13" data-sub="아일랜드 주방과 홈바 수납"
+         data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·아일랜드·홈바·거실·복도 수납 · 주방 토탈"
+         data-meta="용곡아이파크 · 2023. 08" data-date="2023. 08" data-cover="img/work/ipark-a01-island-wide.jpg" data-card="img/work/pjc-ipark.jpg"
+         data-es="img/work/ipark-a01-island-wide.jpg|img/work/ipark-a02-island-wide-2.jpg"
+         data-alt="아일랜드와 검정 라인 수납장으로 마감한 용곡아이파크 주방"
+         data-summary="아일랜드를 중심으로 주방과 거실을 잇고, 냉장고장과 홈바 수납을 한 벽으로 묶은 아파트 주방 시공입니다. 밝은 회색 도어에 검정 라인으로 리듬을 만들고, 아일랜드 하부와 가전 수납, 수전 하부까지 디테일을 챙겨 정리했습니다.">
+      <span data-cut data-stage="during" data-cat="주방" data-title="시공 중 냉장고와 복도" data-img="img/work/ipark-m01-fridge-hall.jpg" data-space="kitchen" data-project="ipark" data-alt="용곡아이파크 주방 냉장고와 복도 시공 중" data-points="보양 필름을 감은 냉장고와 복도|천장 다운라이트 배선이 끝난 상태"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="시공 중 냉장고장" data-img="img/work/ipark-m02-fridge-cabinet.jpg" data-space="kitchen" data-project="ipark" data-alt="용곡아이파크 주방 냉장고장 프레임 시공 중" data-points="냉장고 자리와 키큰장 몸체|마감 패널을 올리기 전 상태"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="시공 중 주방 1" data-img="img/work/ipark-m03-kitchen-1.jpg" data-space="kitchen" data-project="ipark" data-alt="용곡아이파크 주방 시공 중 전경" data-points="하부장과 아일랜드 몸체가 놓인 주방|창가 커튼과 천장 조명"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="시공 중 주방 2" data-img="img/work/ipark-m04-kitchen-2.jpg" data-space="kitchen" data-project="ipark" data-alt="용곡아이파크 주방 시공 중 전경 2" data-points="아일랜드 상판과 상부장 설치 전|레이저 레벨기로 수평을 확인하는 현장"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="아일랜드 전경" data-img="img/work/ipark-a01-island-wide.jpg" data-space="kitchen" data-project="ipark" data-alt="아일랜드와 검정 라인 수납장으로 마감한 용곡아이파크 주방" data-points="스툴 세 개를 둔 아일랜드|검정 라인으로 나눈 화이트 키큰장|아일랜드 너머 싱크대와 주방 동선"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="아일랜드 전경 2" data-img="img/work/ipark-a02-island-wide-2.jpg" data-space="kitchen" data-project="ipark" data-alt="용곡아이파크 주방 아일랜드와 창가" data-points="창가 방향에서 본 아일랜드와 싱크대|상부장 아래 간접조명으로 밝힌 작업면"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="아일랜드 정면 1" data-img="img/work/ipark-a03-island-front-1.jpg" data-space="kitchen" data-project="ipark" data-alt="용곡아이파크 주방 아일랜드 정면과 스툴" data-points="아일랜드 정면에 나란히 놓은 스툴 세 개|싱크대와 키큰장이 한눈에 보이는 정면"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="아일랜드 정면 2" data-img="img/work/ipark-a04-island-front-2.jpg" data-space="kitchen" data-project="ipark" data-alt="용곡아이파크 주방 아일랜드 정면 2" data-points="옆에서 본 아일랜드와 스툴|벽면에 붙인 상부장과 간접조명"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="아일랜드 뷰" data-img="img/work/ipark-a05-island-view.jpg" data-space="kitchen" data-project="ipark" data-alt="용곡아이파크 주방 아일랜드에서 본 싱크대와 창" data-points="개수대와 인덕션 쿡탑이 보이는 작업대|창으로 들어오는 빛과 상부장 라인"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="아일랜드 상판 디테일" data-img="img/work/ipark-a06-island-top.jpg" data-space="kitchen" data-project="ipark" data-alt="용곡아이파크 주방 아일랜드 상판 디테일" data-points="아일랜드 상판에 매립한 콘센트 자리|거실로 이어지는 아일랜드 끝부분"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="홈바뷰 1" data-img="img/work/ipark-a07-homebar-1.jpg" data-space="kitchen" data-project="ipark" data-alt="용곡아이파크 주방 홈바와 수전·쿡탑 뷰" data-points="싱크볼과 인덕션 쿡탑을 나란히 둔 작업대|세로 패널로 마감한 기둥 옆 주방"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="홈바뷰 2" data-img="img/work/ipark-a08-homebar-2.jpg" data-space="kitchen" data-project="ipark" data-alt="용곡아이파크 주방 홈바 복도 뷰" data-points="긴 주방 양쪽으로 하부장과 키큰장|복도 끝까지 이어지는 시선"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방에서 거실뷰 1" data-img="img/work/ipark-a09-kitchen-living-1.jpg" data-space="kitchen" data-project="ipark" data-alt="용곡아이파크 주방에서 본 거실 뷰" data-points="아일랜드 옆으로 이어지는 거실|기존 책장과 소파가 있는 거실"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방에서 거실뷰 2" data-img="img/work/ipark-a10-kitchen-living-2.jpg" data-space="kitchen" data-project="ipark" data-alt="용곡아이파크 주방 아일랜드와 거실 전경" data-points="아일랜드와 홈바 수납을 지나 거실로 이어지는 전경|창가 커튼과 천장 조명"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="우측 수납장" data-img="img/work/ipark-a11-right-storage.jpg" data-space="kitchen" data-project="ipark" data-alt="용곡아이파크 주방 우측 수납장과 검정 라인" data-points="벽면을 가득 채운 화이트 수납장|검정 라인으로 나눈 도어 패턴"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="가전 하부 수납(밥솥)" data-img="img/work/ipark-a12-appliance-rice.jpg" data-space="kitchen" data-project="ipark" data-alt="용곡아이파크 주방 가전 하부 수납장에 밥솥을 넣은 모습" data-points="당기는 서랍형 수납 위에 밥솥을 올린 가전 자리|문을 닫으면 보이지 않는 가전 수납"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="수전 하부 설비" data-img="img/work/ipark-a13-sink-plumbing.jpg" data-space="kitchen" data-project="ipark" data-alt="용곡아이파크 주방 수전 하부 설비 정리" data-points="하부장 문을 열면 보이는 급배수와 정수기 배관|정리된 배관과 밸브"></span>
+      <span data-cut data-stage="after" data-cat="거실" data-title="거실 식탁뷰" data-img="img/work/ipark-a14-living-dining.jpg" data-space="living" data-project="ipark" data-alt="용곡아이파크 거실 식탁과 창가 뷰" data-points="창가 앞 식탁과 라탄·우드 가구|오픈 책장과 커튼으로 마감한 거실"></span>
+      <span data-cut data-stage="after" data-cat="복도" data-title="복도 조명 디테일" data-img="img/work/ipark-a15-hall-light.jpg" data-space="hall" data-project="ipark" data-alt="용곡아이파크 복도와 천장 다운라이트" data-points="복도 천장을 따라 놓인 다운라이트|복도 끝 도어까지 이어지는 시선"></span>
+      <span data-cut data-stage="after" data-cat="거실" data-title="거실 기존가구뷰" data-img="img/work/ipark-a16-living-existing.jpg" data-space="living" data-project="ipark" data-alt="용곡아이파크 거실 창가와 기존 가구" data-points="기존 소파와 책장이 놓인 거실|오픈 책장과 창가 식탁"></span>
+    </div>
+
   </div>
   
 
@@ -2967,9 +3141,22 @@
         alt: c.dataset.alt || '',
         points: (c.dataset.points || '').split('|').filter(Boolean),
         space: (c.dataset.space || ''),
+        stage: c.dataset.stage || '',
         project: c.dataset.project || '',
         video: c.dataset.video || '',
         poster: c.dataset.poster || ''
+      };
+    });
+    /* r30: 현장 영상 (data-vid) — 사진 컷과 따로 센다 */
+    var videos = all('[data-vid]', p).map(function(v){
+      return {
+        title: v.dataset.title || '',
+        cat: v.dataset.cat || '',
+        img: v.dataset.poster || '',
+        poster: v.dataset.poster || '',
+        video: v.dataset.vid || '',
+        alt: v.dataset.alt || '',
+        points: (v.dataset.points || '').split('|').filter(Boolean)
       };
     });
     return {
@@ -2988,7 +3175,8 @@
       es: p.dataset.es || '',
       alt: p.dataset.alt || '',
       summary: p.dataset.summary || '',
-      cuts: cuts
+      cuts: cuts,
+      videos: videos
     };
   }) : [];
 
@@ -4249,13 +4437,19 @@
   var pfdState = null;
   var PF_SPACES = [['living', '거실'], ['kitchen', '주방'], ['dining', '다이닝'], ['dress', '드레스룸'],
                    ['bed', '안방'], ['kids', '아기방'], ['bath', '욕실'], ['entry', '현관'], ['hall', '복도'],
-                   ['builtin', '붙박이장'], ['fridge', '냉장고장'], ['vitrine', '장식장'], ['commercial', '상가']];
+                   ['anteroom', '전실'], ['laundry', '런드리룸'], ['entryshoe', '현관·신발장'],
+                   ['common', '공용부'], ['plan', '설계·실측'],
+                   ['builtin', '붙박이장'], ['fridge', '냉장고장'], ['vitrine', '장식장'], ['commercial', '상가'],
+                   ['counter', '입구 카운터'], ['adult', '성인 클래스'], ['kidsclass', '키즈 클래스'],
+                   ['pink', '핑크 컨셉룸'], ['blue', '블루 컨셉룸'], ['white', '화이트 컨셉룸'], ['black', '블랙 컨셉룸']];
+  /* r30: 시공 전·중·후 단계 — stage 데이터가 있는 현장만 탭이 생긴다 */
+  var PF_STAGES = [['before', '시공 전'], ['during', '시공 중'], ['after', '시공 후']];
 
   function openProjectDetail(id, keepHash){
     if (!pfDetail) return false;
     var p = projects.filter(function(x){ return x.id === id; })[0];
     if (!p) return false;
-    pfdState = { id: id, space: 'all', labels: [] };
+    pfdState = { id: id, space: 'all', stage: 'all', labels: [], stages: [] };
     if (pfGrid) pfGrid.hidden = true;
     if (pfFilter) pfFilter.hidden = true;
     if (pfEmpty) pfEmpty.hidden = true;
@@ -4267,6 +4461,11 @@
       if (n > 0) labels.push([l[0], l[1], n]);
     });
     pfdState.labels = labels;
+    var stages = PF_STAGES.filter(function(s){
+      return p.cuts.some(function(c){ return c.stage === s[0]; });
+    });
+    if (stages.length < 2) stages = [];
+    pfdState.stages = stages;
 
     pfDetail.innerHTML = '';
     var back = document.createElement('button');
@@ -4305,6 +4504,41 @@
     head.appendChild(info); head.appendChild(act);
     pfDetail.appendChild(head);
 
+    /* r30: 현장 영상 — 세로 영상(9:16)을 가로 스크롤 카드로. 누르면 그 자리에서 재생(무음·반복·인라인). */
+    if (p.videos && p.videos.length){
+      var vb = document.createElement('div'); vb.className = 'pfd-vblock';
+      var vl = document.createElement('p'); vl.className = 'pfd-vlabel';
+      vl.textContent = '현장 영상 · FIELD FILM';
+      vb.appendChild(vl);
+      var vrow = document.createElement('div'); vrow.className = 'pfd-videos';
+      p.videos.forEach(function(vd){
+        var fig = document.createElement('figure'); fig.className = 'pfd-video';
+        var vid = document.createElement('video');
+        vid.controls = true; vid.muted = true; vid.loop = true; vid.playsInline = true;
+        vid.preload = 'metadata';
+        vid.setAttribute('playsinline', '');
+        vid.setAttribute('webkit-playsinline', '');
+        vid.setAttribute('muted', '');
+        vid.poster = vd.poster;
+        vid.src = vd.video;
+        fig.appendChild(vid);
+        var cap = document.createElement('figcaption');
+        var b = document.createElement('b'); b.textContent = vd.cat;
+        cap.appendChild(b);
+        cap.appendChild(document.createTextNode(vd.title));
+        fig.appendChild(cap);
+        vrow.appendChild(fig);
+      });
+      vb.appendChild(vrow);
+      pfDetail.appendChild(vb);
+    }
+
+    var stabs = document.createElement('div');
+    stabs.className = 'pf-spaces pf-stages'; stabs.id = 'pf-stages';
+    stabs.setAttribute('role', 'group'); stabs.setAttribute('aria-label', '공정 선택');
+    if (!stages.length) stabs.hidden = true;
+    pfDetail.appendChild(stabs);
+
     var tabs = document.createElement('div');
     tabs.className = 'pf-spaces'; tabs.id = 'pf-spaces';
     tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', '공간 선택');
@@ -4314,11 +4548,41 @@
     shots.className = 'pf-grid pf-shots'; shots.id = 'pf-shots';
     pfDetail.appendChild(shots);
 
+    function stageLabelOf(st){
+      for (var si = 0; si < PF_STAGES.length; si++){ if (PF_STAGES[si][0] === st) return PF_STAGES[si][1]; }
+      return '';
+    }
     function paintShots(){
-      var key = pfdState.space;
-      var list = p.cuts.filter(function(c){ return key === 'all' || (c.space || '').split(',').indexOf(key) >= 0; });
+      var key = pfdState.space, st = pfdState.stage;
+      function inSpace(c){ return key === 'all' || (c.space || '').split(',').indexOf(key) >= 0; }
+      function inStage(c){ return st === 'all' || c.stage === st; }
+      var list = p.cuts.filter(function(c){ return inSpace(c) && inStage(c); });
+
+      /* 공정 탭 (시공 전·중·후) */
+      stabs.innerHTML = '';
+      if (stages.length){
+        var baseSt = p.cuts.filter(inSpace);
+        var sgroups = [['all', '전체', baseSt.length]];
+        stages.forEach(function(s){
+          sgroups.push([s[0], s[1], baseSt.filter(function(c){ return c.stage === s[0]; }).length]);
+        });
+        sgroups.forEach(function(g){
+          var b = document.createElement('button'); b.type = 'button';
+          b.setAttribute('aria-pressed', g[0] === st ? 'true' : 'false');
+          b.appendChild(document.createTextNode(g[1]));
+          var i = document.createElement('i'); i.textContent = String(g[2]).padStart(2, '0');
+          b.appendChild(i);
+          b.addEventListener('click', function(){ pfdState.stage = g[0]; paintShots(); });
+          stabs.appendChild(b);
+        });
+      }
+
+      /* 공간 탭 */
       tabs.innerHTML = '';
-      var groups = [['all', '전체', p.cuts.length]].concat(labels);
+      var baseSp = p.cuts.filter(inStage);
+      var groups = [['all', '전체', baseSp.length]].concat(labels.map(function(l){
+        return [l[0], l[1], baseSp.filter(function(c){ return (c.space || '').split(',').indexOf(l[0]) >= 0; }).length];
+      }));
       groups.forEach(function(g){
         var b = document.createElement('button'); b.type = 'button';
         b.setAttribute('aria-pressed', g[0] === key ? 'true' : 'false');
@@ -4331,7 +4595,7 @@
       shots.innerHTML = '';
       var label = '전체';
       labels.forEach(function(l){ if (l[0] === key) label = l[1]; });
-      var headTxt = p.name + (key === 'all' ? '' : ' · ' + label);
+      var headTxt = p.name + (key === 'all' ? '' : ' · ' + label) + (st === 'all' ? '' : ' · ' + stageLabelOf(st));
       list.forEach(function(c, i){
         var card = document.createElement('button');
         card.type = 'button'; card.className = 'pcard photo';
@@ -4342,7 +4606,8 @@
         img.width = 1200; img.height = 1500;
         ph.appendChild(img);
         var cap = document.createElement('span'); cap.className = 'cap';
-        var k = document.createElement('span'); k.className = 'k'; k.textContent = p.name + ' · ' + c.cat;
+        var k = document.createElement('span'); k.className = 'k';
+        k.textContent = p.name + ' · ' + (c.stage ? stageLabelOf(c.stage) + ' · ' : '') + c.cat;
         var h = document.createElement('span'); h.className = 'h'; h.textContent = c.title;
         cap.appendChild(k); cap.appendChild(h);
         card.appendChild(ph); card.appendChild(cap);
@@ -4351,7 +4616,7 @@
       });
       if (!list.length){
         var em = document.createElement('p'); em.className = 'pf-empty';
-        em.textContent = '이 공간의 사진을 준비하고 있습니다.';
+        em.textContent = '선택한 공정·공간의 사진이 없습니다. 다른 탭을 선택해 주세요.';
         shots.appendChild(em);
       }
     }
