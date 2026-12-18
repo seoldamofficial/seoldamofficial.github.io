@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>r28 probe</title>
+<style>html,body{margin:0;background:#111}iframe{border:0;display:block}</style></head>
+<body>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var w = +(q.get('w') || 1440), h = +(q.get('h') || 900), u = q.get('u') || 'index.html';
+  function withCb(u){
+    var cbv = 'cb=' + Date.now();
+    if (u.indexOf('#') >= 0){
+      var p = u.split('#');
+      return p[0] + (p[0].indexOf('?') < 0 ? '?' : '&') + cbv + '#' + p[1];
+    }
+    return u + (u.indexOf('?') < 0 ? '?' : '&') + cbv;
+  }
+  var fr = document.createElement('iframe');
+  fr.style.width = w + 'px'; fr.style.height = h + 'px';
+  fr.addEventListener('load', function(){
+    var d = fr.contentDocument, win = fr.contentWindow;
+    if (q.get('eager') === '1'){
+      d.querySelectorAll('img[data-src]').forEach(function(i){ if (!i.getAttribute('src')) i.src = i.dataset.src; i.loading = 'eager'; });
+      d.querySelectorAll('img[loading="lazy"]').forEach(function(i){ i.loading = 'eager'; });
+    }
+    setTimeout(function(){
+      var y = +(q.get('y') || 0);
+      if (y){ d.documentElement.style.scrollBehavior = 'auto'; win.scrollTo(0, y); }
+      var c = q.get('click');
+      if (c){ try { var elx = d.querySelector(c); if (elx) elx.click(); } catch(e){} }
+      var c2 = q.get('click2');
+      if (c2){ setTimeout(function(){ try { var e2 = d.querySelector(c2); if (e2) e2.click(); } catch(e){} }, 500); }
+      var y2 = q.get('y2');
+      if (y2){ setTimeout(function(){ win.scrollTo(0, +y2); }, 800); }
+      var y3 = q.get('y3');
+      if (y3){ setTimeout(function(){ win.scrollTo(0, +y3); }, 1400); }
+    }, 700);
+  });
+  fr.src = withCb(u);
+  document.body.appendChild(fr);
+})();
+</script>
+</body></html>
