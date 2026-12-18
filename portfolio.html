@@ -1014,15 +1014,19 @@
   .pcard .k b{font-family:var(--sans);font-weight:400;font-size:10px;letter-spacing:.08em;color:var(--taupe);margin-left:.5em}
   .pcard .h{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(15px,1.8vw,21px);line-height:1.4;letter-spacing:.02em;margin-top:5px;color:var(--ink)}
   .pcard .meta{display:block;font-size:10.5px;color:var(--stone);letter-spacing:.03em;margin-top:3px}
-  .pcard.proj .ph{aspect-ratio:4/5}
-  .pcard.proj .ph::after{background:linear-gradient(180deg,rgba(22,18,14,.02) 34%,rgba(22,18,14,.06) 52%,rgba(22,18,14,.68) 100%)}
-  .pcard.proj .idx{position:absolute;left:14px;top:13px;z-index:2;padding:4px 9px 3px;border:1px solid rgba(255,255,255,.4);background:rgba(22,18,14,.4);font-family:var(--serif);font-size:10px;letter-spacing:.1em;color:#fff}
-  .pcard.proj .kv{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(24px,3.4vw,40px) clamp(14px,2vw,22px) clamp(14px,2vw,20px);color:#fff}
-  .pcard.proj .kv .nm{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(18px,2.2vw,26px);line-height:1.32;letter-spacing:.04em;text-shadow:0 1px 14px rgba(22,18,14,.45)}
-  .pcard.proj .kv .sub{display:block;font-size:10.5px;letter-spacing:.07em;opacity:.9;margin-top:6px;text-shadow:0 1px 8px rgba(22,18,14,.55)}
-  .pcard.proj .cap .scope{font-size:11.5px;color:var(--taupe);letter-spacing:.03em;line-height:1.6;min-width:0}
-  .pcard.proj .cap .go{flex:0 0 auto;font-family:var(--serif);font-size:10.5px;letter-spacing:.06em;color:var(--stone);border-bottom:1px solid var(--hair-strong);padding-bottom:1px;transition:color .25s,border-color .25s}
-  .pcard.proj:hover .cap .go{color:var(--ink);border-color:var(--ink)}
+  /* 시공 사례 목록 카드 (portfolio.html · 미니앱 오버레이) — 릴스퀘어형 정사각 카드 (r28)
+     사진 위 그라데이션·번호·이름을 모두 걷어 내고, 사진 아래에 글만 둔다. 카드 전체가 현장 상세로 들어간다. */
+  .pcard.proj{display:block;text-decoration:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .pcard.proj:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+  .pcard.proj .ph{aspect-ratio:1/1;border:0}
+  .pcard.proj .ph::after{display:none}
+  .pcard.proj:hover .ph img,.pcard.proj:focus-visible .ph img{transform:scale(1.05);filter:none}
+  .pcard.proj .cap{display:block;padding:clamp(10px,1vw,14px) 1px 0}
+  .pcard.proj .cap .k{font-family:var(--sans);font-size:10.5px;letter-spacing:.07em;color:var(--stone)}
+  .pcard.proj .cap .h{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(18px,1.8vw,26px);line-height:1.3;letter-spacing:.02em;margin-top:5px;color:var(--ink);transition:color .25s}
+  .pcard.proj:hover .cap .h,.pcard.proj:focus-visible .cap .h{color:var(--terra)}
+  .pcard.proj .cap .sub{display:block;font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em;margin-top:4px;line-height:1.6}
+  .pcard.proj .cap .scope{display:block;font-size:11.5px;color:var(--stone);letter-spacing:.03em;margin-top:3px;line-height:1.6}
   .v-proj{margin:0 0 12px;padding:9px 12px;border-left:2px solid var(--hair-strong);font-size:12px;line-height:1.7;color:var(--ink-soft);letter-spacing:.01em}
   .v-proj[hidden]{display:none}
   .pf-modes{display:inline-flex;margin-top:clamp(16px,2.4vw,26px);border:1px solid var(--hair-strong)}
@@ -1071,48 +1075,28 @@
   .cf-hours{grid-column:1/-1;margin:2px 0 0;font-size:12px;letter-spacing:.03em;color:var(--ink-soft)}
   .cf-hours b{font-family:var(--serif);font-weight:400;font-size:13.5px;color:var(--ink);letter-spacing:.04em;margin-left:6px}
 
-  /* 프로젝트 슬라이드 (한 현장씩 넘어가며 [자세히 보기] → 그 현장 시공 사례) */
-  .pj-slider{margin-top:clamp(26px,3.6vw,44px)}
-  .pj-track{position:relative;overflow:hidden}
-  .pj-slide{display:none;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(18px,3vw,44px);align-items:center}
-  .pj-slide.on{display:grid;animation:pjIn .55s var(--ease) both}
-  .pj-slide[hidden]{display:none!important}
-  @keyframes pjIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  .pj-slide-ph{position:relative;display:block;width:100%;padding:0;overflow:hidden;background:var(--paper-3);aspect-ratio:4/3;text-align:left;touch-action:pan-y;cursor:pointer}
-  .pj-slide-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease);-webkit-user-drag:none;user-select:none}
-  .pj-slide-ph:hover img{transform:scale(1.035)}
-  .pj-slide-no{position:absolute;left:16px;top:16px;z-index:2;padding:6px 11px 5px;font-family:var(--serif);font-size:11.5px;letter-spacing:.12em;color:#fff;background:rgba(20,16,13,.56)}
-  .pj-slide-kind{position:absolute;left:16px;bottom:16px;z-index:2;padding:6px 11px 5px;font-size:11px;letter-spacing:.08em;color:#fff;background:rgba(20,16,13,.5)}
-  .pj-slide-body{min-width:0}
-  .pj-slide-date{font-family:var(--latin);font-size:11px;letter-spacing:.22em;color:var(--stone)}
-  .pj-slide-n{margin:8px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.9vw,38px);letter-spacing:.02em;line-height:1.3;color:var(--ink)}
-  .pj-slide-sub{margin-top:6px;font-family:var(--serif);font-size:clamp(13.5px,1.25vw,16px);letter-spacing:.04em;color:var(--terra)}
-  .pj-slide-sum{margin-top:clamp(12px,1.6vw,18px);font-size:12.8px;line-height:1.95;color:var(--ink-soft);max-width:36ch}
-  .pj-slide-scope{margin-top:10px;font-size:11.5px;letter-spacing:.04em;color:var(--stone)}
-  .pj-slide-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:clamp(16px,2.2vw,24px)}
-  .pj-more{display:inline-flex;align-items:center;gap:10px;padding:11px 22px 10px;background:var(--ink);color:var(--paper);font-family:var(--serif);font-size:14px;letter-spacing:.06em;border:1px solid var(--ink);transition:background .3s,color .3s,border-color .3s}
-  .pj-more:hover{background:var(--terra);border-color:var(--terra)}
-  .pj-more i{font-style:normal;font-family:var(--latin);font-size:14px;line-height:1;transition:transform .35s var(--ease)}
-  .pj-more:hover i{transform:translateX(4px)}
-  .pj-hist{padding:9px 0 6px;font-size:12px;letter-spacing:.04em;color:var(--ink-soft);border-bottom:1px solid var(--hair-strong);transition:color .25s,border-color .25s}
-  .pj-hist:hover{color:var(--ink);border-color:var(--ink)}
-  .pj-ctrl{display:flex;align-items:center;gap:14px;margin-top:clamp(14px,2vw,22px);padding-top:12px;border-top:1px solid var(--hair)}
-  .pj-arrow{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--hair-strong);border-radius:50%;color:var(--ink);transition:background .25s,color .25s,border-color .25s;flex:0 0 auto}
-  .pj-arrow:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-  .pj-arrow i{font-style:normal;font-family:var(--latin);font-size:19px;line-height:1;margin-top:-2px}
-  .pj-dots{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto}
-  .pj-dots button{min-width:30px;height:26px;padding:0 7px;font-family:var(--latin);font-size:10px;letter-spacing:.08em;color:var(--stone);border:1px solid transparent;transition:color .2s,border-color .2s,background .2s}
-  .pj-dots button:hover{color:var(--ink)}
-  .pj-dots button[aria-current="true"]{color:var(--ink);border-color:var(--hair-strong);background:var(--paper-2)}
-  .pj-count{font-family:var(--latin);font-size:11px;letter-spacing:.18em;color:var(--taupe);white-space:nowrap;font-variant-numeric:tabular-nums}
-  @media (max-width:860px){
-    .pj-slide{grid-template-columns:1fr;gap:16px;align-items:start}
-    .pj-slide-sum{max-width:none}
+  /* 시공 사례 — 릴스퀘어형 사각형 카드 그리드 (r28)
+     카드 한 장 = 현장 하나. 사진은 정사각(1:1, pjc-<id>.jpg)이고 위에 아무것도 얹지 않는다.
+     사진 아래 번호·분류 → 현장 이름 → 부제 세 줄. 카드 전체를 누르면 portfolio.html#<id> 로 들어간다. */
+  .pjg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(26px,2.8vw,40px) clamp(12px,1.4vw,20px);margin-top:clamp(24px,3.2vw,40px)}
+  .pjg-card{display:block;min-width:0;color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .pjg-card[hidden]{display:none!important}
+  .pjg-card:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+  .pjg-ph{position:relative;display:block;overflow:hidden;background:var(--paper-3);aspect-ratio:1/1}
+  .pjg-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease);-webkit-user-drag:none}
+  .pjg-card:hover .pjg-ph img,.pjg-card:focus-visible .pjg-ph img{transform:scale(1.05)}
+  .pjg-info{display:block;padding:clamp(10px,1vw,14px) 1px 0}
+  .pjg-meta{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.07em;color:var(--stone)}
+  .pjg-name{display:block;margin-top:5px;font-family:var(--serif);font-weight:400;font-size:clamp(17px,1.55vw,22px);letter-spacing:.02em;line-height:1.3;color:var(--ink);transition:color .25s}
+  .pjg-card:hover .pjg-name,.pjg-card:focus-visible .pjg-name{color:var(--terra)}
+  .pjg-sub{display:block;margin-top:4px;font-size:11.5px;letter-spacing:.02em;line-height:1.55;color:var(--ink-soft)}
+  @media (max-width:900px){
+    .pjg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
   }
-  @media (max-width:720px){
-    .pj-slide-ph{aspect-ratio:4/3}
-    .pj-dots{display:none}
-    .pj-ctrl{justify-content:space-between}
+  @media (max-width:430px){
+    .pjg-meta{font-size:10px;letter-spacing:.04em}
+    .pjg-name{font-size:16px}
+    .pjg-sub{font-size:11px}
   }
 
   /* 시공 사례 상세 — 공간별 탭 + 원본 비율 사진 그리드 */
@@ -2137,7 +2121,7 @@
     <div class="proj" data-id="cheongdang" data-name="청당롯데캐슬" data-en="Cheongdang Lotte Castle"
          data-no="SEOLDAM NO.03" data-sub="거실 유리장과 맞춤 수납"
          data-kind="주거" data-kind-label="주거 · 아파트" data-scope="거실·주방·안방·아기방 · 토탈"
-         data-meta="청당롯데캐슬 · 2026" data-date="2026" data-cover="img/work/cheongdang-01-living-shelf.jpg"
+         data-meta="청당롯데캐슬 · 2026" data-date="2026" data-cover="img/work/cheongdang-01-living-shelf.jpg" data-card="img/work/pjc-cheongdang.jpg"
          data-es="img/work/cheongdang-02-living-wide.jpg|img/work/cheongdang-04-kitchen-dining.jpg"
          data-alt="거실 장식장과 주방 아일랜드가 이어지는 청당롯데캐슬"
          data-summary="거실과 주방을 잇는 장식장과 유리장, 안방 붙박이장, 아기방 수납까지 한 톤으로 맞춘 아파트 시공입니다. 거실뷰·주방뷰의 장식장을 같은 우드 결로 묶고, 방마다 수납으로 선을 정리했습니다.">
@@ -2158,7 +2142,7 @@
     <div class="proj" data-id="eumbong" data-name="음봉포스코3차" data-en="Eumbong Posco 3rd"
          data-no="SEOLDAM NO.02" data-sub="선 조명과 우드 아일랜드"
          data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·수납·도어·욕실 · 토탈"
-         data-meta="음봉포스코3차 · 2026. 11" data-date="2026. 11" data-cover="img/work/eumbong-07-island.jpg"
+         data-meta="음봉포스코3차 · 2026. 11" data-date="2026. 11" data-cover="img/work/eumbong-07-island.jpg" data-card="img/work/pjc-eumbong.jpg"
          data-es="img/work/eumbong-05-living.jpg|img/work/eumbong-07-island.jpg"
          data-alt="화이트 상부장과 우드 하부장, 아일랜드로 마감한 음봉포스코3차 주방"
          data-summary="주방과 수납, 도어, 욕실까지 한 번에 맞춘 아파트 토탈 시공입니다. 화이트 상부장과 우드 하부장을 맞추고, 복도와 거실 벽을 같은 우드 결로 이어 붙였습니다.">
@@ -2184,7 +2168,7 @@
     <div class="proj" data-id="chawon" data-name="차원 CHAONE" data-en="Chawon · CHAONE"
          data-no="SEOLDAM NO.01" data-sub="아치와 트래버틴, 핑크 톤 상가"
          data-kind="상가" data-kind-label="상가 · 상업공간" data-scope="리셉션·상담·시술 · 에스테틱"
-         data-meta="차원 CHAONE · 2026. 12" data-date="2026. 12" data-cover="img/work/chawon-01-reception.jpg"
+         data-meta="차원 CHAONE · 2026. 12" data-date="2026. 12" data-cover="img/work/chawon-01-reception.jpg" data-card="img/work/pjc-chawon.jpg"
          data-es="img/work/chawon-01-reception.jpg|img/work/chawon-02-arch.jpg"
          data-alt="CHAONE 사인과 핑크 톤 카운터로 마감한 차원 CHAONE 리셉션"
          data-summary="인디 핑크 톤으로 벽과 기둥을 통일한 에스테틱 상가입니다. 아치 기둥으로 리셉션과 시술 공간을 나누고, 간접조명으로 빛을 정리했습니다.">
@@ -2202,7 +2186,7 @@
     <div class="proj" data-id="yonggok" data-name="용곡한라비발디" data-en="Yonggok Halla Vivaldi"
          data-no="SEOLDAM NO.04" data-sub="플릿 패널과 브론즈 라인"
          data-kind="주거" data-kind-label="주거 · 아파트" data-scope="드레스룸·주방·욕실·현관 · 토탈"
-         data-meta="용곡한라비발디 · 2025. 03" data-date="2025. 03" data-cover="img/work/yonggok-03-dress-drawer.jpg"
+         data-meta="용곡한라비발디 · 2025. 03" data-date="2025. 03" data-cover="img/work/yonggok-03-dress-drawer.jpg" data-card="img/work/pjc-yonggok.jpg"
          data-es="img/work/yonggok-01-dress-window.jpg|img/work/yonggok-09-kitchen.jpg"
          data-alt="창가 벤치와 서랍을 붙인 용곡한라비발디 드레스룸"
          data-summary="안방을 드레스룸으로 바꾼 아파트 시공입니다. 양쪽 벽을 화이트 키큰장과 유리장으로 채우고 가운데에 아일랜드와 벤치를 두었습니다. 세로 홈을 새긴 도어에 브론즈 손잡이를 맞추고, 주방·욕실·현관까지 같은 톤으로 정리했습니다.">
@@ -2224,7 +2208,7 @@
     <div class="proj" data-id="baekseok" data-name="백석아이파크3차" data-en="Baekseok iPark 3rd"
          data-no="SEOLDAM NO.05" data-sub="아일랜드 주방과 가전 수납"
          data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·다이닝·도어·가전 수납 · 토탈"
-         data-meta="백석아이파크3차 · 2024. 12" data-date="2024. 12" data-cover="img/work/baekseok-01-kitchen-wide.jpg"
+         data-meta="백석아이파크3차 · 2024. 12" data-date="2024. 12" data-cover="img/work/baekseok-01-kitchen-wide.jpg" data-card="img/work/pjc-baekseok.jpg"
          data-es="img/work/baekseok-01-kitchen-wide.jpg|img/work/baekseok-02-island.jpg"
          data-alt="아일랜드와 화이트 상부장, 우드 하부장으로 마감한 백석아이파크3차 주방"
          data-summary="아일랜드를 중심으로 주방과 다이닝을 잇고, 가전과 수납을 벽 안으로 들인 아파트 시공입니다. 화이트 상부장과 우드 하부장을 나눠 톤을 잡고, 중문과 슬라이딩 도어까지 같은 선으로 정리했습니다.">
@@ -2241,7 +2225,7 @@
     <div class="proj" data-id="habil" data-name="불당동일하이빌" data-en="Buldang-dong Ilhaiville"
          data-no="SEOLDAM NO.06" data-sub="화이트 수납과 그림자선"
          data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·아일랜드·도어 · 주방 토탈"
-         data-meta="불당동일하이빌 · 2025. 03" data-date="2025. 03" data-cover="img/work/habil-01-kitchen-wide.jpg"
+         data-meta="불당동일하이빌 · 2025. 03" data-date="2025. 03" data-cover="img/work/habil-01-kitchen-wide.jpg" data-card="img/work/pjc-habil.jpg"
          data-es="img/work/habil-01-kitchen-wide.jpg|img/work/habil-03-island.jpg"
          data-alt="화이트 상부장과 아일랜드로 마감한 불당동일하이빌 주방"
          data-summary="화이트 수납으로 벽을 채우고 아일랜드 하나로 조리와 식사를 나눈 주방 시공입니다. 상부장 하단과 상판 앞면을 얇게 떨어뜨려 그림자선을 만들고, 슬라이딩 도어로 거실과 주방 사이를 가볍게 나눴습니다.">
@@ -2258,7 +2242,7 @@
     <div class="proj" data-id="b1023" data-name="불당동 원룸 건물" data-en="Buldang-dong Studio"
          data-no="SEOLDAM NO.07" data-sub="철거 전 실측 기록"
          data-kind="주거" data-kind-label="주거 · 아파트" data-scope="실측·철거 전 기록 · 전 구간"
-         data-meta="불당동 원룸 건물 · 2024. 08" data-date="2024. 08" data-cover="img/work/b1023-01-living.jpg"
+         data-meta="불당동 원룸 건물 · 2024. 08" data-date="2024. 08" data-cover="img/work/b1023-01-living.jpg" data-card="img/work/pjc-b1023.jpg"
          data-es="img/work/b1023-01-living.jpg|img/work/b1023-04-kitchen.jpg"
          data-alt="철거 전 실측 단계에서 담은 불당동 원룸 건물 거실"
          data-summary="원룸 건물 전체 호실을 철거 전 실측 단계에서 남긴 현장 기록입니다. 방마다 창과 문, 수납 자리, 설비 위치를 같은 각도로 담아 두고 이 기록을 기준으로 새 도면을 잡습니다. 완공 컷이 아니라 착공 전 상태입니다.">
@@ -2284,7 +2268,7 @@
     <div class="proj" data-id="asan" data-name="아산모종이편한" data-en="Asan Mojong"
          data-no="SEOLDAM NO.08" data-sub="냉장고장과 미닫이 수납"
          data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·냉장고장·붙박이장 · 수납 중심"
-         data-meta="아산모종이편한 · 2025. 07" data-date="2025. 07" data-cover="img/work/asan-01-fridge.jpg"
+         data-meta="아산모종이편한 · 2025. 07" data-date="2025. 07" data-cover="img/work/asan-01-fridge.jpg" data-card="img/work/pjc-asan.jpg"
          data-es="img/work/asan-01-fridge.jpg|img/work/asan-02-kitchen-dining.jpg"
          data-alt="냉장고와 수납장을 한 면으로 맞춘 아산모종이편한 냉장고장"
          data-summary="냉장고 두 대를 수납장과 한 면으로 묶고, 복도 벽을 붙박이장으로 채운 아파트 시공입니다. 화이트 도어에 검정 라인 하나로 리듬을 만들고, 아일랜드 주방과 다이닝을 같은 톤으로 이었습니다.">
@@ -3000,6 +2984,7 @@
       meta: p.dataset.meta || '',
       date: p.dataset.date || '',
       cover: p.dataset.cover || '',
+      card: p.dataset.card || '',
       es: p.dataset.es || '',
       alt: p.dataset.alt || '',
       summary: p.dataset.summary || '',
@@ -3177,53 +3162,43 @@
   }
 
   function pfCard(p, n){
-    var card = document.createElement('button');
-    card.type = 'button';
+    /* r28: 릴스퀘어형 정사각 카드 — 사진(정사각 크롭 pjc-<id>.jpg) 아래에 글만. 카드 전체가 그 현장 상세로 간다. */
+    var card = document.createElement('a');
     card.className = 'pcard proj';
+    card.href = '#' + p.id;
+    card.dataset.detail = p.id;
     card.setAttribute('aria-label', p.name + ' 시공 사례 — 공간별 사진 ' + p.cuts.length + '컷 보기');
 
     var ph = document.createElement('span');
     ph.className = 'ph';
     var img = document.createElement('img');
-    img.src = p.cover;
+    img.src = p.card || p.cover;
     img.alt = p.alt;
     img.loading = 'lazy';
     img.decoding = 'async';
     img.width = 1200;
-    img.height = 1600;
+    img.height = 1200;
     ph.appendChild(img);
-
-    var idx = document.createElement('span');
-    idx.className = 'idx';
-    idx.textContent = noKO(p.no) || ('현장 ' + (n < 10 ? '0' : '') + n);
-    ph.appendChild(idx);
-
-    var kv = document.createElement('span');
-    kv.className = 'kv';
-    var nm = document.createElement('span');
-    nm.className = 'nm';
-    nm.textContent = p.name;
-    var sub = document.createElement('span');
-    sub.className = 'sub';
-    sub.textContent = (p.sub ? p.sub + ' · ' : '') + (p.kindLabel || '');
-    kv.appendChild(nm);
-    kv.appendChild(sub);
-    ph.appendChild(kv);
 
     var cap = document.createElement('span');
     cap.className = 'cap';
+    var k = document.createElement('span');
+    k.className = 'k';
+    k.textContent = (noKO(p.no) || ('현장 ' + (n < 10 ? '0' : '') + n)) + ' · ' + (p.kindLabel || '');
+    var h = document.createElement('span');
+    h.className = 'h';
+    h.textContent = p.name;
+    var sub = document.createElement('span');
+    sub.className = 'sub';
+    sub.textContent = p.sub || '';
     var scope = document.createElement('span');
     scope.className = 'scope';
-    scope.textContent = p.scope;
-    var go = document.createElement('span');
-    go.className = 'go';
-    go.textContent = p.cuts.length + '컷 보기 →';
-    cap.appendChild(scope);
-    cap.appendChild(go);
+    scope.textContent = p.scope + ' · ' + p.cuts.length + '컷';
+    cap.appendChild(k); cap.appendChild(h); cap.appendChild(sub); cap.appendChild(scope);
 
     card.appendChild(ph);
     card.appendChild(cap);
-    card.addEventListener('click', function(){ openProjectDetail(p.id); });
+    card.addEventListener('click', function(e){ e.preventDefault(); openProjectDetail(p.id); });
     return card;
   }
 
@@ -3944,71 +3919,31 @@
     });
   });
 
-  /* ── 시공 사례 프로젝트 슬라이드 (r27) ────────────────────
-     한 현장씩 넘어가며, 지금 보이는 현장의 [자세히 보기]가 그 현장 시공 사례(portfolio.html#id)로 이어진다. */
+  /* ── 시공 사례 사각형 카드 그리드 (r28) ────────────────────
+     릴스퀘어처럼 카드 한 장 = 현장 하나. 카드 전체(사진+글)를 누르면 그 현장 시공 사례
+     (portfolio.html#<id>)로 들어간다. 분류 탭(전체 · 주거 · 상가)은 카드를 거르기만 한다.
+     미니앱(#portfolio 오버레이)이면 data-slide-more 클릭을 가로채 같은 화면에서 상세를 연다. */
   safe(function(){
-    var bar = el('pj-filter'), slider = el('pj-slider'), track = el('pj-track');
-    if (!bar || !slider || !track) return;
-    var slides = all('.pj-slide', track);
-    if (!slides.length) return;
-    var dotsBox = el('pj-dots'), countEl = el('pj-count');
+    var bar = el('pj-filter'), grid = el('pj-grid');
+    if (!bar || !grid) return;
+    var cards = all('.pjg-card', grid);
+    if (!cards.length) return;
     var LABEL = { '주거': '주거 · 아파트', '상가': '상가 · 상업공간' };
     var keys = [];
-    slides.forEach(function(c){
+    cards.forEach(function(c){
       var k = c.dataset.kind || '';
       if (k && keys.indexOf(k) < 0) keys.push(k);
     });
-    var groups = [{ key: 'all', label: '전체', n: slides.length }];
+    var groups = [{ key: 'all', label: '전체', n: cards.length }];
     keys.forEach(function(k){
       groups.push({ key: k, label: LABEL[k] || k,
-                    n: slides.filter(function(c){ return c.dataset.kind === k; }).length });
+                    n: cards.filter(function(c){ return c.dataset.kind === k; }).length });
     });
-
-    var active = 'all';
-    var visible = slides.slice();
-    var idx = 0, hold = 0, paused = false;
-
-    function pad2(n){ return (n < 9 ? '0' : '') + (n + 1); }
-    function buildDots(){
-      if (!dotsBox) return;
-      dotsBox.innerHTML = '';
-      visible.forEach(function(_, i){
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.setAttribute('aria-label', (i + 1) + '번째 현장');
-        b.textContent = pad2(i);
-        b.addEventListener('click', function(){ hold = Date.now(); go(i, true); });
-        dotsBox.appendChild(b);
-      });
-    }
-    function paint(){
-      slides.forEach(function(s){ s.classList.remove('on'); });
-      visible.forEach(function(s, i){
-        s.hidden = false;
-        s.classList.toggle('on', i === idx);
-        s.setAttribute('aria-hidden', i === idx ? 'false' : 'true');
-      });
-      if (countEl) countEl.textContent = pad2(idx) + ' / ' + String(visible.length).padStart(2, '0');
-      if (dotsBox) Array.prototype.forEach.call(dotsBox.children, function(b, i){
-        b.setAttribute('aria-current', i === idx ? 'true' : 'false');
-      });
-    }
-    function go(i, manual){
-      if (!visible.length) return;
-      idx = ((i % visible.length) + visible.length) % visible.length;
-      paint();
-      if (manual) hold = Date.now();
-    }
     function setFilter(key){
-      active = key;
       Array.prototype.forEach.call(bar.children, function(b){
         if (b.dataset.filter) b.setAttribute('aria-pressed', b.dataset.filter === key ? 'true' : 'false');
       });
-      visible = slides.filter(function(s){ return key === 'all' || s.dataset.kind === key; });
-      slides.forEach(function(s){ s.hidden = (visible.indexOf(s) < 0); });
-      idx = 0;
-      buildDots();
-      paint();
+      cards.forEach(function(c){ c.hidden = !(key === 'all' || c.dataset.kind === key); });
     }
     groups.forEach(function(g){
       var b = document.createElement('button');
@@ -4019,28 +3954,11 @@
       var i = document.createElement('i');
       i.textContent = String(g.n).padStart(2, '0');
       b.appendChild(i);
-      b.addEventListener('click', function(){ hold = Date.now(); setFilter(g.key); });
+      b.addEventListener('click', function(){ setFilter(g.key); });
       bar.appendChild(b);
     });
-
-    all('[data-pj-nav]', slider).forEach(function(b){
-      b.addEventListener('click', function(){ go(idx + (parseInt(b.dataset.pjNav, 10) || 1), true); });
-    });
-    if (fine){
-      slider.addEventListener('pointerenter', function(){ paused = true; });
-      slider.addEventListener('pointerleave', function(){ paused = false; hold = 0; });
-    }
-    slider.addEventListener('focusin', function(){ paused = true; });
-    slider.addEventListener('focusout', function(){ paused = false; });
-    swipeable(track, {
-      threshold: 36, wheel: false,
-      onStart: function(){ paused = true; },
-      onRest: function(){ paused = false; },
-      onSwipe: function(dir){ go(idx + dir, true); }
-    });
-    /* '자세히 보기' — 미니앱(#portfolio 오버레이)이면 그 자리에서 상세를 열고,
-       공개 사이트(index.html)면 portfolio.html#<id> 로 따라간다. */
-    all('[data-slide-more]', slider).forEach(function(a){
+    /* 공개 사이트(index.html)면 링크 그대로 portfolio.html#<id> 로 따라간다(여기서는 아무것도 막지 않는다). */
+    all('[data-slide-more]', grid).forEach(function(a){
       a.addEventListener('click', function(e){
         if (pfolio && !pfolio.classList.contains('pf-static')){
           e.preventDefault();
@@ -4053,14 +3971,6 @@
       });
     });
     setFilter('all');
-    /* 6초마다 다음 현장으로 (마우스를 올리거나 손대고 9초 안에는 멈춘다, reduced-motion 이면 자동 넘김 없음) */
-    if (!reduce){
-      setInterval(function(){
-        if (paused || document.hidden || !visible.length) return;
-        if (hold && Date.now() - hold < 9000) return;
-        go(idx + 1, false);
-      }, 6000);
-    }
   });
 
   /* ── 브랜드 스토리 모달 (LEARN MORE) ───────────────────── */
