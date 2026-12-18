@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>r27 probe</title>
+<style>html,body{margin:0;background:#111}iframe{border:0;display:block}</style></head>
+<body>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var w = +(q.get('w') || 1440), h = +(q.get('h') || 900), u = q.get('u') || 'index.html';
+  var fr = document.createElement('iframe');
+  fr.style.width = w + 'px'; fr.style.height = h + 'px';
+  fr.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 'cb=' + Date.now();
+  document.body.appendChild(fr);
+  fr.addEventListener('load', function(){
+    var d = fr.contentDocument, win = fr.contentWindow;
+    setTimeout(function(){
+      var y = +(q.get('y') || 0);
+      if (y) win.scrollTo(0, y);
+      var c = q.get('click');
+      if (c){ try { var elx = d.querySelector(c); if (elx) elx.click(); } catch(e){} }
+      var c2 = q.get('click2');
+      if (c2){ setTimeout(function(){ try { var e2 = d.querySelector(c2); if (e2) e2.click(); } catch(e){} }, 400); }
+      var y2 = q.get('y2');
+      if (y2){ setTimeout(function(){ win.scrollTo(0, +y2); }, 700); }
+    }, 600);
+  });
+})();
+</script>
+</body></html>
