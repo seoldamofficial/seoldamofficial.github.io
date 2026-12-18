@@ -1132,7 +1132,8 @@
   .pf-spaces button:hover{border-color:var(--ink);color:var(--ink)}
   .pf-spaces button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
   .pf-spaces button i{font-style:normal;font-family:var(--latin);font-size:9.5px;letter-spacing:.08em;opacity:.72}
-  .pf-shots{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(18px,2.6vw,30px)}
+  .pf-shots{display:block;columns:3;column-gap:clamp(12px,2vw,28px);margin-top:clamp(18px,2.6vw,30px)}
+  .pf-shots .pcard{display:block;width:100%;margin:0 0 clamp(20px,3vw,40px);break-inside:avoid;-webkit-column-break-inside:avoid}
   .pf-shots .pcard .ph{aspect-ratio:auto;border:0;background:var(--paper-2)}
   .pf-shots .pcard .ph img{width:100%;height:auto;display:block;filter:none}
   .pf-shots .pcard:hover .ph img{transform:none;filter:none}
@@ -1140,8 +1141,8 @@
   .pf-shots .pcard .cap{display:block;padding:10px 2px 0}
   .pf-shots .pcard .k{font-family:var(--sans);font-size:10.5px;letter-spacing:.03em;text-transform:none;color:var(--stone)}
   .pf-shots .pcard .h{font-size:clamp(14px,1.4vw,17px);margin-top:3px}
-  @media (max-width:900px){ .pf-shots{grid-template-columns:repeat(2,minmax(0,1fr))} .pfd-head{grid-template-columns:1fr} .pfd-act{justify-self:start} }
-  @media (max-width:520px){ .pf-shots{grid-template-columns:1fr} }
+  @media (max-width:900px){ .pf-shots{columns:2} .pfd-head{grid-template-columns:1fr} .pfd-act{justify-self:start} }
+  @media (max-width:520px){ .pf-shots{columns:1} }
 
   /* ── 모달 (사진 뷰어 · 상담 신청) ─────────────────────── */
   .modal{position:fixed;inset:0;z-index:130;display:grid;align-items:end;justify-items:center;background:rgba(22,18,14,.6);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .34s ease,visibility .34s}
