@@ -657,7 +657,7 @@
   .es-meta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:12px}
   .es-n{font-family:var(--serif);font-weight:300;font-size:clamp(15px,1.5vw,19px);letter-spacing:.05em;color:var(--ink)}
   .es-s{font-family:var(--serif);font-size:10.5px;letter-spacing:.1em;color:var(--stone);white-space:nowrap}
-  .es-sub{margin-top:4px;font-family:var(--serif);font-size:clamp(11px,.95vw,13px);letter-spacing:.02em;color:var(--taupe)}
+  .es-sub{margin-top:14px;font-family:var(--serif);font-size:clamp(11px,.95vw,13px);letter-spacing:.02em;color:var(--taupe)}
   .es-card .lnk{position:absolute;inset:0;z-index:2}
 
   /* ── 5. Projects (프로젝트별로 보기) ────────────────────── */
@@ -4398,23 +4398,12 @@
         shot.appendChild(img);
       });
 
-      var meta = document.createElement('div');
-      meta.className = 'es-meta';
-      var nm = document.createElement('span');
-      nm.className = 'es-n';
-      nm.textContent = p.name;
-      var no = document.createElement('span');
-      no.className = 'es-s';
-      no.textContent = noKO(p.no);
-      meta.appendChild(nm);
-      meta.appendChild(no);
-
+      /* r36: 02 철학 트랙은 감성 전용 — 현장 이름·번호(es-meta) 없이 사진과 한 줄 문구만 남긴다. */
       var sub = document.createElement('p');
       sub.className = 'es-sub';
       sub.textContent = p.sub || '';
 
       card.appendChild(shot);
-      card.appendChild(meta);
       card.appendChild(sub);
       track.appendChild(card);
     });
