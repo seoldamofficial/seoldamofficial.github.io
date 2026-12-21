@@ -2458,7 +2458,7 @@
 
     <div class="proj" data-id="gasongri" data-name="가송리 주택 싱크대 교체" data-en="Gasongri House Kitchen"
          data-no="SEOLDAM NO.14" data-sub="주택 싱크대와 좌측 키큰장·냉장고장"
-         data-kind="주거" data-kind-label="주거 · 단독주택" data-scope="주방 싱크대·좌측 키큰장·냉장고장·페이크도어 · 주방 전체"
+         data-kind="주택" data-kind-label="주거 · 단독주택" data-scope="주방 싱크대·좌측 키큰장·냉장고장·페이크도어 · 주방 전체"
          data-meta="가송리 주택 싱크대 교체 · 2023. 07" data-date="2023. 07" data-cover="img/work/gasongri-a05-kitchen-wide.jpg" data-card="img/work/pjc-gasongri.jpg"
          data-es="img/work/gasongri-a05-kitchen-wide.jpg|img/work/gasongri-a01-light-front.jpg"
          data-alt="좌측 키큰장과 싱크대, 냉장고장이 한눈에 들어오는 가송리 주택 주방 전경"
@@ -4135,7 +4135,7 @@
     if (!bar || !grid) return;
     var cards = all('.pjg-card', grid);
     if (!cards.length) return;
-    var LABEL = { '주거': '주거 · 아파트', '상가': '상가 · 상업공간' };
+    var LABEL = { '주거': '주거 · 아파트', '주택': '주거 · 단독주택', '상가': '상가 · 상업공간' };
     var keys = [];
     cards.forEach(function(c){
       var k = c.dataset.kind || '';
