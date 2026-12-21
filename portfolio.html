@@ -4145,7 +4145,7 @@
       if (!onScreen || document.hidden || reduce) return;
       if (typeof ts !== 'number') ts = nowMs();
       if (!lastTs) lastTs = ts;
-      var dt = Math.min(64, ts - lastTs) / 1000;
+      var dt = Math.min(120, ts - lastTs) / 1000;   /* 느린 기기에서도 속도가 줄지 않게 */
       lastTs = ts;
       if (!dragging && !hovering && ts >= holdUntil){
         var x = track.scrollLeft + SPEED * dt;
