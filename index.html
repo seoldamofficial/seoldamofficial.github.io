@@ -1157,6 +1157,7 @@
   .pfd-video figcaption b{display:block;font-family:var(--sans);font-weight:400;font-size:9.5px;letter-spacing:.14em;color:var(--stone);margin-bottom:2px}
   .pf-spaces.pf-stages{margin-top:clamp(16px,2.2vw,24px);margin-bottom:0}
   .pf-stages button[aria-pressed="true"]{background:var(--terra);color:#fff;border-color:var(--terra)}
+  .pf-stages button[disabled],.pf-stages button[aria-disabled="true"]{opacity:.3;cursor:not-allowed;pointer-events:none;background:transparent;color:var(--taupe);border-color:var(--hair)}
   .pf-stages[hidden]{display:none}
   .pf-stages + .pf-spaces{margin-top:8px}
   @media (max-width:900px){ .pf-shots{columns:2} .pfd-head{grid-template-columns:1fr} .pfd-act{justify-self:start} .pfd-video{width:clamp(150px,42vw,190px)} }
@@ -4804,6 +4805,12 @@
     });
     if (stages.length < 2) stages = [];
     pfdState.stages = stages;
+    /* r31: 시공 사례를 열면 완공('시공 후') 사진이 먼저 보이게 기본 선택. '전체' 탭은 비활성.
+       시공 후 컷이 없는 현장은 마지막 단계로, 단계 자체가 없는 현장(NO.01~08·b1023)은 전체 그대로. */
+    if (stages.length){
+      var hasAfter = stages.some(function(s){ return s[0] === 'after'; });
+      pfdState.stage = hasAfter ? 'after' : stages[stages.length - 1][0];
+    }
 
     pfDetail.innerHTML = '';
     var back = document.createElement('button');
@@ -4892,11 +4899,16 @@
     }
     function paintShots(){
       var key = pfdState.space, st = pfdState.stage;
-      function inSpace(c){ return key === 'all' || (c.space || '').split(',').indexOf(key) >= 0; }
       function inStage(c){ return st === 'all' || c.stage === st; }
-      var list = p.cuts.filter(function(c){ return inSpace(c) && inStage(c); });
+      var stageCuts = p.cuts.filter(inStage);
+      /* 선택한 공정에 없는 공간이면 공간 선택을 전체로 되돌린다 */
+      if (key !== 'all' && !stageCuts.some(function(c){ return (c.space || '').split(',').indexOf(key) >= 0; })){
+        key = 'all'; pfdState.space = 'all';
+      }
+      function inSpace(c){ return key === 'all' || (c.space || '').split(',').indexOf(key) >= 0; }
+      var list = stageCuts.filter(inSpace);
 
-      /* 공정 탭 (시공 전·중·후) */
+      /* 공정 탭 (시공 전·중·후) — 전체는 비활성(누를 수 없음) */
       stabs.innerHTML = '';
       if (stages.length){
         var baseSt = p.cuts.filter(inSpace);
@@ -4906,21 +4918,30 @@
         });
         sgroups.forEach(function(g){
           var b = document.createElement('button'); b.type = 'button';
-          b.setAttribute('aria-pressed', g[0] === st ? 'true' : 'false');
+          var isAll = g[0] === 'all';
+          b.setAttribute('aria-pressed', (!isAll && g[0] === st) ? 'true' : 'false');
+          if (isAll){
+            b.disabled = true;
+            b.setAttribute('aria-disabled', 'true');
+            b.title = '시공 후 사진을 먼저 보여 드립니다';
+          }
           b.appendChild(document.createTextNode(g[1]));
           var i = document.createElement('i'); i.textContent = String(g[2]).padStart(2, '0');
           b.appendChild(i);
-          b.addEventListener('click', function(){ pfdState.stage = g[0]; paintShots(); });
+          b.addEventListener('click', function(e){
+            if (isAll || b.disabled || b.getAttribute('aria-disabled') === 'true'){ e.preventDefault(); return; }
+            pfdState.stage = g[0]; paintShots();
+          });
           stabs.appendChild(b);
         });
       }
 
-      /* 공간 탭 */
+      /* 공간 탭 — 현재 공정에 사진이 있는 공간만 */
       tabs.innerHTML = '';
-      var baseSp = p.cuts.filter(inStage);
+      var baseSp = stageCuts;
       var groups = [['all', '전체', baseSp.length]].concat(labels.map(function(l){
         return [l[0], l[1], baseSp.filter(function(c){ return (c.space || '').split(',').indexOf(l[0]) >= 0; }).length];
-      }));
+      }).filter(function(g){ return g[2] > 0; }));
       groups.forEach(function(g){
         var b = document.createElement('button'); b.type = 'button';
         b.setAttribute('aria-pressed', g[0] === key ? 'true' : 'false');
