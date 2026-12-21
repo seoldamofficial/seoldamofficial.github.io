@@ -7,8 +7,8 @@
 <link rel="preload" as="image" href="img/work/yonggok-02-dress-island.jpg" fetchpriority="high">
 <title>설담 SEOLDAM | 천안·아산 주방·인테리어</title>
 <!-- ── 검색·공유 메타 ─────────────────────────────────────── -->
-<meta name="description" content="천안·아산 주방·싱크대·맞춤가구·토탈 인테리어 직접 시공. 바디케어샵 인테리어·용곡 동일하이빌·노태산 포레나·차암동 e-편한세상 스마일시티·불당동일하이빌·모종 한성필하우스·대전 월드컵패밀리 49평·가송리 주택 싱크대 교체 시공 사례까지. 실측부터 준공 후 2년 무상 A/S까지. 상담 010-4900-8923">
-<meta name="keywords" content="천안 주방, 아산 싱크대, 싱크대 교체, 주방 리모델링, 냉장고장, 드레스룸, 도어 교체, 상가 인테리어, 리폼, 맞춤 가구, 목공, 설담, SEOLDAM, 바디케어샵 인테리어, 용곡 동일하이빌, 노태산 포레나, 차암동 e-편한세상 스마일시티, 불당동일하이빌, 동원비스타, 모종 한성필하우스, 백석 푸르지오 런드리룸 리뉴얼, 대전 월드컵패밀리 49평, 수원 인계 푸르지오, 베이킹시티, 신방 삼부르네상스, 용곡아이파크, 가송리 주택 싱크대 교체">
+<meta name="description" content="천안·아산 주방·싱크대·맞춤가구·토탈 인테리어 직접 시공. 바디케어샵 인테리어·용곡 동일하이빌·노태산 포레나·차암동 e-편한세상 스마일시티·불당동일하이빌·모종 한성필하우스·라이프 아파트·백석 푸르지오 주방·화장대 리뉴얼·공주 해월 현장·불당동 4층 주인세대·대전 월드컵패밀리 49평·가송리 주택 싱크대 교체 시공 사례까지. 실측부터 준공 후 2년 무상 A/S까지. 상담 010-4900-8923">
+<meta name="keywords" content="천안 주방, 아산 싱크대, 싱크대 교체, 주방 리모델링, 냉장고장, 드레스룸, 도어 교체, 상가 인테리어, 리폼, 맞춤 가구, 목공, 설담, SEOLDAM, 바디케어샵 인테리어, 용곡 동일하이빌, 노태산 포레나, 차암동 e-편한세상 스마일시티, 불당동일하이빌, 동원비스타, 모종 한성필하우스, 백석 푸르지오 런드리룸 리뉴얼, 백석 푸르지오 주방 교체, 백석 푸르지오 주방·화장대 리뉴얼, 라이프 아파트, 공주 해월 현장, 불당동 4층 주인세대, 대전 월드컵패밀리 49평, 수원 인계 푸르지오, 베이킹시티, 신방 삼부르네상스, 용곡아이파크, 가송리 주택 싱크대 교체">
 <meta name="author" content="설담 SEOLDAM">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://seoldamofficial.github.io/">
@@ -1160,13 +1160,16 @@
   .pfd-videos{display:flex;gap:clamp(10px,1.2vw,16px);overflow-x:auto;padding:0 0 8px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
   .pfd-video{flex:0 0 auto;width:clamp(168px,17vw,214px);margin:0;scroll-snap-align:start}
   .pfd-video video{display:block;width:100%;aspect-ratio:9/16;max-height:min(58vh,480px);object-fit:cover;background:#0e0c0a;border:1px solid var(--hair);border-radius:2px}
+  /* r42: 가로 영상(16:9 등)은 세로 프레임에 가두지 않고 실제 비율(aspect-ratio 인라인)로 보여 준다 */
+  .pfd-video.is-land{width:clamp(300px,32vw,420px)}
+  .pfd-video.is-land video{max-height:none}
   .pfd-video figcaption{padding:8px 2px 0;font-size:11.5px;line-height:1.5;letter-spacing:.02em;color:var(--ink-soft)}
   .pfd-video figcaption b{display:block;font-family:var(--sans);font-weight:400;font-size:9.5px;letter-spacing:.14em;color:var(--stone);margin-bottom:2px}
   .pf-spaces.pf-stages{margin-top:clamp(16px,2.2vw,24px);margin-bottom:0}
   .pf-stages button[aria-pressed="true"]{background:var(--terra);color:#fff;border-color:var(--terra)}
   .pf-stages[hidden]{display:none}
   .pf-stages + .pf-spaces{margin-top:8px}
-  @media (max-width:900px){ .pf-shots{columns:2} .pfd-head{grid-template-columns:1fr} .pfd-act{justify-self:start} .pfd-video{width:clamp(150px,42vw,190px)} }
+  @media (max-width:900px){ .pf-shots{columns:2} .pfd-head{grid-template-columns:1fr} .pfd-act{justify-self:start} .pfd-video{width:clamp(150px,42vw,190px)} .pfd-video.is-land{width:clamp(250px,68vw,360px)} }
   @media (max-width:520px){ .pf-shots{columns:1} }
 
   /* ── 모달 (사진 뷰어 · 상담 신청) ─────────────────────── */
@@ -1596,7 +1599,7 @@
           <p class="sec-label2"><span class="n">03</span><span class="bar"></span>시공 사례</p>
           <h2 class="pj-title">시공 <em>사례</em></h2>
         </div>
-        <p class="pj-desc">스무 현장, 360컷. 현장 사진을 누르면 그 현장의 시공 사례와 공간별 사진으로 바로 이어집니다. 용곡 동일하이빌·노태산 포레나·차암동 e-편한세상 스마일시티와 불당동일하이빌 시공 과정, 모종 한성필하우스 현장 영상까지 새로 담았습니다.</p>
+        <p class="pj-desc">스물다섯 현장, 475컷. 현장 사진을 누르면 그 현장의 시공 사례와 공간별 사진으로 바로 이어집니다. 라이프 아파트·백석 푸르지오 주방 교체·백석 푸르지오 주방·화장대 리뉴얼·공주 해월 현장·불당동 4층 주인세대와 현장 영상 5편까지 새로 담았습니다.</p>
       </div>
 
       <div class="pj-bar" id="pj-filter" role="group" aria-label="프로젝트 분류"></div>
@@ -1605,7 +1608,7 @@
         <a class="pjg-card" href="portfolio.html#chawon" data-slide-more="chawon" data-kind="상가" data-id="chawon" aria-label="차원 CHAONE 시공 사례 9컷 보기">
           <span class="pjg-ph"><img src="img/work/pjc-chawon.jpg" alt="CHAONE 사인과 핑크 톤 카운터로 마감한 차원 CHAONE 리셉션" width="1200" height="1200" loading="lazy" decoding="async"></span>
           <span class="pjg-info">
-            <span class="pjg-meta">20번 현장 · 상가 · 상업공간</span>
+            <span class="pjg-meta">25번 현장 · 상가 · 상업공간</span>
             <span class="pjg-name">차원 CHAONE</span>
             <span class="pjg-sub">아치와 트래버틴, 핑크 톤 상가</span>
           </span>
@@ -1613,15 +1616,39 @@
         <a class="pjg-card" href="portfolio.html#eumbong" data-slide-more="eumbong" data-kind="주거" data-id="eumbong" aria-label="음봉포스코3차 시공 사례 17컷 보기">
           <span class="pjg-ph"><img src="img/work/pjc-eumbong.jpg" alt="화이트 상부장과 우드 하부장, 아일랜드로 마감한 음봉포스코3차 주방" width="1200" height="1200" loading="lazy" decoding="async"></span>
           <span class="pjg-info">
-            <span class="pjg-meta">19번 현장 · 주거 · 아파트</span>
+            <span class="pjg-meta">24번 현장 · 주거 · 아파트</span>
             <span class="pjg-name">음봉포스코3차</span>
             <span class="pjg-sub">선 조명과 우드 아일랜드</span>
+          </span>
+        </a>
+        <a class="pjg-card" href="portfolio.html#baekseok_prugio_2026" data-slide-more="baekseok_prugio_2026" data-kind="주거" data-id="baekseok_prugio_2026" aria-label="백석 푸르지오 주방·화장대 리뉴얼 시공 사례 25컷 보기">
+          <span class="pjg-ph"><img src="img/work/pjc-baekseok_prugio_2026.jpg" alt="개수대 아래 서랍을 열어 냄비를 정리한 백석 푸르지오 주방·화장대 리뉴얼" width="1200" height="1200" loading="lazy" decoding="async"></span>
+          <span class="pjg-info">
+            <span class="pjg-meta">23번 현장 · 주거 · 아파트</span>
+            <span class="pjg-name">백석 푸르지오 주방·화장대 리뉴얼</span>
+            <span class="pjg-sub">개수대 서랍과 플리퍼 도어, 화장대</span>
+          </span>
+        </a>
+        <a class="pjg-card" href="portfolio.html#buldang_4f" data-slide-more="buldang_4f" data-kind="주택" data-id="buldang_4f" aria-label="불당동 4층 주인세대 시공 사례 19컷 보기">
+          <span class="pjg-ph"><img src="img/work/pjc-buldang_4f.jpg" alt="경사천장 아래 창가를 따라 화이트 수납을 맞춘 불당동 4층 주인세대 주방" width="1200" height="1200" loading="lazy" decoding="async"></span>
+          <span class="pjg-info">
+            <span class="pjg-meta">22번 현장 · 주거 · 단독주택</span>
+            <span class="pjg-name">불당동 4층 주인세대</span>
+            <span class="pjg-sub">다락 경사천장 주방과 양쪽 신발장</span>
+          </span>
+        </a>
+        <a class="pjg-card" href="portfolio.html#gongju_haewol" data-slide-more="gongju_haewol" data-kind="주택" data-id="gongju_haewol" aria-label="공주 해월 현장 시공 사례 47컷 보기">
+          <span class="pjg-ph"><img src="img/work/pjc-gongju_haewol.jpg" alt="대리석 무늬 파티션과 아일랜드, 대들보 천장이 있는 공주 해월 현장 주방" width="1200" height="1200" loading="lazy" decoding="async"></span>
+          <span class="pjg-info">
+            <span class="pjg-meta">21번 현장 · 주거 · 단독주택</span>
+            <span class="pjg-name">공주 해월 현장</span>
+            <span class="pjg-sub">대들보 천장과 대리석 파티션 주방</span>
           </span>
         </a>
         <a class="pjg-card" href="portfolio.html#cheongdang" data-slide-more="cheongdang" data-kind="주거" data-id="cheongdang" aria-label="청당롯데캐슬 시공 사례 12컷 보기">
           <span class="pjg-ph"><img src="img/work/pjc-cheongdang.jpg" alt="거실 장식장과 주방 아일랜드가 이어지는 청당롯데캐슬" width="1200" height="1200" loading="lazy" decoding="async"></span>
           <span class="pjg-info">
-            <span class="pjg-meta">18번 현장 · 주거 · 아파트</span>
+            <span class="pjg-meta">20번 현장 · 주거 · 아파트</span>
             <span class="pjg-name">청당롯데캐슬</span>
             <span class="pjg-sub">거실 유리장과 맞춤 수납</span>
           </span>
@@ -1629,7 +1656,7 @@
         <a class="pjg-card" href="portfolio.html#mojong_hansung" data-slide-more="mojong_hansung" data-kind="주거" data-id="mojong_hansung" aria-label="모종 한성필하우스 시공 사례 23컷 보기">
           <span class="pjg-ph"><img src="img/work/pjc-mojong_hansung.jpg" alt="우드 패널 벽면과 화이트 수납, 아일랜드로 마감한 모종 한성필하우스 주방" width="1200" height="1200" loading="lazy" decoding="async"></span>
           <span class="pjg-info">
-            <span class="pjg-meta">17번 현장 · 주거 · 아파트</span>
+            <span class="pjg-meta">19번 현장 · 주거 · 아파트</span>
             <span class="pjg-name">모종 한성필하우스</span>
             <span class="pjg-sub">주방 아일랜드와 보조주방</span>
           </span>
@@ -1637,7 +1664,7 @@
         <a class="pjg-card" href="portfolio.html#suwon" data-slide-more="suwon" data-kind="주거" data-id="suwon" aria-label="수원 인계 푸르지오 시공 사례 18컷 보기">
           <span class="pjg-ph"><img src="img/work/pjc-suwon.jpg" alt="대리석 결 스톤 상판과 화이트 도어로 마감한 수원 인계 푸르지오 주방 카운터" width="1200" height="1200" loading="lazy" decoding="async"></span>
           <span class="pjg-info">
-            <span class="pjg-meta">16번 현장 · 주거 · 아파트</span>
+            <span class="pjg-meta">18번 현장 · 주거 · 아파트</span>
             <span class="pjg-name">수원 인계 푸르지오</span>
             <span class="pjg-sub">주방 카운터와 냉장고장·세탁기 수납</span>
           </span>
@@ -1645,7 +1672,7 @@
         <a class="pjg-card" href="portfolio.html#worldcup" data-slide-more="worldcup" data-kind="주거" data-id="worldcup" aria-label="대전 월드컵패밀리 49평 시공 사례 28컷 보기">
           <span class="pjg-ph"><img src="img/work/pjc-worldcup.jpg" alt="화이트 도어와 스톤 상판, 수전으로 마감한 대전 월드컵패밀리 49평 주방" width="1200" height="1200" loading="lazy" decoding="async"></span>
           <span class="pjg-info">
-            <span class="pjg-meta">15번 현장 · 주거 · 아파트</span>
+            <span class="pjg-meta">17번 현장 · 주거 · 아파트</span>
             <span class="pjg-name">대전 월드컵패밀리 49평</span>
             <span class="pjg-sub">49평 주방·드레스룸·수납 토탈</span>
           </span>
@@ -1653,9 +1680,25 @@
         <a class="pjg-card" href="portfolio.html#chaam_smilecity" data-slide-more="chaam_smilecity" data-kind="주거" data-id="chaam_smilecity" aria-label="차암동 e-편한세상 스마일시티 시공 사례 17컷 보기">
           <span class="pjg-ph"><img src="img/work/pjc-chaam_smilecity.jpg" alt="스툴을 놓은 카운터와 원목 니치 냉장고장으로 마감한 차암동 e-편한세상 스마일시티 주방" width="1200" height="1200" loading="lazy" decoding="async"></span>
           <span class="pjg-info">
-            <span class="pjg-meta">14번 현장 · 주거 · 아파트</span>
+            <span class="pjg-meta">16번 현장 · 주거 · 아파트</span>
             <span class="pjg-name">차암동 e-편한세상 스마일시티</span>
             <span class="pjg-sub">원목 니치와 화이트 수납 주방</span>
+          </span>
+        </a>
+        <a class="pjg-card" href="portfolio.html#baekseok_prugio_2025" data-slide-more="baekseok_prugio_2025" data-kind="주거" data-id="baekseok_prugio_2025" aria-label="백석 푸르지오 주방 교체 시공 사례 11컷 보기">
+          <span class="pjg-ph"><img src="img/work/pjc-baekseok_prugio_2025.jpg" alt="식탁과 아일랜드, 화이트 수납 주방이 한눈에 들어오는 백석 푸르지오 주방" width="1200" height="1200" loading="lazy" decoding="async"></span>
+          <span class="pjg-info">
+            <span class="pjg-meta">15번 현장 · 주거 · 아파트</span>
+            <span class="pjg-name">백석 푸르지오 주방 교체</span>
+            <span class="pjg-sub">아일랜드와 다이닝이 이어지는 화이트 주방</span>
+          </span>
+        </a>
+        <a class="pjg-card" href="portfolio.html#life_apt" data-slide-more="life_apt" data-kind="주거" data-id="life_apt" aria-label="라이프 아파트 시공 사례 13컷 보기">
+          <span class="pjg-ph"><img src="img/work/pjc-life_apt.jpg" alt="화이트 상부장과 창가 싱크대, 쿡탑으로 마감한 라이프 아파트 주방" width="1200" height="1200" loading="lazy" decoding="async"></span>
+          <span class="pjg-info">
+            <span class="pjg-meta">14번 현장 · 주거 · 아파트</span>
+            <span class="pjg-name">라이프 아파트</span>
+            <span class="pjg-sub">화이트 수납 주방과 보조주방 입구</span>
           </span>
         </a>
         <a class="pjg-card" href="portfolio.html#habil" data-slide-more="habil" data-kind="주거" data-id="habil" aria-label="불당동일하이빌 시공 사례 20컷 보기">
@@ -1698,10 +1741,10 @@
             <span class="pjg-sub">아일랜드 주방과 다이닝·냉장고장</span>
           </span>
         </a>
-        <a class="pjg-card" href="portfolio.html#b1023" data-slide-more="b1023" data-kind="주거" data-id="b1023" aria-label="불당동 원룸 건물 시공 사례 17컷 보기">
+        <a class="pjg-card" href="portfolio.html#b1023" data-slide-more="b1023" data-kind="주택" data-id="b1023" aria-label="불당동 원룸 건물 시공 사례 17컷 보기">
           <span class="pjg-ph"><img src="img/work/pjc-b1023.jpg" alt="철거 전 실측 단계에서 담은 불당동 원룸 건물 거실" width="1200" height="1200" loading="lazy" decoding="async"></span>
           <span class="pjg-info">
-            <span class="pjg-meta">08번 현장 · 주거 · 아파트</span>
+            <span class="pjg-meta">08번 현장 · 주거 · 단독주택</span>
             <span class="pjg-name">불당동 원룸 건물</span>
             <span class="pjg-sub">철거 전 실측 기록</span>
           </span>
@@ -2513,7 +2556,7 @@
   <div class="proj-src" id="proj-src" hidden aria-hidden="true">
 
     <div class="proj" data-id="chawon" data-name="차원 CHAONE" data-en="Chawon · CHAONE"
-         data-no="SEOLDAM NO.20" data-sub="아치와 트래버틴, 핑크 톤 상가"
+         data-no="SEOLDAM NO.25" data-sub="아치와 트래버틴, 핑크 톤 상가"
          data-kind="상가" data-kind-label="상가 · 상업공간" data-scope="리셉션·상담·시술 · 에스테틱"
          data-meta="차원 CHAONE · 2026. 12" data-date="2026. 12" data-cover="img/work/chawon-01-reception.jpg" data-card="img/work/pjc-chawon.jpg"
          data-es="img/work/chawon-01-reception.jpg|img/work/chawon-02-arch.jpg"
@@ -2531,7 +2574,7 @@
     </div>
 
     <div class="proj" data-id="eumbong" data-name="음봉포스코3차" data-en="Eumbong Posco 3rd"
-         data-no="SEOLDAM NO.19" data-sub="선 조명과 우드 아일랜드"
+         data-no="SEOLDAM NO.24" data-sub="선 조명과 우드 아일랜드"
          data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·수납·도어·욕실 · 토탈"
          data-meta="음봉포스코3차 · 2026. 11" data-date="2026. 11" data-cover="img/work/eumbong-07-island.jpg" data-card="img/work/pjc-eumbong.jpg"
          data-es="img/work/eumbong-05-living.jpg|img/work/eumbong-07-island.jpg"
@@ -2556,8 +2599,131 @@
       <span data-cut data-cat="도어" data-title="우드 월과 숨은 도어" data-img="img/work/eumbong-d06-wooddoor.jpg" data-space="hall" data-project="eumbong" data-alt="우드 마감 벽과 같은 결로 이어진 숨은 도어 경계" data-points="벽과 문을 한 판으로 이은 우드 결|손잡이 없이 남긴 얇은 홈|복도 끝에서 도어가 사라지는 구성"></span>
     </div>
 
+    <div class="proj" data-id="baekseok_prugio_2026" data-name="백석 푸르지오 주방·화장대 리뉴얼" data-en="Baekseok Prugio Kitchen &amp; Vanity"
+         data-no="SEOLDAM NO.23" data-sub="개수대 서랍과 플리퍼 도어, 화장대"
+         data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·보조주방·현관·화장대 · 주방 토탈"
+         data-meta="백석 푸르지오 주방·화장대 리뉴얼 · 2026. 08" data-date="2026. 08" data-cover="img/work/bp26-a07-sinkdrawer-open-1.jpg" data-card="img/work/pjc-baekseok_prugio_2026.jpg"
+         data-es="img/work/bp26-a07-sinkdrawer-open-1.jpg|img/work/bp26-a12-vanity-wide.jpg"
+         data-alt="개수대 아래 서랍을 열어 냄비를 정리한 백석 푸르지오 주방·화장대 리뉴얼"
+         data-summary="주방과 보조주방, 현관 신발장, 화장대까지 한 번에 정리한 아파트 리뉴얼입니다. 개수대 아래에는 넓은 서랍을, 보조주방에는 위로 들어 올리는 플리퍼 도어와 인출식 선반을 넣었습니다. 거울과 오픈 선반을 더한 화장대와 키큰장까지 화이트 톤으로 통일했습니다.">
+      <span data-cut data-stage="before" data-cat="거실·주방" data-title="시공 전 거실·주방 전경" data-img="img/work/bp26-b01-living-kitchen.jpg" data-space="living,kitchen" data-project="baekseok_prugio_2026" data-alt="붉은 기존 수납과 아일랜드가 보이는 백석 푸르지오 시공 전 거실·주방" data-points="기존 붉은색 주방 수납과 아일랜드|우드 톤 벽면 수납이 있던 거실|철거 전 주방·거실 구조 기록"></span>
+      <span data-cut data-stage="before" data-cat="주방" data-title="시공 전 주방 전경 1" data-img="img/work/bp26-b02-kitchen-1.jpg" data-space="kitchen" data-project="baekseok_prugio_2026" data-alt="붉은 상부장과 우드 톤 키큰장이 있던 백석 푸르지오 시공 전 주방" data-points="기존 붉은색 상부장과 긴 조리대|우드 톤 키큰장과 패널 벽|철거 전 주방 구조 기록"></span>
+      <span data-cut data-stage="before" data-cat="주방" data-title="시공 전 주방 전경 2" data-img="img/work/bp26-b03-kitchen-2.jpg" data-space="kitchen" data-project="baekseok_prugio_2026" data-alt="붉은 하부장과 아일랜드, 식탁이 있던 백석 푸르지오 시공 전 주방" data-points="붉은색 하부장과 상부장|가운데 놓인 우드 아일랜드|기존 식탁과 주방 가전"></span>
+      <span data-cut data-stage="during" data-cat="보조주방" data-title="보조주방 인출선반 설치" data-img="img/work/bp26-m01-pantry-shelf.jpg" data-space="subkitchen" data-project="baekseok_prugio_2026" data-alt="보조주방 상부장 아래 인출선반을 설치한 백석 푸르지오 시공 중 주방" data-points="장 안쪽에 설치한 인출식 선반|선반 레일과 고정 위치|상부장 보양 필름 상태"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="주방 싱크대 설치" data-img="img/work/bp26-m02-sink-install.jpg" data-space="kitchen" data-project="baekseok_prugio_2026" data-alt="보양 필름을 붙인 상·하부장이 설치 중인 백석 푸르지오 주방" data-points="상부장 하단 조명 라인 설치|하부장과 상판 자리 잡힌 상태|보양 필름을 붙인 도어"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="철거 후 주방 전경" data-img="img/work/bp26-m03-demolish.jpg" data-space="kitchen" data-project="baekseok_prugio_2026" data-alt="기존 주방을 걷어 내고 철거 잔재가 남은 백석 푸르지오 주방" data-points="기존 주방을 걷어 낸 뒤 전경|배관과 바닥 상태|새 주방 도면을 잡기 위한 기록"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="하부 서랍 설치 1" data-img="img/work/bp26-m04-lower-drawer-1.jpg" data-space="kitchen" data-project="baekseok_prugio_2026" data-alt="싱크대 하부 서랍을 설치하며 보양 필름을 붙인 백석 푸르지오 주방" data-points="싱크대 아래 서랍장 설치|수전과 싱크볼 자리|보양 필름을 붙인 상판"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="하부 서랍 내부" data-img="img/work/bp26-m05-lower-drawer-inner.jpg" data-space="kitchen" data-project="baekseok_prugio_2026" data-alt="서랍 내부 칸과 레일을 가까이에서 담은 백석 푸르지오 주방" data-points="서랍 내부 칸살과 레일|깊이를 살린 하부 수납|제작된 서랍 구조"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="하부 서랍 열림" data-img="img/work/bp26-m06-lower-drawer-open.jpg" data-space="kitchen" data-project="baekseok_prugio_2026" data-alt="하부 서랍을 연 상태를 담은 백석 푸르지오 시공 중 주방" data-points="열린 하부 서랍과 내부|서랍 레일 작동 확인|상판과 수전 설치 상태"></span>
+      <span data-cut data-stage="during" data-cat="현관" data-title="현관 신발장 설치" data-img="img/work/bp26-m07-entry-shoe-install.jpg" data-space="entry,entryshoe" data-project="baekseok_prugio_2026" data-alt="현관에 신발장을 설치 중인 백석 푸르지오" data-points="현관 바닥에 자리 잡은 신발장|상부장과 하부장 설치 중|복도 조명 아래 공사 현장"></span>
+      <span data-cut data-stage="during" data-cat="현관" data-title="현관 철거 후 벽면" data-img="img/work/bp26-m08-entry-wall.jpg" data-space="entry" data-project="baekseok_prugio_2026" data-alt="기존 신발장을 걷어 낸 벽면이 드러난 백석 푸르지오 현관" data-points="기존 신발장을 걷어 낸 자리|노출된 벽면과 바닥 상태|새 신발장 도면을 잡기 위한 기록"></span>
+      <span data-cut data-stage="during" data-cat="현관" data-title="현관 철거 후 복도" data-img="img/work/bp26-m09-entry-hall.jpg" data-space="entry,hall" data-project="baekseok_prugio_2026" data-alt="기존 신발장을 걷어 낸 복도를 바라본 백석 푸르지오 현관" data-points="철거 후 복도 전경|현관문과 벽면 상태|새 수납을 넣을 자리 기록"></span>
+      <span data-cut data-stage="after" data-cat="보조주방" data-title="보조주방 플리퍼 도어 닫힘" data-img="img/work/bp26-a01-flipper-closed.jpg" data-space="subkitchen" data-project="baekseok_prugio_2026" data-alt="전자레인지와 토스터, 밥솥을 올린 상판 아래 플리퍼 도어가 닫힌 백석 푸르지오 보조주방" data-points="전자레인지·토스터·밥솥을 올린 상판|닫으면 보이지 않는 플리퍼 도어 수납|아래 하부 서랍과 맞춘 화이트 마감"></span>
+      <span data-cut data-stage="after" data-cat="보조주방" data-title="플리퍼 도어 선반" data-img="img/work/bp26-a02-flipper-shelf.jpg" data-space="subkitchen" data-project="baekseok_prugio_2026" data-alt="플리퍼 도어를 열고 서랍을 당긴 백석 푸르지오 보조주방" data-points="열면 드러나는 내부 선반|간식과 식재료를 담은 서랍|상판 아래 숨긴 수납 구조"></span>
+      <span data-cut data-stage="after" data-cat="보조주방" data-title="플리퍼 도어 선반 인출" data-img="img/work/bp26-a03-flipper-shelf-out.jpg" data-space="subkitchen" data-project="baekseok_prugio_2026" data-alt="인출식 선반 위에 냄비를 올린 백석 푸르지오 보조주방" data-points="바깥으로 당겨 쓰는 인출식 선반|냄비와 양념병을 올린 내부 선반|플리퍼 도어를 위로 들어 올린 모습"></span>
+      <span data-cut data-stage="after" data-cat="보조주방" data-title="플리퍼 도어 열림 1" data-img="img/work/bp26-a04-flipper-open-1.jpg" data-space="subkitchen" data-project="baekseok_prugio_2026" data-alt="플리퍼 도어를 들어 올려 내부 선반을 드러낸 백석 푸르지오 보조주방" data-points="위로 들어 올리는 플리퍼 도어|전자레인지·토스터 아래 숨은 선반|밥솥 자리와 콘센트"></span>
+      <span data-cut data-stage="after" data-cat="보조주방" data-title="플리퍼 도어 열림 2" data-img="img/work/bp26-a05-flipper-open-2.jpg" data-space="subkitchen" data-project="baekseok_prugio_2026" data-alt="사선에서 본 백석 푸르지오 보조주방 플리퍼 도어 열림" data-points="사선에서 본 열린 플리퍼 도어|인출식 선반과 밥솥 자리|창가와 맞춘 상판 라인"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="개수대 서랍 닫힘" data-img="img/work/bp26-a06-sinkdrawer-closed.jpg" data-space="kitchen" data-project="baekseok_prugio_2026" data-alt="손잡이 없는 화이트 서랍과 상부장으로 마감한 백석 푸르지오 개수대" data-points="손잡이 없는 화이트 서랍 도어|개수대 아래 넉넉한 서랍 수납|벽면을 따라 이어지는 상부장"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="개수대 서랍 열림 1" data-img="img/work/bp26-a07-sinkdrawer-open-1.jpg" data-space="kitchen" data-project="baekseok_prugio_2026" data-alt="개수대 아래 서랍을 열어 냄비를 정리한 백석 푸르지오 주방" data-points="개수대 아래 넓은 서랍|냄비와 식기를 칸별로 정리|스테인리스 수전과 싱크볼"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="개수대 서랍 열림 2" data-img="img/work/bp26-a08-sinkdrawer-open-2.jpg" data-space="kitchen" data-project="baekseok_prugio_2026" data-alt="사선에서 본 백석 푸르지오 개수대 서랍 열림" data-points="사선에서 본 열린 개수대 서랍|상부장 아래 과일 바구니 정리|화이트 도어와 은은한 조명"></span>
+      <span data-cut data-stage="after" data-cat="화장대" data-title="화장대 서랍 열림" data-img="img/work/bp26-a09-vanity-drawer.jpg" data-space="vanity" data-project="baekseok_prugio_2026" data-alt="거울과 선반, 열린 서랍이 보이는 백석 푸르지오 화장대 (보양 필름 상태)" data-points="전신 거울 옆 오픈 선반|열린 화장대 서랍 내부|보양 필름이 붙은 도어와 서랍"></span>
+      <span data-cut data-stage="after" data-cat="화장대" data-title="화장대 상판 모서리 1" data-img="img/work/bp26-a10-vanity-corner-1.jpg" data-space="vanity" data-project="baekseok_prugio_2026" data-alt="화장대 상판 모서리와 옆 유리 슬라이딩 도어를 담은 백석 푸르지오" data-points="화장대 상판 모서리 마감|옆으로 이어지는 유리 슬라이딩 도어|복도로 이어지는 동선"></span>
+      <span data-cut data-stage="after" data-cat="화장대" data-title="화장대 상판 모서리 2" data-img="img/work/bp26-a11-vanity-corner-2.jpg" data-space="vanity" data-project="baekseok_prugio_2026" data-alt="화장대 상판과 유리 도어가 맞닿는 자리를 가까이에서 담은 백석 푸르지오" data-points="상판과 도어 프레임이 만나는 모서리|유리 슬라이딩 도어|복도와 이어지는 거실"></span>
+      <span data-cut data-stage="after" data-cat="화장대" data-title="화장대 전경" data-img="img/work/bp26-a12-vanity-wide.jpg" data-space="vanity" data-project="baekseok_prugio_2026" data-alt="거울과 오픈 선반, 서랍을 한 벽에 모은 백석 푸르지오 화장대 (보양 필름 상태)" data-points="전신 거울과 오픈 선반을 넣은 화장대|서랍장과 옆 키큰장을 한 벽에|보양 필름이 붙은 도어와 서랍"></span>
+      <span data-cut data-stage="after" data-cat="화장대" data-title="화장대 키큰장" data-img="img/work/bp26-a13-vanity-tall.jpg" data-space="vanity" data-project="baekseok_prugio_2026" data-alt="열린 옷장과 거울, 서랍장이 이어진 백석 푸르지오 화장대 키큰장 (보양 필름 상태)" data-points="옷을 걸 수 있는 열린 키큰장|거울 옆 오픈 선반과 서랍장|보양 필름이 붙은 도어와 서랍"></span>
+      <span data-vid="img/work/film-baekseok-prugio-sink-drawer.mp4" data-poster="img/work/film-baekseok-prugio-sink-drawer.jpg" data-title="개수대 서랍장" data-cat="주방" data-alt="백석 푸르지오 주방 개수대 서랍장 영상" data-points="개수대 아래 서랍장을 여닫는 31.5초 영상|냄비와 식기를 칸별로 정리한 수납|화이트 도어와 스테인리스 수전" data-vw="720" data-vh="1280"></span>
+    </div>
+
+    <div class="proj" data-id="buldang_4f" data-name="불당동 4층 주인세대" data-en="Buldang-dong 4F Residence"
+         data-no="SEOLDAM NO.22" data-sub="다락 경사천장 주방과 양쪽 신발장"
+         data-kind="주택" data-kind-label="주거 · 단독주택" data-scope="주방·양쪽 신발장 · 4층 주인세대 리모델링"
+         data-meta="불당동 4층 주인세대 · 2026. 06" data-date="2026. 06" data-cover="img/work/bd4f-a08-kitchen-1.jpg" data-card="img/work/pjc-buldang_4f.jpg"
+         data-es="img/work/bd4f-a08-kitchen-1.jpg|img/work/bd4f-a04-drawers.jpg"
+         data-alt="경사천장 아래 창가를 따라 화이트 수납을 맞춘 불당동 4층 주인세대 주방"
+         data-summary="4층 다락의 경사천장을 따라 주방을 맞춘 불당동 주인세대 시공입니다. 창가 아래로 서랍장과 싱크대를 ㄱ자로 이어 붙이고, 코너장과 하부장을 현장 치수에 맞춰 제작했습니다. 현관 좌우의 신발장은 간접조명이 있는 화이트 키큰장으로 정리했습니다.">
+      <span data-cut data-stage="before" data-cat="신발장" data-title="시공 전 우측 신발장" data-img="img/work/bd4f-b01-shoecab-r.jpg" data-space="entryshoe" data-project="buldang_4f" data-alt="기존 신발장 자리가 비어 있는 불당동 4층 주인세대 현관" data-points="기존 신발장을 걷어 낸 자리|바닥 홈과 벽면 상태|철거 전 현관 구조 기록"></span>
+      <span data-cut data-stage="before" data-cat="신발장" data-title="시공 전 좌측 신발장" data-img="img/work/bd4f-b02-shoecab-l.jpg" data-space="entryshoe" data-project="buldang_4f" data-alt="기존 신발장 자리와 현관문이 보이는 불당동 4층 주인세대" data-points="현관문 옆 신발장 자리|바닥 홈과 벽면|좌측 신발장 철거 전 기록"></span>
+      <span data-cut data-stage="before" data-cat="주방" data-title="시공 전 주방 전경 1" data-img="img/work/bd4f-b03-kitchen-1.jpg" data-space="kitchen" data-project="buldang_4f" data-alt="다락 경사천장 아래 기존 싱크대가 있던 불당동 4층 주인세대 주방" data-points="다락 경사천장 아래 주방|창가 기존 수납과 싱크대|철거 전 주방 구조 기록"></span>
+      <span data-cut data-stage="before" data-cat="주방" data-title="시공 전 주방 전경 2" data-img="img/work/bd4f-b04-kitchen-2.jpg" data-space="kitchen" data-project="buldang_4f" data-alt="경사천장과 창가가 보이는 불당동 4층 주인세대 시공 전 주방" data-points="경사천장과 창가 라인|비어 있는 주방 바닥|새 주방 도면을 잡기 위한 기준 컷"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="주방 서랍장 레일" data-img="img/work/bd4f-m01-rail.jpg" data-space="kitchen" data-project="buldang_4f" data-alt="창가 수납장에 서랍 레일을 설치한 불당동 4층 주인세대 주방" data-points="창가 수납장 안쪽 서랍 레일|서랍장 골격 설치 중|경사천장 아래 창가 수납"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="주방 자재 반입" data-img="img/work/bd4f-m02-material.jpg" data-space="kitchen" data-project="buldang_4f" data-alt="제작한 주방 가구를 반입해 놓은 불당동 4층 주인세대" data-points="반입한 주방 하부장 모듈|창가와 경사천장 아래 시공 중|현장 치수에 맞춰 제작한 가구"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="코너장 내부" data-img="img/work/bd4f-m03-corner-inner.jpg" data-space="kitchen" data-project="buldang_4f" data-alt="코너장 안쪽 선반을 설치한 불당동 4층 주인세대 주방" data-points="코너장 안쪽 선반 구조|경사천장 아래 수납 라인|코너장 문 달기 전 상태"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="코너장 설치" data-img="img/work/bd4f-m04-corner.jpg" data-space="kitchen" data-project="buldang_4f" data-alt="창가 코너장을 설치한 불당동 4층 주인세대 주방" data-points="창가 아래 코너장 설치|문을 연 코너장 내부|경사천장을 따라 맞춘 상부"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="하부장 설치" data-img="img/work/bd4f-m05-lower.jpg" data-space="kitchen" data-project="buldang_4f" data-alt="창가 하부장을 설치한 불당동 4층 주인세대 주방" data-points="창가 아래 하부장 설치|코너장과 이어지는 하부장 라인|상판을 올리기 전 상태"></span>
+      <span data-cut data-stage="after" data-cat="신발장" data-title="우측 신발장 전경" data-img="img/work/bd4f-a01-shoecab-r.jpg" data-space="entryshoe" data-project="buldang_4f" data-alt="간접조명이 켜진 화이트 우측 신발장이 있는 불당동 4층 주인세대 현관" data-points="벽면에 맞춘 화이트 신발장|중간 오픈 선반의 간접조명|현관문으로 이어지는 복도"></span>
+      <span data-cut data-stage="after" data-cat="신발장" data-title="좌측 신발장 전경 1" data-img="img/work/bd4f-a02-shoecab-l1.jpg" data-space="entryshoe" data-project="buldang_4f" data-alt="중간 오픈 선반과 간접조명이 있는 불당동 4층 주인세대 좌측 신발장" data-points="현관 좌측 화이트 신발장|오픈 선반과 간접조명|천장 다운라이트"></span>
+      <span data-cut data-stage="after" data-cat="신발장" data-title="좌측 신발장 전경 2" data-img="img/work/bd4f-a03-shoecab-l2.jpg" data-space="entryshoe" data-project="buldang_4f" data-alt="현관문을 바라본 불당동 4층 주인세대 좌측 신발장" data-points="현관문 쪽에서 본 좌측 신발장|문 손잡이와 문틀 마감|간접조명이 비치는 선반"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 서랍장" data-img="img/work/bd4f-a04-drawers.jpg" data-space="kitchen" data-project="buldang_4f" data-alt="창가 아래 화이트 서랍장을 마감한 불당동 4층 주인세대 주방" data-points="창가 아래 긴 서랍장|손잡이 없는 화이트 도어|창으로 들어오는 자연광"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="싱크대 정면" data-img="img/work/bd4f-a05-sink-front.jpg" data-space="kitchen" data-project="buldang_4f" data-alt="경사천장 아래 싱크대와 수전을 마감한 불당동 4층 주인세대 주방" data-points="창가 쪽 싱크대 정면|경사천장을 따라 맞춘 상부장|문과 이어지는 주방 라인"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="싱크대 코너" data-img="img/work/bd4f-a06-sink-corner.jpg" data-space="kitchen" data-project="buldang_4f" data-alt="코너를 따라 이어지는 싱크대와 수전을 담은 불당동 4층 주인세대 주방" data-points="코너에서 꺾이는 싱크대|수전과 싱크볼 자리|경사천장 아래 문과 수납"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="싱크볼" data-img="img/work/bd4f-a07-sinkbowl.jpg" data-space="kitchen" data-project="buldang_4f" data-alt="다크 톤 싱크볼과 스테인리스 수전을 가까이에서 담은 불당동 4층 주인세대 주방" data-points="다크 톤 싱크볼과 스테인리스 수전|화이트 상판과 창가|경사천장 아래 싱크대"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 전경 1" data-img="img/work/bd4f-a08-kitchen-1.jpg" data-space="kitchen" data-project="buldang_4f" data-alt="창가를 따라 ㄱ자로 놓인 화이트 수납이 보이는 불당동 4층 주인세대 주방" data-points="창가와 이어지는 ㄱ자 주방|화이트 서랍장과 상부장|우드 바닥과 경사천장"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 전경 2" data-img="img/work/bd4f-a09-kitchen-2.jpg" data-space="kitchen" data-project="buldang_4f" data-alt="다락 경사천장 아래 주방이 마주 보이는 불당동 4층 주인세대 전경" data-points="긴 우드 바닥 끝의 주방|경사천장과 창가 라인|화이트 수납으로 정리한 주방"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 전경 3" data-img="img/work/bd4f-a10-kitchen-3.jpg" data-space="kitchen" data-project="buldang_4f" data-alt="천장 조명을 켠 불당동 4층 주인세대 주방 전경" data-points="천장 조명을 켠 주방 전경|창가를 따라 놓인 수납 라인|경사천장과 우드 바닥"></span>
+    </div>
+
+    <div class="proj" data-id="gongju_haewol" data-name="공주 해월 현장" data-en="Gongju Haewol House"
+         data-no="SEOLDAM NO.21" data-sub="대들보 천장과 대리석 파티션 주방"
+         data-kind="주택" data-kind-label="주거 · 단독주택" data-scope="주방·거실·복도·현관·화장실·보일러실 · 단독주택 리모델링"
+         data-meta="공주 해월 현장 · 2026. 03" data-date="2026. 03" data-cover="img/work/gongju-a17-kitchen-1.jpg" data-card="img/work/pjc-gongju_haewol.jpg"
+         data-es="img/work/gongju-a17-kitchen-1.jpg|img/work/gongju-a02-living.jpg"
+         data-alt="대리석 무늬 파티션과 아일랜드, 대들보 천장이 있는 공주 해월 현장 주방"
+         data-summary="오래된 단독주택을 목조 대들보 천장과 대리석 무늬 파티션의 주방으로 다시 지은 리모델링입니다. 거실과 주방을 잇는 대들보 천장에는 간접조명과 실링팬을 들이고, 주방에는 아일랜드와 상부장·주방장식장을 맞췄습니다. 복도 신발장과 중문, 화장실과 보일러실까지 한 톤으로 정리했습니다.">
+      <span data-cut data-stage="before" data-cat="복도" data-title="시공 전 복도·중문 앞" data-img="img/work/gongju-b01-hall.jpg" data-space="hall" data-project="gongju_haewol" data-alt="기존 벽지와 목구조가 드러난 공주 해월 현장 시공 전 복도" data-points="기존 벽지와 문틀이 남아 있는 복도|천장 목구조와 오래된 마감|중문 자리와 복도 구조 기록"></span>
+      <span data-cut data-stage="before" data-cat="세탁실" data-title="시공 전 세탁실 분배기 배관" data-img="img/work/gongju-b02-washroom.jpg" data-space="washroom" data-project="gongju_haewol" data-alt="기존 분배기와 배관이 드러나 있는 공주 해월 현장 세탁실" data-points="벽면에 노출된 분배기와 배관|오래된 목벽과 창호|세탁실 설비 위치 기록"></span>
+      <span data-cut data-stage="before" data-cat="주방" data-title="시공 전 주방 북쪽" data-img="img/work/gongju-b03-kitchen.jpg" data-space="kitchen" data-project="gongju_haewol" data-alt="기존 주방과 목구조 천장이 드러난 공주 해월 현장" data-points="철거 전 주방의 북쪽 방향|기존 벽과 천장 목구조|새 주방 도면을 잡기 위한 기준 컷"></span>
+      <span data-cut data-stage="before" data-cat="천장" data-title="시공 전 천장 석가래 노출" data-img="img/work/gongju-b04-ceiling.jpg" data-space="ceiling,living" data-project="gongju_haewol" data-alt="천장 석가래가 드러난 공주 해월 현장 시공 전 거실" data-points="천장 마감을 걷어 낸 거실|석가래와 보의 노출 상태|새 대들보 시공 전 기록"></span>
+      <span data-cut data-stage="before" data-cat="현관" data-title="시공 전 현관 전경" data-img="img/work/gongju-b05-entry.jpg" data-space="entry" data-project="gongju_haewol" data-alt="기존 벽지와 사다리가 놓인 공주 해월 현장 시공 전 현관" data-points="오래된 벽지와 마감이 남은 현관|창가와 현관 문틀|철거 전 현관 동선 기록"></span>
+      <span data-cut data-stage="before" data-cat="화장실" data-title="시공 전 화장실 창가" data-img="img/work/gongju-b06-bath.jpg" data-space="bath" data-project="gongju_haewol" data-alt="기존 타일과 창호가 남아 있는 공주 해월 현장 시공 전 화장실" data-points="오래된 벽면과 창가|화장실 창호 위치|철거 전 화장실 구조 기록"></span>
+      <span data-cut data-stage="during" data-cat="신발장" data-title="신발장 상부장 설치" data-img="img/work/gongju-m01-shoecab.jpg" data-space="entryshoe" data-project="gongju_haewol" data-alt="보양 필름을 붙인 신발장 상부장을 설치 중인 공주 해월 현장" data-points="벽면에 자리 잡은 신발장 상부장|하단에 켜 둔 간접조명|보양 필름을 붙인 도어 상태"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="주방 상부장 보양" data-img="img/work/gongju-m02-upper-cover.jpg" data-space="kitchen" data-project="gongju_haewol" data-alt="대리석 무늬 파티션과 보양 필름을 붙인 상부장이 있는 공주 해월 현장 주방" data-points="대리석 무늬 마감 파티션|보양 필름을 붙인 주방 상부장|천장 목구조와 펜던트 자리"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="주방 아일랜드 골조" data-img="img/work/gongju-m03-island-frame.jpg" data-space="kitchen" data-project="gongju_haewol" data-alt="주방 아일랜드 골조와 대리석 파티션이 선 공주 해월 현장" data-points="아일랜드 하부장 골조|뒤편 대리석 무늬 파티션|창가와 마주한 주방 배치"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="시공 중 주방 전경" data-img="img/work/gongju-m04-kitchen.jpg" data-space="kitchen" data-project="gongju_haewol" data-alt="아일랜드와 대리석 파티션, 거실이 함께 보이는 공주 해월 현장 시공 중 주방" data-points="주방과 거실이 이어지는 개방형 구조|아일랜드 골조와 대리석 파티션|천장 대들보가 드러난 시공 중 상태"></span>
+      <span data-cut data-stage="during" data-cat="파티션" data-title="주방 파티션 타일 시공" data-img="img/work/gongju-m05-partition-tile.jpg" data-space="kitchen,partition" data-project="gongju_haewol" data-alt="대리석 무늬 타일을 올린 공주 해월 현장 주방 파티션" data-points="파티션에 올린 대리석 무늬 타일|타일 이음과 모서리 마감|뒤편 창가와 주방 동선"></span>
+      <span data-cut data-stage="during" data-cat="천장" data-title="천장 간접조명 점검" data-img="img/work/gongju-m06-ceiling-light.jpg" data-space="ceiling,lighting" data-project="gongju_haewol" data-alt="목조 대들보와 천장 간접조명을 점검 중인 공주 해월 현장 거실" data-points="우드 톤 대들보와 천장 마감|간접조명을 켜고 밝기 점검|천장 실링팬 설치"></span>
+      <span data-cut data-stage="during" data-cat="천장" data-title="천장 대들보 설치" data-img="img/work/gongju-m07-beam.jpg" data-space="ceiling,living" data-project="gongju_haewol" data-alt="목조 대들보를 설치한 공주 해월 현장 거실 천장" data-points="거실 천장에 걸친 목조 대들보|대들보 사이 목공 프레임|창호 주변 마감 상태"></span>
+      <span data-cut data-stage="during" data-cat="천장" data-title="천장 목공 프레임" data-img="img/work/gongju-m08-frame.jpg" data-space="ceiling" data-project="gongju_haewol" data-alt="목공 프레임만 남은 공주 해월 현장 거실 천장" data-points="대들보 사이 목공 프레임|천장 마감 전 구조 기록|창가 채광을 받는 천장"></span>
+      <span data-cut data-stage="during" data-cat="파티션" data-title="파티션 목공 완료" data-img="img/work/gongju-m09-partition-frame.jpg" data-space="partition,kitchen" data-project="gongju_haewol" data-alt="파티션 목공을 마친 공주 해월 현장 주방" data-points="벽면과 이어지는 파티션 골조 마감|콘센트와 스위치 위치|아일랜드와 마주한 파티션"></span>
+      <span data-cut data-stage="during" data-cat="파티션" data-title="파티션 타일 완료" data-img="img/work/gongju-m10-partition-tile-done.jpg" data-space="partition,kitchen" data-project="gongju_haewol" data-alt="파티션 타일을 마친 공주 해월 현장 주방" data-points="파티션 타일 마감 완료|주방 창가와 상부장 자리|아일랜드 자리와 동선"></span>
+      <span data-cut data-stage="during" data-cat="화장실" data-title="화장실 도기 설치" data-img="img/work/gongju-m11-bath-fixtures.jpg" data-space="bath" data-project="gongju_haewol" data-alt="벽걸이 세면대와 양변기를 설치한 공주 해월 현장 화장실" data-points="벽걸이 세면대와 양변기 설치|베이지 타일 벽면|창가와 조명 위치"></span>
+      <span data-cut data-stage="during" data-cat="화장실" data-title="화장실 방수 완료" data-img="img/work/gongju-m12-bath-waterproof.jpg" data-space="bath" data-project="gongju_haewol" data-alt="파란 방수층을 올린 공주 해월 현장 화장실" data-points="바닥과 벽면에 올린 방수층|샤워실과 배수 위치|타일 시공 전 방수 검사"></span>
+      <span data-cut data-stage="during" data-cat="화장실" data-title="화장실 세면대 설치" data-img="img/work/gongju-m13-bath-basin.jpg" data-space="bath" data-project="gongju_haewol" data-alt="벽걸이 세면대와 거울장을 설치한 공주 해월 현장 화장실" data-points="벽걸이 세면대와 수전 설치|거울장과 간접조명|샤워기와 타일 마감"></span>
+      <span data-cut data-stage="after" data-cat="거실" data-title="거실 대들보 천장" data-img="img/work/gongju-a01-living-beam.jpg" data-space="living,ceiling" data-project="gongju_haewol" data-alt="우드 톤 대들보와 실링팬이 있는 공주 해월 현장 거실 천장" data-points="목조 대들보와 화이트 천장 마감|천장 간접조명과 실링팬|다운라이트 줄맞춤"></span>
+      <span data-cut data-stage="after" data-cat="거실" data-title="거실 전경" data-img="img/work/gongju-a02-living.jpg" data-space="living" data-project="gongju_haewol" data-alt="대들보 천장 아래 파티션과 식탁이 있는 공주 해월 현장 거실" data-points="대들보 천장 아래 넓은 거실|대리석 무늬 파티션과 식탁|우드 바닥과 밝은 벽면"></span>
+      <span data-cut data-stage="after" data-cat="다이닝" data-title="다이닝 전경" data-img="img/work/gongju-a03-dining.jpg" data-space="dining" data-project="gongju_haewol" data-alt="창가 식탁과 실링팬이 있는 공주 해월 현장 다이닝" data-points="창가 쪽 식탁과 우드 의자|주방과 이어지는 개방형 다이닝|천장 실링팬과 펜던트 조명"></span>
+      <span data-cut data-stage="after" data-cat="보일러실" data-title="보일러실 전경" data-img="img/work/gongju-a04-boiler.jpg" data-space="boiler" data-project="gongju_haewol" data-alt="벽걸이 보일러와 분배기를 수납장 안에 정리한 공주 해월 현장 보일러실" data-points="창가에 설치한 벽걸이 보일러|하부 수납장 안으로 정리한 분배기|문을 달아 감춘 보일러실"></span>
+      <span data-cut data-stage="after" data-cat="복도" data-title="복도 동쪽" data-img="img/work/gongju-a05-hall-east.jpg" data-space="hall" data-project="gongju_haewol" data-alt="우드 바닥과 간접조명이 이어지는 공주 해월 현장 복도" data-points="천장 간접조명을 따라 이어지는 복도|대들보가 보이는 거실 방향|우드 바닥과 화이트 벽면"></span>
+      <span data-cut data-stage="after" data-cat="복도" data-title="복도 서쪽" data-img="img/work/gongju-a06-hall-west.jpg" data-space="hall" data-project="gongju_haewol" data-alt="긴 복도 끝 중문이 보이는 공주 해월 현장" data-points="간접조명이 떨어지는 긴 복도|끝에 놓인 중문과 창가|다운라이트와 화이트 벽면"></span>
+      <span data-cut data-stage="after" data-cat="복도" data-title="복도에서 본 주방" data-img="img/work/gongju-a07-hall-to-kitchen.jpg" data-space="hall,kitchen" data-project="gongju_haewol" data-alt="복도 끝으로 주방과 파티션이 보이는 공주 해월 현장" data-points="복도에서 주방으로 이어지는 시선|식탁과 주방 파티션|대들보와 천장 간접조명"></span>
+      <span data-cut data-stage="after" data-cat="신발장" data-title="신발장 복도" data-img="img/work/gongju-a08-shoecab-hall.jpg" data-space="entryshoe,hall" data-project="gongju_haewol" data-alt="복도 한쪽 벽면을 채운 화이트 신발장이 있는 공주 해월 현장" data-points="벽면을 가득 채운 화이트 신발장|중간 오픈 선반과 간접조명|우드 바닥과 이어지는 복도"></span>
+      <span data-cut data-stage="after" data-cat="신발장" data-title="신발장 전경" data-img="img/work/gongju-a09-shoecab.jpg" data-space="entryshoe" data-project="gongju_haewol" data-alt="간접조명이 켜진 화이트 신발장이 복도를 따라 이어지는 공주 해월 현장" data-points="천장까지 이어지는 화이트 신발장|중간 오픈 선반의 간접조명|바닥선을 따라 놓인 조명"></span>
+      <span data-cut data-stage="after" data-cat="신발장" data-title="신발장 중문 옆" data-img="img/work/gongju-a10-shoecab-door.jpg" data-space="entryshoe" data-project="gongju_haewol" data-alt="신발장 옆으로 중문이 이어지는 공주 해월 현장 현관" data-points="신발장과 중문이 만나는 모서리|오픈 선반과 하부 조명|현관으로 이어지는 동선"></span>
+      <span data-cut data-stage="after" data-cat="야간" data-title="야간 거실창 1" data-img="img/work/gongju-a11-night-window-1.jpg" data-space="living,lighting" data-project="gongju_haewol" data-alt="야간에 거실 창에 비친 간접조명과 대들보가 보이는 공주 해월 현장" data-points="밤에 거실 창에 비친 실내 풍경|천장 간접조명과 대들보 반사|블랙 창틀과 창호 마감"></span>
+      <span data-cut data-stage="after" data-cat="야간" data-title="야간 거실창 2" data-img="img/work/gongju-a12-night-window-2.jpg" data-space="living,lighting" data-project="gongju_haewol" data-alt="밤에 본 공주 해월 현장 거실 창가의 간접조명" data-points="거실 창가에서 본 야간 전경|우드 바닥에 비친 조명|파티션과 대들보가 보이는 창"></span>
+      <span data-cut data-stage="after" data-cat="야간" data-title="야간 현관" data-img="img/work/gongju-a13-night-entry.jpg" data-space="entry,lighting" data-project="gongju_haewol" data-alt="야간에 은은한 조명이 켜진 공주 해월 현장 현관" data-points="현관과 복도의 다운라이트|신발장 하부 조명과 대비|우드 바닥이 이어지는 야간 현관"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 동쪽 전경" data-img="img/work/gongju-a14-kitchen-east.jpg" data-space="kitchen" data-project="gongju_haewol" data-alt="창가 싱크대와 대리석 파티션이 보이는 공주 해월 현장 주방" data-points="창가 아래 싱크대와 수전|대리석 무늬 파티션|대들보 천장과 주방 수납"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 북쪽" data-img="img/work/gongju-a15-kitchen-north.jpg" data-space="kitchen" data-project="gongju_haewol" data-alt="아일랜드와 창가 통창이 있는 공주 해월 현장 주방" data-points="아일랜드와 맞은편 창가 통창|싱크대와 수납 라인|창가 앞 매트가 놓인 자리"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 수전 디테일" data-img="img/work/gongju-a16-faucet.jpg" data-space="kitchen" data-project="gongju_haewol" data-alt="스테인리스 싱크볼과 수전을 가까이에서 담은 공주 해월 현장 주방" data-points="스테인리스 싱크볼과 수전|싱크볼 위 건조대|창가와 맞닿은 상판"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 전경 1" data-img="img/work/gongju-a17-kitchen-1.jpg" data-space="kitchen" data-project="gongju_haewol" data-alt="아일랜드와 대리석 파티션, 화이트 주방 수납이 한눈에 들어오는 공주 해월 현장 주방" data-points="아일랜드와 대리석 무늬 파티션|상부장과 화이트 서랍 수납|대들보 천장과 펜던트 조명"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 창가" data-img="img/work/gongju-a18-kitchen-window.jpg" data-space="kitchen" data-project="gongju_haewol" data-alt="창가 가로 창과 싱크대, 다이닝 테이블이 이어지는 공주 해월 현장 주방" data-points="가로로 긴 창과 창가 싱크대|우드 테이블과 이어지는 조리대|대들보 천장과 실링팬"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 후드" data-img="img/work/gongju-a19-hood.jpg" data-space="kitchen,hood" data-project="gongju_haewol" data-alt="상부장과 일체형으로 마감한 후드와 빌트인 쿡탑이 있는 공주 해월 현장 주방" data-points="상부장과 일체형으로 마감한 후드|빌트인 인덕션과 조리대|매끈한 벽면 패널"></span>
+      <span data-cut data-stage="after" data-cat="주방장식장" data-title="주방장식장 손잡이" data-img="img/work/gongju-a20-vitrine-handle.jpg" data-space="vitrine" data-project="gongju_haewol" data-alt="주방장식장 상부 오픈 선반과 손잡이를 가까이에서 담은 공주 해월 현장" data-points="상부 오픈 선반과 간접조명|상하부장 사이 손잡이 라인|대리석 무늬 타일 벽면"></span>
+      <span data-cut data-stage="after" data-cat="주방장식장" data-title="주방장식장 전경" data-img="img/work/gongju-a21-vitrine.jpg" data-space="vitrine,kitchen" data-project="gongju_haewol" data-alt="대리석 무늬 타일 벽면과 화이트 수납으로 마감한 공주 해월 현장 주방장식장" data-points="벽면을 가득 채운 주방장식장 수납|대리석 무늬 타일 마감|마주 보는 주방과 다이닝"></span>
+      <span data-cut data-stage="after" data-cat="주방장식장" data-title="주방장식장 조명·콘센트" data-img="img/work/gongju-a22-vitrine-light.jpg" data-space="vitrine" data-project="gongju_haewol" data-alt="주방장식장 내부 간접조명과 콘센트를 담은 공주 해월 현장" data-points="상부 선반 안쪽 간접조명|콘센트를 숨긴 마감|대리석 무늬 타일 면"></span>
+      <span data-cut data-stage="after" data-cat="중문" data-title="중문 거울 도어" data-img="img/work/gongju-a23-mirror-door.jpg" data-space="door,entry" data-project="gongju_haewol" data-alt="거울 도어를 단 화이트 프레임 3짝 중문이 보이는 공주 해월 현장 현관" data-points="화이트 프레임의 3짝 중문|가운데 거울 도어와 양옆 패널 도어|현관과 복도를 나누는 중문"></span>
+      <span data-cut data-stage="after" data-cat="중문" data-title="중문 전경" data-img="img/work/gongju-a24-door.jpg" data-space="door,entry" data-project="gongju_haewol" data-alt="3짝 중문 너머로 복도와 창가가 보이는 공주 해월 현장" data-points="유리 패널이 들어간 3짝 중문|중문 너머 복도와 창가|현관 신발장과 이어지는 동선"></span>
+      <span data-cut data-stage="after" data-cat="화장실" data-title="화장실 샤워부스" data-img="img/work/gongju-a25-shower.jpg" data-space="bath,shower" data-project="gongju_haewol" data-alt="프레임 없는 유리 샤워부스와 타일 벽면이 있는 공주 해월 현장 화장실" data-points="민트빛 유리 샤워부스|벽면 타일과 샤워기|천장 다운라이트 마감"></span>
+      <span data-cut data-stage="after" data-cat="화장실" data-title="화장실 세면대" data-img="img/work/gongju-a26-basin.jpg" data-space="bath" data-project="gongju_haewol" data-alt="벽걸이 세면대와 은은한 조명의 거울장이 있는 공주 해월 현장 화장실" data-points="벽걸이 세면대와 수전|거울장 하단 간접조명|베이지 타일과 양변기"></span>
+      <span data-cut data-stage="after" data-cat="화장실" data-title="화장실 입구" data-img="img/work/gongju-a27-bath-entry.jpg" data-space="bath" data-project="gongju_haewol" data-alt="창가와 거울장, 양변기가 보이는 공주 해월 현장 화장실 입구" data-points="창가 채광이 드는 화장실|거울장과 간접조명|벽걸이 양변기와 비데 콘센트"></span>
+      <span data-cut data-stage="after" data-cat="화장실" data-title="화장실 창가" data-img="img/work/gongju-a28-bath-window.jpg" data-space="bath" data-project="gongju_haewol" data-alt="창가 쪽에서 본 양변기와 거울장을 담은 공주 해월 현장 화장실" data-points="창가와 거울장이 마주하는 구도|벽걸이 양변기와 수전|타월 바와 은은한 조명"></span>
+      <span data-vid="img/work/film-gongju-beam-during.mp4" data-poster="img/work/film-gongju-beam-during.jpg" data-title="대들보 시공 중" data-cat="천장" data-alt="공주 해월 현장 거실 대들보·창호 프레임 시공 중 영상" data-points="시공 중 거실 대들보와 창호 프레임|목조 대들보를 올리는 6.9초 현장 영상|천장 목공 프레임 설치 과정" data-vw="720" data-vh="1280"></span>
+      <span data-vid="img/work/film-gongju-entry-woodwork.mp4" data-poster="img/work/film-gongju-entry-woodwork.jpg" data-title="현관 목공 시공 완료" data-cat="현관" data-alt="공주 해월 현장 현관 목공 시공 완료 영상" data-points="현관 목공 시공 완료 모습|4.9초 현장 영상|신발장과 벽면 목공 마감" data-vw="720" data-vh="1280"></span>
+      <span data-vid="img/work/film-gongju-entry-tile.mp4" data-poster="img/work/film-gongju-entry-tile.jpg" data-title="현관 타일 시공 완료" data-cat="현관" data-alt="공주 해월 현장 현관 타일 시공 완료 영상" data-points="현관 타일 시공 완료 과정|28.9초 현장 영상|바닥 타일과 줄눈 마감" data-vw="720" data-vh="1280"></span>
+      <span data-vid="img/work/film-gongju-after-tour.mp4" data-poster="img/work/film-gongju-after-tour.jpg" data-title="시공 후 전체 투어" data-cat="현장 투어" data-alt="공주 해월 현장 시공 후 전체 투어 영상 (4분 15초)" data-points="시공 후 집 전체를 둘러보는 4분 15초 영상|거실·주방·복도·화장실 투어|천장 대들보와 간접조명까지" data-vw="720" data-vh="1280"></span>
+    </div>
+
     <div class="proj" data-id="cheongdang" data-name="청당롯데캐슬" data-en="Cheongdang Lotte Castle"
-         data-no="SEOLDAM NO.18" data-sub="거실 유리장과 맞춤 수납"
+         data-no="SEOLDAM NO.20" data-sub="거실 유리장과 맞춤 수납"
          data-kind="주거" data-kind-label="주거 · 아파트" data-scope="거실·주방·안방·아기방 · 토탈"
          data-meta="청당롯데캐슬 · 2026" data-date="2026" data-cover="img/work/cheongdang-01-living-shelf.jpg" data-card="img/work/pjc-cheongdang.jpg"
          data-es="img/work/cheongdang-02-living-wide.jpg|img/work/cheongdang-04-kitchen-dining.jpg"
@@ -2578,7 +2744,7 @@
     </div>
 
     <div class="proj" data-id="mojong_hansung" data-name="모종 한성필하우스" data-en="Mojong Hansung Philhaus"
-         data-no="SEOLDAM NO.17" data-sub="주방 아일랜드와 보조주방"
+         data-no="SEOLDAM NO.19" data-sub="주방 아일랜드와 보조주방"
          data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·아일랜드·보조주방 · 주방 토탈"
          data-meta="모종 한성필하우스 · 2025. 12" data-date="2025. 12" data-cover="img/work/mojong_hansung-a01-kitchen-1.jpg" data-card="img/work/pjc-mojong_hansung.jpg"
          data-es="img/work/mojong_hansung-b01-sub-1.jpg|img/work/mojong_hansung-b02-sub-2.jpg"
@@ -2607,12 +2773,12 @@
       <span data-cut data-stage="after" data-cat="주방" data-title="시공 후 주방 전경 3" data-img="img/work/mojong_hansung-a03-kitchen-3.jpg" data-space="kitchen" data-project="mojong_hansung" data-alt="아일랜드와 화이트 수납장을 담은 모종 한성필하우스 주방" data-points="아일랜드 도어와 상판 라인|우드 패널 벽면과 문|주방 전체 수납 배치"></span>
       <span data-cut data-stage="after" data-cat="주방" data-title="시공 후 주방 전경 4" data-img="img/work/mojong_hansung-a04-kitchen-4.jpg" data-space="kitchen" data-project="mojong_hansung" data-alt="우드 패널 벽면과 양쪽 수납을 담은 모종 한성필하우스 주방" data-points="아일랜드 양옆으로 이어지는 수납|우드 패널 벽면 마감|주방 바닥과 천장"></span>
       <span data-cut data-stage="after" data-cat="주방" data-title="시공 후 주방 전경 5" data-img="img/work/mojong_hansung-a05-kitchen-5.jpg" data-space="kitchen" data-project="mojong_hansung" data-alt="창가 ㄷ자 수납을 정면에서 담은 모종 한성필하우스 주방" data-points="창가 아래 싱크대와 상부장|코너를 따라 이어지는 수납 라인|주방 마감 상태"></span>
-      <span data-vid="img/work/film-mojong-main-indirect.mp4" data-poster="img/work/film-mojong-main-indirect.jpg" data-title="메인주방 간접조명" data-cat="주방" data-alt="모종 한성필하우스 메인주방 상부장 아래 간접조명 영상" data-points="상부장 하단을 따라 이어지는 간접조명|싱크대와 창가 위로 번지는 빛|6.1초 현장 영상"></span>
-      <span data-vid="img/work/film-mojong-sub-indirect.mp4" data-poster="img/work/film-mojong-sub-indirect.jpg" data-title="보조주방 간접조명" data-cat="보조주방" data-alt="모종 한성필하우스 보조주방 상부장 아래 간접조명 영상" data-points="보조주방 상부장 하단에 켠 간접조명|상·하부장과 바닥 타일 시공 상태|9.0초 현장 영상"></span>
+      <span data-vid="img/work/film-mojong-main-indirect.mp4" data-poster="img/work/film-mojong-main-indirect.jpg" data-title="메인주방 간접조명" data-cat="주방" data-alt="모종 한성필하우스 메인주방 상부장 아래 간접조명 영상" data-points="상부장 하단을 따라 이어지는 간접조명|싱크대와 창가 위로 번지는 빛|6.1초 현장 영상" data-vw="1280" data-vh="720"></span>
+      <span data-vid="img/work/film-mojong-sub-indirect.mp4" data-poster="img/work/film-mojong-sub-indirect.jpg" data-title="보조주방 간접조명" data-cat="보조주방" data-alt="모종 한성필하우스 보조주방 상부장 아래 간접조명 영상" data-points="보조주방 상부장 하단에 켠 간접조명|상·하부장과 바닥 타일 시공 상태|9.0초 현장 영상" data-vw="720" data-vh="1280"></span>
     </div>
 
     <div class="proj" data-id="suwon" data-name="수원 인계 푸르지오" data-en="Suwon Ingye Prugio"
-         data-no="SEOLDAM NO.16" data-sub="주방 카운터와 냉장고장·세탁기 수납"
+         data-no="SEOLDAM NO.18" data-sub="주방 카운터와 냉장고장·세탁기 수납"
          data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·냉장고장·세탁기 수납·공용부 · 주방 토탈"
          data-meta="수원 인계 푸르지오 · 2025. 11" data-date="2025. 11" data-cover="img/work/suwon-a01-counter.jpg" data-card="img/work/pjc-suwon.jpg"
          data-es="img/work/suwon-a01-counter.jpg|img/work/suwon-a02-front-1.jpg"
@@ -2636,11 +2802,11 @@
       <span data-cut data-stage="after" data-cat="주방" data-title="좌측 수납장(열림)" data-img="img/work/suwon-a08-pantry-open.jpg" data-space="kitchen" data-project="suwon" data-alt="수원 인계 푸르지오 주방 냉장고장 좌측 팬트리 수납장을 연 모습" data-points="문을 열면 나오는 높은 팬트리 수납|칸마다 나뉜 서랍형 선반"></span>
       <span data-cut data-stage="after" data-cat="주방" data-title="좌측 수납장(닫힘)" data-img="img/work/suwon-a09-pantry-closed.jpg" data-space="kitchen" data-project="suwon" data-alt="수원 인계 푸르지오 주방 냉장고장 좌측 수납장" data-points="문을 닫으면 벽면과 한 면으로 보이는 키큰장|냉장고 옆 수납장과 이어지는 라인"></span>
       <span data-cut data-stage="after" data-cat="공용부" data-title="공용부 엘리베이터 보양" data-img="img/work/suwon-a10-common.jpg" data-space="common" data-project="suwon" data-alt="수원 인계 푸르지오 공용부 엘리베이터 보양 완료" data-points="공사 중 엘리베이터와 복도를 보양재로 보호|자재 반입 뒤 공용부 정리 상태"></span>
-      <span data-vid="img/work/film-suwon-kitchen.mp4" data-poster="img/work/film-suwon-kitchen.jpg" data-title="시공 중 주방" data-cat="주방" data-alt="수원 인계 푸르지오 시공 중 주방 영상" data-points="상판과 수납장에 보양 필름을 붙인 시공 중 주방|씽크볼·쿡탑 위치와 간접조명 확인|22.9초 현장 기록"></span>
+      <span data-vid="img/work/film-suwon-kitchen.mp4" data-poster="img/work/film-suwon-kitchen.jpg" data-title="시공 중 주방" data-cat="주방" data-alt="수원 인계 푸르지오 시공 중 주방 영상" data-points="상판과 수납장에 보양 필름을 붙인 시공 중 주방|씽크볼·쿡탑 위치와 간접조명 확인|22.9초 현장 기록" data-vw="720" data-vh="1280"></span>
     </div>
 
     <div class="proj" data-id="worldcup" data-name="대전 월드컵패밀리 49평" data-en="Daejeon World Cup Family 49"
-         data-no="SEOLDAM NO.15" data-sub="49평 주방·드레스룸·수납 토탈"
+         data-no="SEOLDAM NO.17" data-sub="49평 주방·드레스룸·수납 토탈"
          data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·복도·전실·현관·드레스룸·런드리룸 · 토탈"
          data-meta="대전 월드컵패밀리 49평 · 2025. 08" data-date="2025. 08" data-cover="img/work/worldcup-a01-kitchen.jpg" data-card="img/work/pjc-worldcup.jpg"
          data-es="img/work/worldcup-a01-kitchen.jpg|img/work/worldcup-a02-kitchen-top.jpg"
@@ -2674,13 +2840,13 @@
       <span data-cut data-stage="after" data-cat="드레스룸" data-title="드레스룸 안쪽장" data-img="img/work/worldcup-a10-dress-inside.jpg" data-space="dress" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 드레스룸 안쪽 오픈 선반장" data-points="안쪽 벽을 채운 화이트 오픈 선반|유리 선반과 도어로 정리한 수납장|바닥까지 붙여 만든 수납"></span>
       <span data-cut data-stage="after" data-cat="런드리룸" data-title="런드리룸 세탁·건조기 수납" data-img="img/work/worldcup-a11-laundry.jpg" data-space="laundry" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 런드리룸 세탁·건조기 수납" data-points="세탁기와 건조기를 세로로 쌓아 넣은 수납|옆면을 화이트 도어로 마감한 런드리룸"></span>
       <span data-cut data-stage="after" data-cat="런드리룸" data-title="런드리룸 세면대" data-img="img/work/worldcup-a12-laundry-sink.jpg" data-space="laundry" data-project="worldcup" data-alt="대전 월드컵패밀리 49평 런드리룸 세면대와 세탁기" data-points="빨래 전용 작은 세면대와 수전|세탁기 옆면과 배관을 정리한 런드리룸|창가 채광을 살린 배치"></span>
-      <span data-vid="img/work/film-worldcup-dress.mp4" data-poster="img/work/film-worldcup-dress.jpg" data-title="드레스룸 투어" data-cat="드레스룸" data-alt="대전 월드컵패밀리 49평 완공 드레스룸 투어 영상" data-points="옷을 걸어 정리한 드레스룸 안쪽과 아일랜드|5.5초 현장 투어"></span>
-      <span data-vid="img/work/film-worldcup-window.mp4" data-poster="img/work/film-worldcup-window.jpg" data-title="세라믹 반입 창문 실측" data-cat="주방" data-alt="대전 월드컵패밀리 49평 세라믹 상판 반입을 위한 창문 실측 영상" data-points="세라믹 상판이 창문으로 들어오는지 확인|2.4초 실측 기록"></span>
-      <span data-vid="img/work/film-worldcup-dressroom.mp4" data-poster="img/work/film-worldcup-dressroom.jpg" data-title="입구방 드레스룸 완공" data-cat="드레스룸" data-alt="대전 월드컵패밀리 49평 입구방 드레스룸 완공 영상" data-points="화이트 오픈 선반으로 마감한 입구방 드레스룸|3.8초 완공 기록"></span>
+      <span data-vid="img/work/film-worldcup-dress.mp4" data-poster="img/work/film-worldcup-dress.jpg" data-title="드레스룸 투어" data-cat="드레스룸" data-alt="대전 월드컵패밀리 49평 완공 드레스룸 투어 영상" data-points="옷을 걸어 정리한 드레스룸 안쪽과 아일랜드|5.5초 현장 투어" data-vw="720" data-vh="1280"></span>
+      <span data-vid="img/work/film-worldcup-window.mp4" data-poster="img/work/film-worldcup-window.jpg" data-title="세라믹 반입 창문 실측" data-cat="주방" data-alt="대전 월드컵패밀리 49평 세라믹 상판 반입을 위한 창문 실측 영상" data-points="세라믹 상판이 창문으로 들어오는지 확인|2.4초 실측 기록" data-vw="720" data-vh="1280"></span>
+      <span data-vid="img/work/film-worldcup-dressroom.mp4" data-poster="img/work/film-worldcup-dressroom.jpg" data-title="입구방 드레스룸 완공" data-cat="드레스룸" data-alt="대전 월드컵패밀리 49평 입구방 드레스룸 완공 영상" data-points="화이트 오픈 선반으로 마감한 입구방 드레스룸|3.8초 완공 기록" data-vw="720" data-vh="1280"></span>
     </div>
 
     <div class="proj" data-id="chaam_smilecity" data-name="차암동 e-편한세상 스마일시티" data-en="Chaam-dong e-Pyeonhansesang Smile City"
-         data-no="SEOLDAM NO.14" data-sub="원목 니치와 화이트 수납 주방"
+         data-no="SEOLDAM NO.16" data-sub="원목 니치와 화이트 수납 주방"
          data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·냉장고장·다이닝·식기세척기·후드 · 주방 토탈"
          data-meta="차암동 e-편한세상 스마일시티 · 2025. 07" data-date="2025. 07" data-cover="img/work/chaam-a01-kitchen-2.jpg" data-card="img/work/pjc-chaam_smilecity.jpg"
          data-es="img/work/chaam-a01-kitchen-2.jpg|img/work/chaam-a02-kitchen-1.jpg"
@@ -2703,6 +2869,48 @@
       <span data-cut data-stage="after" data-cat="후드" data-title="후드 상부장" data-img="img/work/chaam-a08-hood-2.jpg" data-space="hood,kitchen" data-project="chaam_smilecity" data-alt="상부장 내부와 후드 덕트를 담은 차암동 e-편한세상 스마일시티 주방" data-points="열어 본 상부장 내부|후드 덕트와 배관|상부장 하단 간접조명"></span>
       <span data-cut data-stage="after" data-cat="식기세척기" data-title="식기세척기 전경" data-img="img/work/chaam-a09-dishwasher-1.jpg" data-space="dishwasher" data-project="chaam_smilecity" data-alt="코너 수납에 넣은 식기세척기와 상판을 담은 차암동 e-편한세상 스마일시티 주방" data-points="코너 수납에 넣은 식기세척기|도어와 한 면으로 맞춘 패널|상판과 이어지는 조리대"></span>
       <span data-cut data-stage="after" data-cat="식기세척기" data-title="식기세척기 도어 오픈" data-img="img/work/chaam-a10-dishwasher-2.jpg" data-space="dishwasher" data-project="chaam_smilecity" data-alt="도어를 연 식기세척기 내부를 담은 차암동 e-편한세상 스마일시티 주방" data-points="문을 연 식기세척기 내부|식기 바구니와 내부 마감|도어 패널과 손잡이"></span>
+    </div>
+
+    <div class="proj" data-id="baekseok_prugio_2025" data-name="백석 푸르지오 주방 교체" data-en="Baekseok Prugio Kitchen Renovation"
+         data-no="SEOLDAM NO.15" data-sub="아일랜드와 다이닝이 이어지는 화이트 주방"
+         data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·다이닝·냉장고장 · 주방 토탈"
+         data-meta="백석 푸르지오 주방 교체 · 2025. 06" data-date="2025. 06" data-cover="img/work/bp25-a08-kitchen-3.jpg" data-card="img/work/pjc-baekseok_prugio_2025.jpg"
+         data-es="img/work/bp25-a08-kitchen-3.jpg|img/work/bp25-a02-dining-1.jpg"
+         data-alt="식탁과 아일랜드, 화이트 수납 주방이 한눈에 들어오는 백석 푸르지오 주방"
+         data-summary="기존 주방을 철거하고 화이트 수납과 긴 아일랜드, 다이닝이 이어지는 주방으로 다시 지은 아파트 시공입니다. ㄱ자 주방에 인덕션·오븐·후드를 넣고 벽면은 냉장고장과 수납으로 채웠습니다. 아일랜드를 중심으로 식탁과 주방 동선을 자연스럽게 이었습니다.">
+      <span data-cut data-stage="before" data-cat="주방" data-title="시공 전 주방 전경" data-img="img/work/bp25-b01-kitchen-1.jpg" data-space="kitchen" data-project="baekseok_prugio_2025" data-alt="철거 전 바닥과 벽 타일이 드러난 백석 푸르지오 주방" data-points="기존 수납과 마감을 걷어 낸 주방|벽면 타일과 배관 위치가 드러난 상태|새 주방 동선을 잡기 전 기록"></span>
+      <span data-cut data-stage="before" data-cat="주방" data-title="시공 전 주방 측면" data-img="img/work/bp25-b02-kitchen-side.jpg" data-space="kitchen" data-project="baekseok_prugio_2025" data-alt="철거 후 상부 벽체와 설비 위치를 담은 백석 푸르지오 주방 측면" data-points="철거 후 드러난 상부 벽체|기존 후드와 배관 위치|창가와 주방 라인 상태"></span>
+      <span data-cut data-stage="after" data-cat="냉장고장" data-title="냉장고장 전경" data-img="img/work/bp25-a01-fridge.jpg" data-space="fridge" data-project="baekseok_prugio_2025" data-alt="화이트 수납장과 검정 글라스 냉장고를 나란히 앉힌 백석 푸르지오 냉장고장" data-points="화이트 키큰장 안에 맞춘 두 대의 냉장고|빌트인 전자레인지 선반과 서랍 수납|문틀과 같은 밝은 우드 톤"></span>
+      <span data-cut data-stage="after" data-cat="다이닝" data-title="다이닝 전경 1" data-img="img/work/bp25-a02-dining-1.jpg" data-space="dining" data-project="baekseok_prugio_2025" data-alt="벽면 수납과 아일랜드, 식탁이 이어지는 백석 푸르지오 다이닝" data-points="벽면을 따라 이어지는 화이트 수납|식탁과 마주 보는 아일랜드|우드 원목 식탁과 의자"></span>
+      <span data-cut data-stage="after" data-cat="다이닝" data-title="다이닝 테이블" data-img="img/work/bp25-a03-dining-table.jpg" data-space="dining" data-project="baekseok_prugio_2025" data-alt="우드 식탁과 의자, 벽면 수납을 담은 백석 푸르지오 다이닝" data-points="우드 원목 식탁과 등받이가 높은 의자|벽면 오픈 선반 수납|펜던트 조명 아래 놓인 식탁"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 싱크대·조리대" data-img="img/work/bp25-a04-sink.jpg" data-space="kitchen" data-project="baekseok_prugio_2025" data-alt="화이트 상부장과 회색 타일 벽면, 빌트인 오븐이 이어지는 백석 푸르지오 주방" data-points="화이트 상부장과 회색 타일 백스플래시|빌트인 오븐과 인덕션 쿡탑|긴 직선 조명 아래 이어지는 조리대"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="오븐·인덕션 라인" data-img="img/work/bp25-a05-oven.jpg" data-space="kitchen" data-project="baekseok_prugio_2025" data-alt="빌트인 오븐과 인덕션, 가운데 우드 도어가 보이는 백석 푸르지오 주방" data-points="빌트인 오븐과 인덕션 쿡탑|가운데 우드 도어와 이어지는 수납 라인|매립 조명과 우드 몰딩 천장"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 전경 1" data-img="img/work/bp25-a06-kitchen-1.jpg" data-space="kitchen" data-project="baekseok_prugio_2025" data-alt="아일랜드와 펜던트 조명, 화이트 주방이 보이는 백석 푸르지오 전경" data-points="아일랜드를 중심으로 펼쳐지는 주방|화이트 상부장과 회색 타일 벽|펜던트 조명과 다이닝 의자"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 전경 2" data-img="img/work/bp25-a07-kitchen-2.jpg" data-space="kitchen" data-project="baekseok_prugio_2025" data-alt="아일랜드 옆으로 주방 수납이 길게 이어지는 백석 푸르지오 전경" data-points="아일랜드 옆으로 이어지는 긴 수납|상부장 아래 간접조명|창가까지 이어지는 조리대"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 전경 3" data-img="img/work/bp25-a08-kitchen-3.jpg" data-space="kitchen" data-project="baekseok_prugio_2025" data-alt="식탁과 아일랜드, 화이트 주방이 한눈에 들어오는 백석 푸르지오 주방" data-points="식탁·아일랜드·주방이 한눈에 들어오는 전경|화이트 수납과 그레이 타일의 조화|펜던트 조명과 천장 간접조명"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 측면" data-img="img/work/bp25-a09-side.jpg" data-space="kitchen" data-project="baekseok_prugio_2025" data-alt="다이닝 쪽에서 바라본 백석 푸르지오 주방과 아일랜드" data-points="다이닝에서 바라본 주방 측면|아일랜드와 ㄱ자 조리대|원목 의자와 어우러진 화이트 수납"></span>
+    </div>
+
+    <div class="proj" data-id="life_apt" data-name="라이프 아파트" data-en="Life Apartment"
+         data-no="SEOLDAM NO.14" data-sub="화이트 수납 주방과 보조주방 입구"
+         data-kind="주거" data-kind-label="주거 · 아파트" data-scope="주방·보조주방 입구·신발장 · 주방 토탈"
+         data-meta="라이프 아파트 · 2025. 03" data-date="2025. 03" data-cover="img/work/life-a01-kitchen-front-1.jpg" data-card="img/work/pjc-life_apt.jpg"
+         data-es="img/work/life-a01-kitchen-front-1.jpg|img/work/life-a03-kitchen-side-1.jpg"
+         data-alt="화이트 상부장과 창가 싱크대, 쿡탑으로 마감한 라이프 아파트 주방"
+         data-summary="기존 주방을 화이트 수납으로 바꾸고 현관 신발장과 보조주방 입구 도어까지 정리한 아파트 시공입니다. ㄱ자로 이어지는 상·하부장과 창가 싱크대, 쿡탑을 한 줄로 맞추고 보조주방 입구에는 네이비 프레임 메쉬 도어를 달았습니다. 시공 중 보양 필름 상태부터 완공까지 과정을 담았습니다.">
+      <span data-cut data-stage="during" data-cat="주방" data-title="시공 중 주방 전면 1" data-img="img/work/life-m01-kitchen-front-1.jpg" data-space="kitchen" data-project="life_apt" data-alt="보양 필름을 붙인 수납과 창가 싱크대가 설치 중인 라이프 아파트 주방" data-points="보양 필름을 붙인 새 상·하부장 설치 중|창가 싱크대와 쿡탑 자리를 잡은 단계|ㄱ자 조리대 라인을 따라 이어지는 수납"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="시공 중 주방 전면 2" data-img="img/work/life-m02-kitchen-front-2.jpg" data-space="kitchen" data-project="life_apt" data-alt="창 아래 싱크대와 상부장 설치 상태를 정면에서 담은 라이프 아파트 주방" data-points="창 아래 싱크대와 수전 설치 중|상부장 아래 조명을 켠 상태 점검|보양 필름을 붙인 상·하부장 도어"></span>
+      <span data-cut data-stage="during" data-cat="주방" data-title="시공 중 주방 측면" data-img="img/work/life-m03-kitchen-side-1.jpg" data-space="kitchen" data-project="life_apt" data-alt="오픈 선반 수납과 창가 싱크대가 보이는 라이프 아파트 시공 중 주방 측면" data-points="좌측 오픈 선반과 서랍 설치 중|창가 싱크대와 수전|보양 필름을 붙인 도어 상태"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 정면" data-img="img/work/life-a01-kitchen-front-1.jpg" data-space="kitchen" data-project="life_apt" data-alt="화이트 상부장과 창가 싱크대, 쿡탑으로 마감한 라이프 아파트 주방 정면" data-points="벽면을 따라 ㄱ자로 이어지는 화이트 수납|창 아래 싱크대와 스테인리스 수전|쿡탑과 서랍장을 한 줄로 정리한 조리대"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 전면 2" data-img="img/work/life-a02-kitchen-front-2.jpg" data-space="kitchen" data-project="life_apt" data-alt="천장 직선 조명 아래 놓인 라이프 아파트 주방 전면" data-points="화이트 상부장으로 채운 주방 전면|좌측 수납과 이어지는 ㄱ자 조리대|밝은 대리석 패턴 바닥과 천장 조명"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 측면 1" data-img="img/work/life-a03-kitchen-side-1.jpg" data-space="kitchen" data-project="life_apt" data-alt="오픈 선반 수납과 창가 싱크대가 이어지는 라이프 아파트 주방 측면" data-points="좌측 오픈 선반과 서랍장|창가 싱크대와 상부장|밥솥을 올려 둔 조리대"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 측면 2" data-img="img/work/life-a04-kitchen-side-2.jpg" data-space="kitchen" data-project="life_apt" data-alt="조리대 위 밥솥과 창가 싱크대를 담은 라이프 아파트 주방 측면" data-points="오픈 선반과 화이트 수납이 이어지는 측면|창가 싱크대의 스테인리스 수전|쿡탑과 상부장 라인"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="주방 측면 3" data-img="img/work/life-a05-kitchen-side-3.jpg" data-space="kitchen" data-project="life_apt" data-alt="천장 직선 조명이 비치는 라이프 아파트 주방 측면" data-points="천장 직선 조명과 다운라이트|창가 쪽 상부장과 싱크대|좌측 오픈 선반 수납"></span>
+      <span data-cut data-stage="after" data-cat="주방" data-title="수전·싱크볼 디테일" data-img="img/work/life-a06-faucet.jpg" data-space="kitchen" data-project="life_apt" data-alt="스테인리스 싱크볼과 수전을 가까이에서 담은 라이프 아파트 주방" data-points="스테인리스 싱크볼과 고급 수전|창가 타일 벽면과 창틀|물방울이 맺힌 싱크볼 디테일"></span>
+      <span data-cut data-stage="after" data-cat="보조주방 입구" data-title="보조주방 입구 도어" data-img="img/work/life-a07-pantry-door.jpg" data-space="subkitchen" data-project="life_apt" data-alt="네이비 프레임 메쉬 도어와 서랍장으로 마감한 라이프 아파트 보조주방 입구" data-points="네이비 프레임의 메쉬 유리 도어|도어 옆 화이트 서랍 수납|보조주방 입구의 메탈 손잡이"></span>
+      <span data-cut data-stage="after" data-cat="보조주방 입구" data-title="보조주방 입구 손잡이" data-img="img/work/life-a08-pantry-handle.jpg" data-space="subkitchen" data-project="life_apt" data-alt="네이비 도어의 레버 손잡이를 가까이에서 담은 라이프 아파트 보조주방 입구" data-points="네이비 도어의 스테인리스 레버 손잡이|옆으로 이어지는 화이트 서랍 수납|도어와 벽 사이 황동 마감선"></span>
+      <span data-cut data-stage="after" data-cat="신발장" data-title="신발장 전경 1" data-img="img/work/life-a09-shoecab-1.jpg" data-space="entryshoe" data-project="life_apt" data-alt="화이트 키큰 신발장과 네이비 메쉬 중문으로 마감한 라이프 아파트 현관" data-points="현관 벽면을 채운 화이트 키큰 신발장|네이비 프레임 메쉬 슬라이딩 도어|검은 대리석 패턴 바닥과 현관 조명"></span>
+      <span data-cut data-stage="after" data-cat="신발장" data-title="신발장 전경 2" data-img="img/work/life-a10-shoecab-2.jpg" data-space="entryshoe" data-project="life_apt" data-alt="화이트 신발장 도어와 메쉬 중문이 마주 보이는 라이프 아파트 현관" data-points="손잡이 없는 화이트 신발장 도어|네이비 프레임 메쉬 중문|현관 바닥의 검은 대리석 타일"></span>
     </div>
 
     <div class="proj" data-id="habil" data-name="불당동일하이빌" data-en="Buldang-dong Ilhaiville"
@@ -2842,7 +3050,7 @@
 
     <div class="proj" data-id="b1023" data-name="불당동 원룸 건물" data-en="Buldang-dong Studio"
          data-no="SEOLDAM NO.08" data-sub="철거 전 실측 기록"
-         data-kind="주거" data-kind-label="주거 · 아파트" data-scope="실측·철거 전 기록 · 전 구간"
+         data-kind="주택" data-kind-label="주거 · 단독주택" data-scope="실측·철거 전 기록 · 전 구간"
          data-meta="불당동 원룸 건물 · 2024. 08" data-date="2024. 08" data-cover="img/work/b1023-01-living.jpg" data-card="img/work/pjc-b1023.jpg"
          data-es="img/work/b1023-01-living.jpg|img/work/b1023-04-kitchen.jpg"
          data-alt="철거 전 실측 단계에서 담은 불당동 원룸 건물 거실"
@@ -3100,7 +3308,7 @@
   <script type="application/json" id="hist-data">
 {
  "cheongdang": {
-  "no": "SEOLDAM NO.18",
+  "no": "SEOLDAM NO.20",
   "name": "청당롯데캐슬",
   "sub": "거실 유리장과 맞춤 수납",
   "scope": "거실·주방·안방·아기방 · 토탈",
@@ -3154,7 +3362,7 @@
   ]
  },
  "eumbong": {
-  "no": "SEOLDAM NO.19",
+  "no": "SEOLDAM NO.24",
   "name": "음봉포스코3차",
   "sub": "선 조명과 우드 아일랜드",
   "scope": "주방·수납·도어·욕실 · 토탈",
@@ -3222,7 +3430,7 @@
   ]
  },
  "chawon": {
-  "no": "SEOLDAM NO.20",
+  "no": "SEOLDAM NO.25",
   "name": "차원 CHAONE",
   "sub": "아치와 트래버틴, 핑크 톤 상가",
   "scope": "리셉션·상담·시술 · 에스테틱",
@@ -3700,6 +3908,8 @@
         poster: v.dataset.poster || '',
         video: v.dataset.vid || '',
         alt: v.dataset.alt || '',
+        w: parseInt(v.dataset.vw || '0', 10) || 0,
+        h: parseInt(v.dataset.vh || '0', 10) || 0,
         points: (v.dataset.points || '').split('|').filter(Boolean)
       };
     });
@@ -3756,6 +3966,7 @@
     setTimeout(function(){
       vFrame.innerHTML = '';
       vFrame.classList.toggle('is-video', !!it.video);
+      vFrame.style.aspectRatio = (it.video && it.w && it.h) ? (it.w + ' / ' + it.h) : '';
       if (it.video){
         var v = document.createElement('video');
         v.src = it.video;
@@ -4580,7 +4791,12 @@
       'dongwonvista-a02-view-1': '아일랜드를 가운데 두고 식탁을 이은 자리',
       'ygdongil-a01-kitchen-1': '스툴 두 개를 놓은 ㄷ자 카운터와 화이트 수납',
       'notae-a01-fridge-1': '검정 먹선으로 나눈 화이트 냉장고장',
-      'chaam-a02-kitchen-1': '원목 니치와 창가 싱크대가 이어지는 주방'
+      'chaam-a02-kitchen-1': '원목 니치와 창가 싱크대가 이어지는 주방',
+      'life-a03-kitchen-side-1': '창가 싱크대와 오픈 선반이 이어지는 주방',
+      'bp25-a02-dining-1': '아일랜드 너머로 식탁이 이어지는 다이닝',
+      'bp26-a12-vanity-wide': '거울과 오픈 선반을 한 벽에 모은 화장대',
+      'gongju-a02-living': '대리석 파티션과 대들보 천장이 만나는 거실',
+      'bd4f-a04-drawers': '창가 아래 길게 이어진 화이트 서랍장'
     };
 
     var items = [];
@@ -5354,7 +5570,8 @@
                    ['teapot', '티포트 수납'], ['washroom', '세탁실'], ['robot', '로봇청소기장'],
                    ['island', '아일랜드'], ['subkitchen', '보조주방'],
                    ['vanity', '화장대'], ['alpharoom', '알파룸팬트리'], ['entrypantry', '현관팬트리'],
-                   ['sinkrange', '싱크하부렌지장'], ['dishwasher', '식기세척기'], ['hood', '후드']];
+                   ['sinkrange', '싱크하부렌지장'], ['dishwasher', '식기세척기'], ['hood', '후드'],
+                   ['ceiling', '천장'], ['partition', '파티션'], ['boiler', '보일러실'], ['door', '중문']];
   /* r30: 시공 전·중·후 단계 — stage 데이터가 있는 현장만 탭이 생긴다.
      r32: 표시 순서는 시공 후 → 시공 중 → 시공 전 → 전체 (배열 자체는 시간순 그대로 둔다) */
   var PF_STAGES = [['before', '시공 전'], ['during', '시공 중'], ['after', '시공 후']];
@@ -5437,6 +5654,11 @@
         var vid = document.createElement('video');
         vid.controls = true; vid.muted = true; vid.loop = true; vid.playsInline = true;
         vid.preload = 'metadata';
+        /* r42: 영상마다 실제 가로/세로 비율로 카드 폭·비율을 맞춘다(가로 영상이 세로 프레임에 갇히지 않게) */
+        if (vd.w && vd.h){
+          vid.style.aspectRatio = vd.w + ' / ' + vd.h;
+          if (vd.w > vd.h) fig.className += ' is-land';
+        }
         vid.setAttribute('playsinline', '');
         vid.setAttribute('webkit-playsinline', '');
         vid.setAttribute('muted', '');
