@@ -4482,21 +4482,25 @@
     var SPEED = 36;                /* px/s — 등속으로 천천히 왼쪽으로 */
     var HOLD = 1200;               /* 손을 뗀 뒤 다시 흐르기까지 (ms) */
     var onScreen = false, dragging = false, hovering = false;
-    var holdUntil = 0, rafId = 0, lastTs = 0;
+    var holdUntil = 0, rafId = 0, lastTs = 0, pos = 0;
     function nowMs(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
     function hold(ms){ holdUntil = Math.max(holdUntil, nowMs() + ms); }
 
+    /* scrollLeft 는 브라우저가 픽셀 정수로 맞춰 버려서 프레임마다 한 칸씩 모으면
+       느린 화면에서 속도가 줄어든다. 소수 위치(pos)를 따로 누적해 그 값을 버린다. */
     function frame(ts){
       rafId = 0;
       if (!onScreen || document.hidden || reduce) return;
       if (typeof ts !== 'number') ts = nowMs();
-      if (!lastTs) lastTs = ts;
+      if (!lastTs){ lastTs = ts; pos = track.scrollLeft; }
       var dt = Math.min(120, ts - lastTs) / 1000;   /* 느린 기기에서도 속도가 줄지 않게 */
       lastTs = ts;
       if (!dragging && !hovering && ts >= holdUntil){
-        var x = track.scrollLeft + SPEED * dt;
-        while (x >= half) x -= half;
-        track.scrollLeft = x;
+        pos += SPEED * dt;
+        while (pos >= half) pos -= half;
+        track.scrollLeft = Math.round(pos);
+      } else {
+        pos = track.scrollLeft;      /* 손으로 넘긴 위치에서 다시 이어 흐른다 */
       }
       rafId = raf(frame);
     }
