@@ -1433,7 +1433,7 @@ html:not(.js) .fold-btn{display:none}
       'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js',
       'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js'
     ];
-    var loading = false, lastFocus = null;
+    var loading = false, lastFocus = null, embedded = false;
 
     function showErr(){ if (msgEl) msgEl.hidden = false; }
     function hideErr(){ if (msgEl) msgEl.hidden = true; }
@@ -1470,7 +1470,6 @@ html:not(.js) .fold-btn{display:none}
       modal.classList.remove('is-open');
       modal.hidden = true;
       d.body.classList.remove('addr-open');
-      layer.innerHTML = '';
       focusNoScroll(lastFocus && lastFocus.focus ? lastFocus : btn);
     }
 
@@ -1492,6 +1491,7 @@ html:not(.js) .fold-btn{display:none}
       if (!(w.daum && w.daum.Postcode)) { showErr(); return false; }
       hideErr();
       openModal();
+      if (embedded) return true;
       try {
         new w.daum.Postcode({
           maxSuggestItems: 5,
@@ -1502,8 +1502,11 @@ html:not(.js) .fold-btn{display:none}
             focusNoScroll(detailEl);
           }
         }).embed(layer);
+        embedded = true;
+        focusNoScroll(closeBtn);
         guardFocus();
       } catch (err) {
+        layer.innerHTML = '';
         closeModal();
         showErr();
         return false;
