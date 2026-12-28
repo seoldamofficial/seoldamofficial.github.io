@@ -1292,6 +1292,70 @@
   .cf-sv .sv-fs-total{margin:9px 0 0;font-size:11.3px;color:var(--taupe);line-height:1.6}
   .cf-sv .sv-fs-total.sv-over{color:#8A3B22}
 
+  /* r45: 평면도 공정 핀 마커 (선택) — 평면도에 방·공정을 찍어 합성 PNG + 핀 목록으로 전송 */
+  .cf-sv .sv-fp{margin-top:12px}
+  .cf-sv .sv-fp .sv-h-sub{font-weight:400;font-size:.68em;color:var(--taupe);letter-spacing:.02em}
+  .cf-sv .fp-lead{margin:12px 0 0;font-size:12px;line-height:1.7;color:var(--ink-soft)}
+  .cf-sv .fp-err{margin:8px 0 0;font-size:11.6px;line-height:1.6;color:#8A3B22}
+  .cf-sv .fp-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;margin:0}
+  .cf-sv .fp-upload{margin-top:11px}
+  .cf-sv .fp-drop{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:76px;margin:0;padding:14px 16px;border:1px dashed var(--hair-strong);border-radius:3px;background:rgba(255,255,255,.4);cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+  .cf-sv .fp-drop:hover{border-color:var(--bronze);background:rgba(255,255,255,.66)}
+  .cf-sv .fp-file:focus-visible + .fp-drop{outline:2px solid var(--bronze);outline-offset:2px}
+  .cf-sv .fp-drop svg{width:26px;height:26px;flex:0 0 auto;color:var(--taupe)}
+  .cf-sv .fp-drop b{display:block;font-size:13px;font-weight:600;line-height:1.45;letter-spacing:.01em;color:var(--ink)}
+  .cf-sv .fp-drop small{display:block;margin-top:2px;font-size:11px;line-height:1.5;color:var(--stone)}
+  .cf-sv .fp-work{margin-top:12px}
+  .cf-sv .fp-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .cf-sv .fp-meta{font-size:11px;letter-spacing:.02em;color:var(--taupe);line-height:1.5}
+  .cf-sv .fp-bar-btns{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .cf-sv .fp-mini{display:inline-flex;align-items:center;padding:5px 10px 4px;border:1px solid var(--hair-strong);border-radius:999px;font-size:11px;line-height:1.4;letter-spacing:.02em;color:var(--ink-soft);background:rgba(255,255,255,.5);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+  .cf-sv .fp-mini:hover{border-color:var(--ink);color:var(--ink);background:#FFFDF9}
+  .cf-sv .fp-mini.fp-del:hover{color:#8A3B22;border-color:#C9A28E}
+  .cf-sv .fp-steps{margin-top:12px;display:flex;flex-direction:column;gap:11px}
+  .cf-sv .fp-step-l{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink);line-height:1.5}
+  .cf-sv .fp-step-l b{display:inline-grid;place-items:center;width:17px;height:17px;margin-right:5px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--num);font-size:10.5px;font-weight:600;line-height:1;vertical-align:1px}
+  .cf-sv .fp-step-l em{font-style:normal;font-weight:400;font-size:11px;color:var(--stone);letter-spacing:.02em;margin-left:4px}
+  .cf-sv .fp-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .cf-sv .fp-chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px 5px;border:1px solid var(--hair-strong);border-radius:999px;background:rgba(255,255,255,.44);font-size:12.2px;line-height:1.45;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+  .cf-sv .fp-chip:hover{border-color:var(--ink)}
+  .cf-sv .fp-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:0 8px 18px -12px rgba(59,53,48,.7)}
+  .cf-sv .fp-chip:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+  .cf-sv .fp-chip i{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--c,var(--taupe));box-shadow:0 0 0 1.5px rgba(255,253,249,.9)}
+  .cf-sv .fp-chip.fp-trade[aria-pressed="true"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#FFFDF9}
+  .cf-sv .fp-chip.fp-trade[aria-pressed="true"] i{background:#FFFDF9;box-shadow:none}
+  .cf-sv .fp-memo{width:100%;font:inherit;font-size:13px;color:var(--ink);background:rgba(255,255,255,.6);border:1px solid var(--hair-strong);border-radius:2px;padding:9px 11px;line-height:1.55;appearance:none;-webkit-appearance:none}
+  .cf-sv .fp-memo::placeholder{color:#A5998A;font-size:12px}
+  .cf-sv .fp-memo:hover{border-color:var(--taupe)}
+  .cf-sv .fp-memo:focus{outline:none;border-color:var(--ink);background:#FFFDF9;box-shadow:0 0 0 3px rgba(198,169,132,.24)}
+  .cf-sv .fp-stage-wrap{margin-top:13px}
+  .cf-sv .fp-stage{position:relative;border:1px solid var(--hair-strong);border-radius:3px;background:#FFFDF9;overflow:hidden}
+  .cf-sv .fp-stage canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  .cf-sv .fp-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);margin:0;max-width:calc(100% - 20px);padding:6px 12px 5px;border-radius:999px;background:rgba(38,34,30,.8);color:#F6F2EA;font-size:11px;line-height:1.45;letter-spacing:.02em;text-align:center;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+  .cf-sv .fp-stage.fp-has-pins .fp-hint{opacity:0}
+  .cf-sv .fp-pinbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:7px}
+  .cf-sv .fp-count{font-size:11.5px;color:var(--ink-soft);letter-spacing:.02em;line-height:1.5}
+  .cf-sv .fp-count b{font-family:var(--num);font-weight:600;font-size:14px;color:var(--ink);margin:0 1px}
+  .cf-sv .fp-pinbar-btns{display:flex;align-items:center;gap:2px}
+  .cf-sv .fp-pinbar-btns button[disabled]{opacity:.38;cursor:default;border-bottom-color:transparent}
+  .cf-sv .fp-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .cf-sv .fp-item{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border:1px solid var(--hair);border-left:3px solid var(--c,var(--taupe));border-radius:2px;background:rgba(255,255,255,.52);font-size:12px;line-height:1.55;color:var(--ink)}
+  .cf-sv .fp-no{flex:0 0 auto;display:inline-grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--c,var(--taupe));color:#FFFDF9;font-family:var(--num);font-weight:600;font-size:11.5px;line-height:1}
+  .cf-sv .fp-tx{min-width:0;flex:1 1 auto;word-break:keep-all;overflow-wrap:anywhere}
+  .cf-sv .fp-tx b{font-weight:600}
+  .cf-sv .fp-tx .fp-sep{color:var(--stone);margin:0 2px}
+  .cf-sv .fp-tx .fp-mm{display:block;margin-top:1px;color:var(--ink-soft);font-size:11.4px;line-height:1.55}
+  .cf-sv .fp-item-x{flex:0 0 auto;padding:3px 8px 2px;border:1px solid var(--hair-strong);border-radius:999px;font-size:10.5px;line-height:1.4;color:var(--taupe);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+  .cf-sv .fp-item-x:hover{color:#8A3B22;border-color:#C9A28E;background:#FFFDF9}
+  .cf-sv .fp-empty-list{margin:8px 0 0;font-size:11.5px;line-height:1.6;color:var(--stone)}
+  @media (max-width:640px){
+    .cf-sv .fp-chip{min-height:36px;padding:7px 13px 6px;font-size:12.4px}
+    .cf-sv .fp-memo{font-size:16px}
+    .cf-sv .fp-memo::placeholder{font-size:13px}
+    .cf-sv .fp-hint{white-space:normal;width:max-content}
+    .cf-sv .fp-item{font-size:12.6px;padding:9px 10px}
+  }
+
   /* 하단 액션 바 — 설문이 길어져도 문의 보내기가 항상 손닿게.
      sheet 의 아래쪽 여백(24px + 안전영역)까지 덮어 그 아래로 내용이 비쳐 보이지 않게 한다. */
   .cf-actions{position:sticky;bottom:calc(-1 * (24px + env(safe-area-inset-bottom,0px)));z-index:4;margin:0 calc(-1 * clamp(16px,3vw,26px));padding:11px clamp(16px,3vw,26px) calc(13px + 24px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--hair);box-shadow:0 -12px 20px -16px rgba(59,53,48,.28)}
@@ -3839,6 +3903,76 @@
         </div>
       </div>
 
+      <!-- r45: 평면도 공정 핀 마커 (선택) — 평면도에 방·공정을 찍어 보내면 합성 PNG + 핀 목록이 함께 접수된다 -->
+      <section class="sv-card sv-fp" id="sv-fp" aria-labelledby="sv-h-fp">
+        <header class="sv-card-h">
+          <span class="sv-cnum" aria-hidden="true">00</span>
+          <div>
+            <p class="sv-cen">Floor Plan Pin</p>
+            <h3 class="sv-h" id="sv-h-fp">평면도 위치 표시 <span class="sv-h-sub">(선택)</span></h3>
+          </div>
+        </header>
+        <p class="fp-lead">평면도가 없으셔도 괜찮아요 — 건너뛰시면 주소·타입 기준으로 설담이 도면을 찾아드립니다.</p>
+
+        <div class="fp-upload" id="fp-empty">
+          <input id="sv-fp-src" class="fp-file" type="file" accept="image/*" data-fp-src disabled>
+          <label class="fp-drop" for="sv-fp-src">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h7V4"/><path d="M10 10h5v5h-5z"/><path d="M15 15h6"/></svg>
+            <span><b>평면도 사진 · 캔본 올리기</b><small>JPG · PNG · WEBP · 도면 캡처도 OK (긴 변 1600px로 자동 축소)</small></span>
+          </label>
+          <p class="fp-err" id="fp-err" role="alert" hidden></p>
+        </div>
+
+        <div class="fp-work" id="fp-work" hidden>
+          <div class="fp-bar">
+            <span class="fp-meta" id="fp-meta">평면도</span>
+            <div class="fp-bar-btns">
+              <label class="fp-mini" for="sv-fp-src">다른 평면도 올리기</label>
+              <button type="button" class="fp-mini fp-del" id="fp-clear-img">평면도 지우기</button>
+            </div>
+          </div>
+          <div class="fp-steps">
+            <div class="fp-step">
+              <p class="fp-step-l"><b>1</b> 공간(방) 선택 <em>하나만</em></p>
+              <div class="fp-chips" id="fp-rooms" role="group" aria-label="공간(방) 선택"></div>
+            </div>
+            <div class="fp-step">
+              <p class="fp-step-l"><b>2</b> 공정 선택 <em>색상으로 표시돼요</em></p>
+              <div class="fp-chips" id="fp-trades" role="group" aria-label="공정 선택"></div>
+            </div>
+            <div class="fp-step">
+              <p class="fp-step-l"><b>3</b> 세부 옵션 <em>선택</em></p>
+              <div class="fp-chips" id="fp-details" role="group" aria-label="세부 옵션 선택"></div>
+            </div>
+            <div class="fp-step">
+              <p class="fp-step-l"><label for="fp-memo"><b>4</b> 간단한 메모 <em>선택</em></label></p>
+              <input type="text" class="fp-memo" id="fp-memo" maxlength="80" placeholder='예) "여기 소파 위만 따뜻한 3000K 라인조명으로"' autocomplete="off" disabled>
+            </div>
+          </div>
+          <div class="fp-stage-wrap">
+            <div class="fp-stage" id="fp-stage">
+              <canvas id="fp-canvas" aria-label="평면도 — 원하는 위치를 톡 누르면 핀이 찍힙니다"></canvas>
+              <p class="fp-hint" id="fp-hint">평면도 위 원하는 위치를 톡 누르면 핀이 찍힙니다</p>
+            </div>
+            <div class="fp-pinbar">
+              <span class="fp-count" id="fp-count" aria-live="polite">찍은 핀 <b>0</b>곳</span>
+              <div class="fp-pinbar-btns">
+                <button type="button" class="sv-tool" id="fp-undo" disabled>되돌리기</button>
+                <span class="sv-tsep" aria-hidden="true"></span>
+                <button type="button" class="sv-tool" id="fp-reset" disabled>전체 지우기</button>
+              </div>
+            </div>
+            <ol class="fp-list" id="fp-list" aria-live="polite"></ol>
+            <p class="fp-empty-list" id="fp-list-empty">아직 찍은 핀이 없어요. 1·2·3번을 고르고 평면도를 톡 눌러 보세요.</p>
+          </div>
+        </div>
+
+        <!-- 전송용 숨은 필드 — 평면도와 핀이 있을 때만 활성화된다 (간편 문의에는 섞이지 않음) -->
+        <input type="hidden" name="평면도_핀_요약" id="sv-fp-summary" disabled>
+        <input type="hidden" name="평면도_핀_JSON" id="sv-fp-json" disabled>
+        <input type="file" name="attachment_floorplan" id="sv-fp-file" accept="image/png" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none" disabled>
+      </section>
+
       <div class="sv-tgrid" id="sv-trade-chips">
 <label class="sv-tchip" data-trade="electric">
                 <input type="checkbox" name="선택 공정" value="전기 · 조명" data-trade="electric" disabled>
@@ -5337,6 +5471,7 @@
     var wantSurvey = false;
     var svTrades = {}, svKeys = [];
     var SV_MAX_TOTAL = 10 * 1024 * 1024, svPruned = [];
+    var svFpSyncDisabled = null, svFpSummaryGetter = null;
 
     function cv(id){ var n = el(id); return n ? n.value.trim() : ''; }
     function svAll(sel, root){ return Array.prototype.slice.call((root || svRoot).querySelectorAll(sel)); }
@@ -5353,6 +5488,7 @@
         var acc = inp.closest ? inp.closest('.sv-acc') : null;
         inp.disabled = acc ? !acc.classList.contains('is-open') : false;
       });
+      if (svFpSyncDisabled) svFpSyncDisabled();
     }
     function svCount(){
       var n = 0;
@@ -5448,19 +5584,25 @@
         return (b / 1048576).toFixed(1) + ' MB';
       }
       function svFileInputs(){ return svAll('.sv-fs input[type=file]'); }
+      function svFpFileInput(){ return svRoot.querySelector('input[name="attachment_floorplan"]'); }
       function svTotalSize(){
         var t = 0;
         svFileInputs().forEach(function(inp){ if (inp.files && inp.files[0]) t += inp.files[0].size; });
+        var fp = svFpFileInput();
+        if (fp && fp.files && fp.files[0]) t += fp.files[0].size;
         return t;
       }
       function svRefreshTotal(){
         if (!svTotal) return;
         var count = 0, t = svTotalSize();
         svFileInputs().forEach(function(inp){ if (inp.files && inp.files[0]) count++; });
-        if (!count){ svTotal.hidden = true; svTotal.classList.remove('sv-over'); svTotal.textContent = ''; return; }
+        var fp = svFpFileInput();
+        var fpCount = (fp && fp.files && fp.files[0]) ? 1 : 0;
+        var totalCount = count + fpCount;
+        if (!totalCount){ svTotal.hidden = true; svTotal.classList.remove('sv-over'); svTotal.textContent = ''; return; }
         svTotal.hidden = false;
         svTotal.classList.toggle('sv-over', t > SV_MAX_TOTAL);
-        svTotal.textContent = '첨부 ' + count + '장 · 합계 ' + svFmt(t) + ' / 최대 3장 · 10MB' + (t > SV_MAX_TOTAL ? ' — 10MB를 넘었어요. 큰 사진은 문자·카톡으로 보내 주세요!' : '');
+        svTotal.textContent = '첨부 ' + totalCount + '장' + (fpCount ? ' (평면도 합성본 포함)' : '') + ' · 합계 ' + svFmt(t) + ' / 최대 10MB (레퍼런스 3장 + 평면도 1장)' + (t > SV_MAX_TOTAL ? ' — 10MB를 넘었어요. 큰 사진은 문자·카톡으로 보내 주세요!' : '');
       }
       svAll('.sv-fs').forEach(function(fs){
         var input = fs.querySelector('input[type=file]');
@@ -5485,6 +5627,431 @@
           svRefreshTotal();
         });
       });
+
+      /* ── r45: 평면도 공정 핀 마커 (선택) ──────────────────────────────
+         평면도를 올려 방·공정 칩을 고르고 톡 누르면 번호 핀이 찍힌다.
+         제출 직전 원본 평면도 + 번호 핀 + 하단 반투명 범례를 합성한 PNG(floorplan_marked.png)를
+         숨은 file input(name="attachment_floorplan")에 DataTransfer로 첨부하고,
+         요약 텍스트(평면도_핀_요약)·구조화 JSON(평면도_핀_JSON)을 함께 보낸다. */
+      (function(){
+        var fpRoot = el('sv-fp');
+        if (!fpRoot) return;
+        var srcInput = el('sv-fp-src'), emptyBox = el('fp-empty'), workBox = el('fp-work');
+        var errEl = el('fp-err'), metaEl = el('fp-meta');
+        var roomsBox = el('fp-rooms'), tradesBox = el('fp-trades'), detailsBox = el('fp-details');
+        var memoInput = el('fp-memo');
+        var stage = el('fp-stage'), canvas = el('fp-canvas');
+        var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+        var countWrap = el('fp-count'), listEl = el('fp-list'), listEmpty = el('fp-list-empty');
+        var undoBtn = el('fp-undo'), resetBtn = el('fp-reset'), clearImgBtn = el('fp-clear-img');
+        var sumInput = el('sv-fp-summary'), jsonInput = el('sv-fp-json'), fileInput = el('sv-fp-file');
+        if (!srcInput || !canvas || !ctx || !fileInput) return;
+
+        var ROOMS = ['거실','주방','안방','작은방1','작은방2','드레스룸','현관·복도','욕실','베란다·다용도실','기타'];
+        var TRADES = [
+          {key:'electric', label:'전기·조명', color:'#C27C2C', details:['평판등','다운라이트','라인조명','마그네틱 조명','간접조명','스위치·콘센트','실링팬 배선','TV 매립배선']},
+          {key:'carpentry', label:'목공', color:'#6D4C41', details:['실링팬 보강','커튼박스','간접등 박스','우물천장','가벽·포켓도어','문선·걸레받이','무몰딩']},
+          {key:'film', label:'필름', color:'#5D6D7E', details:['문·문틀','샷시','붙박이장','주방장','몰딩·걸레받이']},
+          {key:'furniture', label:'가구', color:'#3B5B51', details:['싱크대','아일랜드','붙박이장','드레스룸','신발장','냉장고장']},
+          {key:'wallpaper', label:'도배', color:'#7A6880', details:['전체 실크','부분 도배','천장 포함']},
+          {key:'demo', label:'철거·설비', color:'#A94438', details:['전체 철거','부분 철거','배관·설비 이동','확장']},
+          {key:'tile', label:'타일·욕실', color:'#3B6B8A', details:['바닥 타일','벽 타일','덧방','올수리']},
+          {key:'etc', label:'기타', color:'#44403C', details:['중문','탄성코트','보양·행위허가','기타 요청']}
+        ];
+        var FONT = '"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif';
+        var fpImg = null, fpPins = [], fpNextNo = 1;
+        var curRoom = ROOMS[0], curTrade = TRADES[0].key, curDetail = '';
+        var composeTimer = 0, composeSeq = 0, lastCssW = 0;
+
+        function tradeByKey(k){ for (var i = 0; i < TRADES.length; i++){ if (TRADES[i].key === k) return TRADES[i]; } return TRADES[0]; }
+
+        /* ── 3단계 칩 (공간 · 공정 · 세부 옵션) ── */
+        function makeChip(label, attr, val){
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'fp-chip'; b.textContent = label;
+          b.setAttribute('aria-pressed', 'false');
+          if (attr) b.setAttribute(attr, val);
+          return b;
+        }
+        var roomBtns = [], tradeBtns = [], detailBtns = [];
+        function paintRooms(){ roomBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-room') === curRoom ? 'true' : 'false'); }); }
+        function paintTrades(){ tradeBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-trade') === curTrade ? 'true' : 'false'); }); }
+        function paintDetails(){ detailBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-detail') === curDetail ? 'true' : 'false'); }); }
+        function renderDetails(){
+          detailsBox.innerHTML = '';
+          detailBtns = [];
+          tradeByKey(curTrade).details.forEach(function(d){
+            var b = makeChip(d, 'data-detail', d);
+            b.addEventListener('click', function(){ curDetail = (curDetail === d ? '' : d); paintDetails(); });
+            detailsBox.appendChild(b); detailBtns.push(b);
+          });
+          paintDetails();
+        }
+        ROOMS.forEach(function(r){
+          var b = makeChip(r, 'data-room', r);
+          b.addEventListener('click', function(){ curRoom = r; paintRooms(); });
+          roomsBox.appendChild(b); roomBtns.push(b);
+        });
+        TRADES.forEach(function(t){
+          var b = makeChip(t.label, 'data-trade', t.key);
+          b.classList.add('fp-trade');
+          b.style.setProperty('--c', t.color);
+          var dot = document.createElement('i'); dot.setAttribute('aria-hidden', 'true');
+          b.insertBefore(dot, b.firstChild);
+          b.addEventListener('click', function(){
+            if (curTrade === t.key) return;
+            curTrade = t.key; curDetail = ''; paintTrades(); renderDetails();
+          });
+          tradesBox.appendChild(b); tradeBtns.push(b);
+        });
+        paintRooms(); paintTrades(); renderDetails();
+
+        /* ── 숨은 전송 필드 활성 상태 ──
+           토글이 접혔거나 평면도·핀이 없으면 전부 disabled (간편 문의 100% 깔끔 유지) */
+        function fpActive(){ return !!(wantSurvey && fpImg && fpPins.length); }
+        function clearFile(){ try { fileInput.value = ''; } catch(err){} }
+        function fpSummary(){
+          if (!fpPins.length) return '';
+          var out = ['[설담 평면도 공정 핀] ' + fpPins.length + '곳'];
+          fpPins.forEach(function(p){
+            var parts = [p.room, p.trade]; if (p.detail) parts.push(p.detail);
+            out.push('#' + p.no + ' [' + parts.join(' / ') + '] 위치(정규화 x ' + p.x.toFixed(3) + ', y ' + p.y.toFixed(3) + ')' + (p.memo ? ' · 메모: ' + p.memo : ''));
+          });
+          return out.join('\n');
+        }
+        function fpJson(){
+          return JSON.stringify(fpPins.map(function(p){
+            return {no:p.no, x:Number(p.x.toFixed(4)), y:Number(p.y.toFixed(4)), room:p.room, trade:p.trade, detail:p.detail, memo:p.memo};
+          }));
+        }
+        function fpSyncDisabled(){
+          var open = !!wantSurvey;
+          var active = fpActive();
+          srcInput.disabled = !open;
+          if (memoInput) memoInput.disabled = !open || !fpImg;
+          if (sumInput) sumInput.disabled = !active;
+          if (jsonInput) jsonInput.disabled = !active;
+          fileInput.disabled = !active;
+          if (active){
+            if (sumInput) sumInput.value = fpSummary();
+            if (jsonInput) jsonInput.value = fpJson();
+          } else {
+            if (sumInput) sumInput.value = '';
+            if (jsonInput) jsonInput.value = '';
+            clearFile();
+          }
+        }
+        svFpSyncDisabled = fpSyncDisabled;
+        svFpSummaryGetter = function(){
+          if (!fpActive()) return [];
+          var out = ['평면도 핀 ' + fpPins.length + '곳 (합성 이미지 floorplan_marked.png 는 메일 첨부)'];
+          fpPins.forEach(function(p){
+            var parts = [p.room, p.trade]; if (p.detail) parts.push(p.detail);
+            out.push('#' + p.no + ' ' + parts.join(' · ') + (p.memo ? ' — ' + p.memo : ''));
+          });
+          return out;
+        };
+
+        /* ── 캔버스에 핀 그리기 ── */
+        function drawPin(g, cx, cy, r, color, no, scale){
+          g.save();
+          g.beginPath(); g.arc(cx, cy, r + 2.4 * scale, 0, Math.PI * 2);
+          g.fillStyle = '#FFFDF9';
+          g.shadowColor = 'rgba(20,18,16,.42)'; g.shadowBlur = r * 0.7; g.shadowOffsetY = r * 0.14;
+          g.fill();
+          g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
+          g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fillStyle = color; g.fill();
+          g.fillStyle = '#FFFDF9';
+          g.font = '600 ' + Math.max(9, Math.round(r * 0.96)) + 'px ' + FONT;
+          g.textAlign = 'center'; g.textBaseline = 'middle';
+          g.fillText(String(no), cx, cy + r * 0.06);
+          g.restore();
+        }
+        function fpDrawWork(){
+          if (!fpImg || !ctx) return;
+          var rect = canvas.getBoundingClientRect();
+          var cssW = Math.round(rect.width || stage.clientWidth);
+          if (cssW < 20) return;
+          lastCssW = cssW;
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var cw = Math.round(cssW * dpr);
+          var ch = Math.round(cw * fpImg.height / fpImg.width);
+          if (canvas.width !== cw || canvas.height !== ch){ canvas.width = cw; canvas.height = ch; }
+          ctx.clearRect(0, 0, cw, ch);
+          ctx.drawImage(fpImg, 0, 0, cw, ch);
+          var scale = cw / cssW;
+          var r = Math.max(11, Math.min(15, cssW * 0.042)) * scale;
+          fpPins.forEach(function(p){ drawPin(ctx, p.x * cw, p.y * ch, r, p.color, p.no, scale); });
+        }
+
+        /* ── 핀 목록·카운트 갱신 ── */
+        function fpUpdate(){
+          if (countWrap) countWrap.innerHTML = '찍은 핀 <b>' + fpPins.length + '</b>곳';
+          if (stage) stage.classList.toggle('fp-has-pins', fpPins.length > 0);
+          if (listEmpty) listEmpty.hidden = fpPins.length > 0;
+          if (undoBtn) undoBtn.disabled = !fpPins.length;
+          if (resetBtn) resetBtn.disabled = !fpPins.length;
+          if (listEl){
+            listEl.innerHTML = '';
+            fpPins.forEach(function(p){
+              var li = document.createElement('li'); li.className = 'fp-item'; li.style.setProperty('--c', p.color);
+              var no = document.createElement('span'); no.className = 'fp-no'; no.textContent = String(p.no);
+              var tx = document.createElement('span'); tx.className = 'fp-tx';
+              var head = document.createElement('span');
+              var b1 = document.createElement('b'); b1.textContent = '#' + p.no; head.appendChild(b1);
+              [p.room, p.trade, p.detail].forEach(function(txt){
+                if (!txt) return;
+                var sep = document.createElement('span'); sep.className = 'fp-sep'; sep.textContent = '·'; head.appendChild(sep);
+                head.appendChild(document.createTextNode(txt));
+              });
+              tx.appendChild(head);
+              if (p.memo){ var mm = document.createElement('span'); mm.className = 'fp-mm'; mm.textContent = '“' + p.memo + '”'; tx.appendChild(mm); }
+              var x = document.createElement('button'); x.type = 'button'; x.className = 'fp-item-x'; x.textContent = '삭제'; x.setAttribute('aria-label', '#' + p.no + ' 핀 삭제');
+              x.addEventListener('click', function(){ fpRemove(p); });
+              li.appendChild(no); li.appendChild(tx); li.appendChild(x);
+              listEl.appendChild(li);
+            });
+          }
+          fpSyncDisabled();
+          if (fpImg) fpDrawWork();
+          if (fpPins.length && fpImg) scheduleCompose();
+          else { ++composeSeq; clearTimeout(composeTimer); if (typeof svRefreshTotal === 'function') svRefreshTotal(); }
+        }
+        function fpRemove(pin){
+          var i = fpPins.indexOf(pin); if (i < 0) return;
+          fpPins.splice(i, 1);
+          clearFile();
+          fpUpdate();
+        }
+
+        /* ── 평면도 터치/클릭 → 정규화 좌표(0~1)에 핀 찍기 ── */
+        canvas.addEventListener('click', function(e){
+          if (!fpImg) return;
+          var rect = canvas.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var nx = (e.clientX - rect.left) / rect.width;
+          var ny = (e.clientY - rect.top) / rect.height;
+          var rCss = Math.max(11, Math.min(15, rect.width * 0.042));
+          var mx = Math.min(0.25, (rCss + 4) / rect.width);
+          var my = Math.min(0.25, (rCss + 4) / rect.height);
+          nx = Math.max(mx, Math.min(1 - mx, nx));
+          ny = Math.max(my, Math.min(1 - my, ny));
+          var t = tradeByKey(curTrade);
+          fpPins.push({ no: fpNextNo++, x: nx, y: ny, room: curRoom, trade: t.label, tradeKey: t.key, color: t.color, detail: curDetail, memo: (memoInput && memoInput.value || '').trim().replace(/\s+/g, ' ').slice(0, 80) });
+          if (memoInput) memoInput.value = '';
+          fpUpdate();
+        });
+        if (undoBtn) undoBtn.addEventListener('click', function(){ if (!fpPins.length) return; fpPins.pop(); clearFile(); fpUpdate(); });
+        if (resetBtn) resetBtn.addEventListener('click', function(){ if (!fpPins.length) return; fpPins = []; fpNextNo = 1; clearFile(); fpUpdate(); });
+
+        /* ── 합성 PNG (원본 평면도 + 번호 핀 + 하단 반투명 범례 바) ── */
+        function wrapLines(g, text, maxW){
+          var lines = [], cur = '';
+          for (var i = 0; i < text.length; i++){
+            var ch = text.charAt(i);
+            if (ch === '\n'){ lines.push(cur); cur = ''; continue; }
+            var test = cur + ch;
+            if (cur && g.measureText(test).width > maxW){ lines.push(cur); cur = ch; }
+            else cur = test;
+          }
+          if (cur || !lines.length) lines.push(cur);
+          return lines;
+        }
+        function fpComposeCanvas(){
+          var W = fpImg.width, H = fpImg.height;
+          var c = document.createElement('canvas'); c.width = W; c.height = H;
+          var g = c.getContext('2d');
+          g.drawImage(fpImg, 0, 0, W, H);
+
+          var pad = Math.round(W * 0.028);
+          var fs = Math.max(16, Math.min(34, Math.round(W * 0.0205)));
+          var legendH = 0, headerH = 0, lineH = 0, dotR = 0, textX = 0, rows = [], fHead = '', fText = '';
+          function measure(fsNow){
+            fText = '500 ' + fsNow + 'px ' + FONT;
+            fHead = '700 ' + Math.round(fsNow * 0.94) + 'px ' + FONT;
+            g.font = fText;
+            dotR = fsNow * 0.72;
+            textX = pad + dotR * 2 + fsNow * 0.55;
+            var maxW = W - textX - pad;
+            rows = [];
+            var totalLines = 0;
+            fpPins.forEach(function(p){
+              var parts = [p.room, p.trade]; if (p.detail) parts.push(p.detail);
+              var t = '#' + p.no + '  ' + parts.join(' · ') + (p.memo ? ' — ' + p.memo : '');
+              var ls = wrapLines(g, t, maxW);
+              totalLines += ls.length;
+              rows.push({ pin: p, lines: ls });
+            });
+            headerH = Math.round(fsNow * 1.9);
+            lineH = Math.round(fsNow * 1.42);
+            legendH = Math.round(pad * 0.9 + headerH + fsNow * 0.35 + totalLines * lineH + pad * 0.8);
+          }
+          measure(fs);
+          while (legendH > H * 0.56 && fs > 10){ fs -= 1; measure(fs); }
+
+          /* 1) 하단 반투명 범례 바 */
+          var y0 = H - legendH;
+          g.save();
+          g.fillStyle = 'rgba(28,24,20,.86)';
+          g.fillRect(0, y0, W, legendH);
+          g.fillStyle = 'rgba(198,169,132,.78)';
+          g.fillRect(0, y0, W, Math.max(2, Math.round(W * 0.0024)));
+          g.textBaseline = 'middle'; g.textAlign = 'left';
+          var hy = y0 + Math.round(pad * 0.9) + headerH / 2;
+          g.fillStyle = '#E9DFCE'; g.font = fHead;
+          g.fillText('설담 평면도 위치 표시', pad, hy);
+          g.font = '600 ' + Math.round(fs * 0.82) + 'px ' + FONT;
+          g.fillStyle = '#C6A984'; g.textAlign = 'right';
+          g.fillText('핀 ' + fpPins.length + '곳 · SEOLDAM', W - pad, hy);
+          g.textAlign = 'left';
+          var cy = y0 + Math.round(pad * 0.9) + headerH + Math.round(fs * 0.35);
+          rows.forEach(function(row){
+            drawPin(g, pad + dotR, cy + lineH / 2, dotR, row.pin.color, row.pin.no, 0.6);
+            g.font = fText; g.fillStyle = '#F6F2EA'; g.textBaseline = 'middle'; g.textAlign = 'left';
+            row.lines.forEach(function(ln){ g.fillText(ln, textX, cy + lineH / 2); cy += lineH; });
+          });
+          g.restore();
+
+          /* 2) 번호 핀 — 범례 위에 그려서 하단에 찍힌 핀도 가려지지 않는다 */
+          var r = Math.round(Math.max(20, Math.min(46, Math.min(W, H) * 0.036)));
+          var pScale = Math.max(1, r / 28);
+          fpPins.forEach(function(p){ drawPin(g, p.x * W, p.y * H, r, p.color, p.no, pScale); });
+
+          return c;
+        }
+        function dataURLtoBlob(durl){
+          var parts = durl.split(','), bstr = atob(parts[1]), n = bstr.length, u8 = new Uint8Array(n);
+          while (n--) u8[n] = bstr.charCodeAt(n);
+          return new Blob([u8], {type:'image/png'});
+        }
+        function fpAttach(file){
+          try {
+            var dt = new DataTransfer();
+            dt.items.add(file);
+            fileInput.files = dt.files;
+            return !!(fileInput.files && fileInput.files.length === 1);
+          } catch(err){ return false; }
+        }
+        function fpComposeSync(){
+          if (!fpImg || !fpPins.length) return 0;
+          var comp = fpComposeCanvas();
+          var blob = dataURLtoBlob(comp.toDataURL('image/png'));
+          var file = new File([blob], 'floorplan_marked.png', {type:'image/png'});
+          return fpAttach(file) ? blob.size : 0;
+        }
+        function scheduleCompose(){
+          clearTimeout(composeTimer);
+          composeTimer = setTimeout(function(){
+            if (!fpActive()) return;
+            var seq = ++composeSeq;
+            try {
+              var comp = fpComposeCanvas();
+              comp.toBlob(function(blob){
+                if (seq !== composeSeq || !fpActive() || !blob) return;
+                var f = new File([blob], 'floorplan_marked.png', {type:'image/png'});
+                if (fpAttach(f)){
+                  if (sumInput) sumInput.value = fpSummary();
+                  if (jsonInput) jsonInput.value = fpJson();
+                  if (typeof svRefreshTotal === 'function') svRefreshTotal();
+                }
+              }, 'image/png');
+            } catch(err){}
+          }, 180);
+        }
+
+        /* ── 평면도 업로드 (긴 변 1600px 자동 리사이즈) ── */
+        function fpShowErr(msg){ if (!errEl) return; errEl.hidden = !msg; errEl.textContent = msg || ''; }
+        function fpResetImage(){
+          fpImg = null; fpPins = []; fpNextNo = 1;
+          clearFile(); ++composeSeq; clearTimeout(composeTimer);
+          if (workBox) workBox.hidden = true;
+          if (emptyBox) emptyBox.hidden = false;
+          srcInput.value = '';
+          if (memoInput) memoInput.value = '';
+          fpShowErr('');
+          fpUpdate();
+        }
+        function fpLoadFile(f){
+          fpShowErr('');
+          if (f.type && f.type.indexOf('image/') !== 0){
+            fpShowErr('이미지 파일(JPG · PNG · WEBP)만 올릴 수 있어요.');
+            srcInput.value = ''; return;
+          }
+          var url = URL.createObjectURL(f);
+          var im = new Image();
+          im.onload = function(){
+            try {
+              var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+              if (!w || !h) throw new Error('empty');
+              var MAX = 1600;
+              var sc = Math.min(1, MAX / Math.max(w, h));
+              var sw = Math.max(1, Math.round(w * sc)), sh = Math.max(1, Math.round(h * sc));
+              var c = document.createElement('canvas'); c.width = sw; c.height = sh;
+              var g = c.getContext('2d');
+              g.fillStyle = '#FFFDF9'; g.fillRect(0, 0, sw, sh);
+              g.drawImage(im, 0, 0, sw, sh);
+              URL.revokeObjectURL(url);
+              fpImg = c;
+              fpPins = []; fpNextNo = 1;
+              clearFile(); ++composeSeq; clearTimeout(composeTimer);
+              if (emptyBox) emptyBox.hidden = true;
+              if (workBox) workBox.hidden = false;
+              if (metaEl) metaEl.textContent = '평면도 · ' + sw + '×' + sh + 'px' + (sc < 1 ? ' (원본 ' + w + '×' + h + ' 자동 축소)' : '');
+              srcInput.value = '';
+              fpUpdate();
+              requestAnimationFrame(function(){ requestAnimationFrame(fpDrawWork); });
+            } catch(err){
+              URL.revokeObjectURL(url);
+              fpShowErr('이미지를 불러오지 못했어요. 다른 파일로 다시 시도해 주세요.');
+            }
+          };
+          im.onerror = function(){
+            URL.revokeObjectURL(url);
+            fpShowErr('이미지를 불러오지 못했어요. 다른 파일로 다시 시도해 주세요.');
+          };
+          im.src = url;
+        }
+        srcInput.addEventListener('change', function(){
+          var f = srcInput.files && srcInput.files[0];
+          if (f) fpLoadFile(f); else srcInput.value = '';
+        });
+        if (clearImgBtn) clearImgBtn.addEventListener('click', fpResetImage);
+
+        if (window.ResizeObserver){
+          try {
+            var ro = new ResizeObserver(function(){
+              if (!fpImg) return;
+              var w = Math.round(canvas.getBoundingClientRect().width || 0);
+              if (w && w !== lastCssW) fpDrawWork();
+            });
+            ro.observe(stage);
+          } catch(err){}
+        }
+        window.addEventListener('resize', function(){ if (fpImg) fpDrawWork(); }, { passive: true });
+
+        /* ── 제출 직전: 합성 PNG 첨부 + 요약/JSON 최신값 확정 ──
+           (아래 메인 submit 리스너보다 먼저 등록되어 총 용량 체크 전에 실행된다) */
+        form.addEventListener('submit', function(){
+          var open = !!(surveyChk && surveyChk.checked);
+          if (!open || !fpImg || !fpPins.length){
+            if (sumInput){ sumInput.disabled = true; sumInput.value = ''; }
+            if (jsonInput){ jsonInput.disabled = true; jsonInput.value = ''; }
+            fileInput.disabled = true; clearFile();
+            return;
+          }
+          if (sumInput){ sumInput.disabled = false; sumInput.value = fpSummary(); }
+          if (jsonInput){ jsonInput.disabled = false; jsonInput.value = fpJson(); }
+          fileInput.disabled = false;
+          clearTimeout(composeTimer); ++composeSeq;
+          try {
+            var sz = fpComposeSync();
+            if (!sz){ fileInput.disabled = true; clearFile(); }
+          } catch(err){
+            fileInput.disabled = true; clearFile();
+          }
+          if (typeof svRefreshTotal === 'function') svRefreshTotal();
+        });
+      })();
     }
 
     /* 비어 있는 주관식 칸은 전송에서 빼서 메일 본문을 선택·작성한 항목만으로 깔끔하게 */
@@ -5566,6 +6133,10 @@
         groups[n.name].push(n.value);
       });
       order.forEach(function(n){ out.push(n + ': ' + groups[n].join(', ')); });
+      if (svFpSummaryGetter){
+        var fpl = svFpSummaryGetter();
+        if (fpl && fpl.length) out = out.concat(fpl);
+      }
       return out;
     }
     function toSuccess(){
@@ -5671,6 +6242,8 @@
       if (wantSurvey){
         var svTotalNow = 0;
         svAll('.sv-fs input[type=file]').forEach(function(inp){ if (inp.files && inp.files[0]) svTotalNow += inp.files[0].size; });
+        var fpAtt = svRoot.querySelector('input[name="attachment_floorplan"]');
+        if (fpAtt && fpAtt.files && fpAtt.files[0]) svTotalNow += fpAtt.files[0].size;
         if (svTotalNow > SV_MAX_TOTAL){
           e.preventDefault();
           say('첨부하신 사진의 합계가 10MB를 넘었어요. 큰 사진은 문자나 카카오톡으로 보내 주시면 바로 확인할게요.', 'error');
