@@ -164,6 +164,8 @@ textarea.inp{min-height:88px;resize:vertical;display:block}
 .chip input:focus-visible + span{outline:2px solid var(--terra);outline-offset:2px}
 .chip-write span{border-style:dashed;color:var(--taupe)}
 .chip-write input:checked + span{background:var(--terra);border-color:var(--terra);border-style:solid;color:#FFF9F4;box-shadow:0 10px 20px -15px rgba(154,78,50,.8)}
+/* 칩이 5개인 가구 공정: 직접 쓰기를 아래 줄 전체 폭으로 */
+.chips-5 .chip-write{grid-column:1 / -1}
 .memo{margin-top:8px;padding:10px 12px;font-size:14px}
 
 /* 제출 */
@@ -413,8 +415,9 @@ textarea.inp{min-height:88px;resize:vertical;display:block}
                   <h3 class="trade-name">가구</h3>
                   <span class="trade-sub">싱크대·붙박이장·수납</span>
                 </div>
-                <div class="chips" role="group" aria-label="가구">
+                <div class="chips chips-5" role="group" aria-label="가구">
                   <label class="chip"><input type="checkbox" data-trade="가구" value="싱크대·아일랜드"><span>싱크대·아일랜드</span></label>
+                  <label class="chip"><input type="checkbox" data-trade="가구" value="냉장고장"><span>냉장고장</span></label>
                   <label class="chip"><input type="checkbox" data-trade="가구" value="붙박이장"><span>붙박이장</span></label>
                   <label class="chip"><input type="checkbox" data-trade="가구" value="드레스룸·수납"><span>드레스룸·수납</span></label>
                   <label class="chip chip-write"><input type="checkbox" data-trade="가구" value="직접 쓰기" data-direct><span>직접 쓰기</span></label>
