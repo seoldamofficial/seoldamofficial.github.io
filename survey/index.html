@@ -1474,6 +1474,20 @@ html:not(.js) .fold-btn{display:none}
       focusNoScroll(lastFocus && lastFocus.focus ? lastFocus : btn);
     }
 
+    /* 우편번호 iframe이 로드 직후 포커스를 가져가면 ESC 닫기가 먹통이 되므로 잠시 동안만 닫기 버튼으로 포커스를 돌린다 */
+    function guardFocus(){
+      var tries = 0;
+      var iv = setInterval(function(){
+        tries++;
+        if (tries > 24 || !modal.classList.contains('is-open')) { clearInterval(iv); return; }
+        var ae = d.activeElement;
+        if (ae && ae.tagName === 'IFRAME' && layer.contains(ae)) {
+          focusNoScroll(closeBtn);
+          clearInterval(iv);
+        }
+      }, 120);
+    }
+
     function mount(){
       if (!(w.daum && w.daum.Postcode)) { showErr(); return false; }
       hideErr();
@@ -1488,6 +1502,7 @@ html:not(.js) .fold-btn{display:none}
             focusNoScroll(detailEl);
           }
         }).embed(layer);
+        guardFocus();
       } catch (err) {
         closeModal();
         showErr();
