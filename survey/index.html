@@ -1491,7 +1491,9 @@ html:not(.js) .fold-btn{display:none}
       if (!(w.daum && w.daum.Postcode)) { showErr(); return false; }
       hideErr();
       openModal();
-      if (embedded) return true;
+      /* 주소를 고르면 카카오 스크립트가 레이어를 스스로 비우므로, 레이어가 남아 있을 때만 재사용하고 아니면 새로 embed */
+      if (embedded && layer.firstElementChild) return true;
+      embedded = false;
       try {
         new w.daum.Postcode({
           maxSuggestItems: 5,
@@ -1499,6 +1501,7 @@ html:not(.js) .fold-btn{display:none}
             if (zipEl) zipEl.value = data.zonecode || data.postcode || '';
             if (addrEl) addrEl.value = buildAddress(data);
             closeModal();
+            embedded = false;
             focusNoScroll(detailEl);
           }
         }).embed(layer);
