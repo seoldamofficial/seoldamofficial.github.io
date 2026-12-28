@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>맞춤 시공 사전 설문지 | 설담 SEOLDAM</title>
-<meta name="description" content="설담 인테리어 맞춤 시공 사전 설문지. 전기·조명, 목공, 필름, 가구, 도배, 기타 공정까지 원하시는 부분을 편하게 체크해 주세요.">
+<meta name="description" content="설담 인테리어 맞춤 시공 사전 설문지. 필요한 공사를 선택하시면 전기·조명, 목공, 필름, 가구, 도배, 철거·설비, 타일, 욕실, 바닥, 샷시, 중문, 탄성코트·입주청소까지 공정별 체크리스트가 펼쳐집니다.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F4EDE2">
 <meta name="color-scheme" content="light">
@@ -15,11 +15,11 @@
 <meta property="og:site_name" content="설담 SEOLDAM">
 <meta property="og:url" content="https://seoldamofficial.github.io/survey/">
 <meta property="og:title" content="설담 인테리어 · 맞춤 시공 사전 설문지">
-<meta property="og:description" content="1~2분이면 충분해요. 전기·조명, 목공, 필름, 가구, 도배까지 원하시는 부분을 편하게 체크해 주세요 :)">
+<meta property="og:description" content="1~2분이면 충분해요. 필요한 공사를 선택하고 원하시는 부분을 편하게 체크해 주세요 :)">
 <meta property="og:image" content="https://seoldamofficial.github.io/img/work/hero-01-island.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="설담 인테리어 · 맞춤 시공 사전 설문지">
-<meta name="twitter:description" content="1~2분이면 충분해요. 원하시는 부분을 편하게 체크해 주세요 :)">
+<meta name="twitter:description" content="1~2분이면 충분해요. 필요한 공사를 선택하고 원하시는 부분을 편하게 체크해 주세요 :)">
 <meta name="twitter:image" content="https://seoldamofficial.github.io/img/work/hero-01-island.jpg">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 84'%3E%3Crect width='44' height='84' fill='%23F6F2EA'/%3E%3Cg fill='none' stroke='%237B7166' stroke-width='2.4'%3E%3Cpath d='M17.5 2 L2 11 L2 82'/%3E%3Cpath d='M25.5 28 L42 37.5 L42 80.5 L25.5 80.5'/%3E%3C/g%3E%3C/svg%3E">
@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Gowun+Batang:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>document.documentElement.classList.add('js');</script>
 <style>
 @font-face{font-family:"Seoldam Num";src:url("../fonts/noto-serif-kr-600.woff") format("woff");font-weight:600;font-style:normal;font-display:swap}
 
@@ -126,7 +127,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ── 설문지 레이아웃 ──────────────────────────────────── */
 .wrap{width:100%;max-width:860px;margin:0 auto;padding:0 20px}
 .form-lead{margin:clamp(36px,5vw,56px) auto 24px;text-align:center;font-family:var(--serif);font-weight:400;font-size:clamp(14px,1.7vw,16px);line-height:1.95;letter-spacing:.02em;color:var(--ink-soft)}
-.stack{display:flex;flex-direction:column;gap:20px}
+.stack{display:block}
+.stack > * + *{margin-top:20px}
+.stack > .acc{margin-top:0}
+.stack > .acc.is-open{margin-top:20px}
+.stack > .submit{margin-top:26px}
 
 .card{position:relative;background:var(--card);border:1px solid var(--hair);border-radius:3px;padding:clamp(22px,4.4vw,40px);box-shadow:var(--shadow)}
 .card-h{display:flex;align-items:flex-start;gap:16px;padding-bottom:18px;margin-bottom:0;border-bottom:1px solid var(--hair)}
@@ -270,6 +275,46 @@ textarea.inp{min-height:94px;resize:vertical;display:block}
   .js .rv.in{opacity:1;transform:none}
 }
 
+/* ── 공정 선택 그리드 ─────────────────────────────────── */
+.trades-head{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-top:22px}
+.sel-badge{display:inline-flex;align-items:baseline;gap:5px;padding:8px 15px 7px;border:1px solid var(--hair-strong);border-radius:999px;background:rgba(255,255,255,.46);font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--ink-soft);line-height:1;transition:border-color .3s,background .3s,color .3s}
+.sel-badge b{font-family:var(--num);font-weight:600;font-size:16px;line-height:1;color:var(--taupe);transition:color .3s}
+.sel-badge.has{border-color:var(--bronze);background:rgba(180,145,106,.14);color:var(--ink)}
+.sel-badge.has b{color:var(--bronze-2)}
+.t-tools{display:flex;align-items:center;gap:2px}
+.tool{font-size:12px;letter-spacing:.03em;color:var(--taupe);padding:5px 8px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;line-height:1.4}
+.tool:hover{color:var(--ink);border-color:var(--hair-strong)}
+.tool-sep{display:block;width:1px;height:11px;background:var(--hair-strong);margin:0 2px}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.tchip{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tchip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.tc-in{display:flex;align-items:center;gap:10px;min-height:58px;padding:14px 15px;border:1px solid var(--hair-strong);border-radius:4px;background:rgba(255,255,255,.46);font-size:14px;font-weight:600;line-height:1.35;letter-spacing:.01em;color:var(--ink-2);transition:background .3s var(--ease),border-color .3s,color .3s,box-shadow .3s,transform .18s}
+.tchip:hover .tc-in{border-color:var(--stone);background:rgba(255,255,255,.74)}
+.tchip:active .tc-in{transform:scale(.985)}
+.tc-ck{flex:0 0 auto;width:21px;height:21px;border-radius:50%;border:1.5px solid var(--hair-strong);background:rgba(255,255,255,.62);display:grid;place-items:center;color:#2A2118;transition:background .25s,border-color .25s}
+.tc-ck svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.5);transition:opacity .2s,transform .25s var(--ease)}
+.tc-t{min-width:0}
+.tchip input:checked + .tc-in{background:linear-gradient(150deg,#6B5540 0%,#4A3B2E 48%,#342B23 100%);border-color:#2E2823;color:#F8F3EA;box-shadow:0 16px 28px -20px rgba(46,40,35,.9),inset 0 0 0 1px rgba(196,164,124,.45)}
+.tchip input:checked + .tc-in .tc-ck{background:var(--bronze);border-color:var(--bronze);color:#2A2118}
+.tchip input:checked + .tc-in .tc-ck svg{opacity:1;transform:scale(1)}
+.tchip input:focus-visible + .tc-in{outline:2px solid var(--bronze);outline-offset:2px}
+.tguide{margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--hair-strong);font-size:12.4px;line-height:1.75;color:var(--taupe);text-align:center;text-wrap:balance}
+.h-sub{font-weight:400;font-size:.72em;color:var(--taupe);letter-spacing:.02em}
+
+/* ── 공정 상세 아코디언 ───────────────────────────────── */
+.acc{display:grid;grid-template-rows:0fr;margin-top:0;opacity:0;pointer-events:none;scroll-margin-top:20px;transition:grid-template-rows .58s var(--ease),margin-top .58s var(--ease),opacity .38s ease}
+.acc > .acc-in{overflow:hidden;min-height:0}
+.acc .trade-card{margin-top:0;opacity:0;transform:translateY(-8px);transition:opacity .45s ease .04s,transform .58s var(--ease) .04s}
+.acc.is-open{grid-template-rows:1fr;margin-top:20px;opacity:1;pointer-events:auto}
+.acc.is-open .trade-card{opacity:1;transform:none}
+.fold-btn{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border:1px solid var(--hair);border-radius:999px;font-size:11px;letter-spacing:.06em;color:var(--taupe);line-height:1.2;white-space:nowrap;transition:color .2s,border-color .2s,background .2s}
+.fold-btn:hover{color:var(--ink);border-color:var(--hair-strong);background:rgba(255,255,255,.55)}
+.fold-btn svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.no-anim .acc,.no-anim .acc .trade-card{transition:none!important}
+html:not(.js) .acc{grid-template-rows:1fr;margin-top:20px;opacity:1;pointer-events:auto}
+html:not(.js) .acc .trade-card{opacity:1;transform:none}
+html:not(.js) .fold-btn{display:none}
+
 /* ── 반응형 ───────────────────────────────────────────── */
 @media (min-width:1260px){ .rail{display:flex} }
 @media (max-width:720px){
@@ -304,6 +349,22 @@ textarea.inp{min-height:94px;resize:vertical;display:block}
 }
 @media (max-width:380px){
   .sarrow{display:none}
+}
+@media (max-width:640px){
+  .tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .tc-in{min-height:54px;padding:11px 11px;gap:8px;font-size:13px}
+  .tc-ck{width:18px;height:18px}
+  .trades-head{margin-top:18px}
+  .tool{font-size:11.5px;padding:5px 6px}
+  .fold-btn{padding:6px 9px;font-size:10.5px}
+  .tguide{font-size:11.8px;text-align:left}
+}
+@media (max-width:360px){
+  .tc-in{font-size:12.5px;padding:10px 9px;gap:7px}
+  .tc-ck{width:17px;height:17px}
+}
+@media (prefers-reduced-motion: reduce){
+  .acc,.acc .trade-card,.tc-in,.tc-ck svg{transition:none!important}
 }
 @media print{
   #snow,.top,.rail,.slider,.sctrl,.submit-btn{display:none!important}
@@ -395,7 +456,7 @@ textarea.inp{min-height:94px;resize:vertical;display:block}
 
     <!-- ── 설문지 ─────────────────────────────────────── -->
     <div class="wrap" id="survey">
-      <p class="form-lead">공정마다 원하시는 부분만 가볍게 체크해 주세요.<br>비워 두신 항목은 상담 때 편하게 정하면 좋아요 :)</p>
+      <p class="form-lead">필요한 공사를 먼저 선택하시면 공정별 체크리스트가 펼쳐집니다.<br>비워 두신 항목은 상담 때 편하게 정하면 좋아요 :)</p>
 
       <form id="survey-form" action="https://formsubmit.co/seoldam.official@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
         <input type="hidden" name="_subject" value="[설담 설문지] 고객 사전 설문 접수">
@@ -437,282 +498,658 @@ textarea.inp{min-height:94px;resize:vertical;display:block}
             </div>
           </section>
 
-          <!-- 01 전기 · 조명 -->
-          <section class="card rv" id="p1" aria-labelledby="h-p1">
+          <!-- 00-b 필요한 공사 선택 -->
+          <section class="card rv" id="trades" aria-labelledby="h-trades">
             <header class="card-h">
-              <span class="cnum" aria-hidden="true">01</span>
               <div>
-                <p class="cen">Electric &amp; Lighting</p>
-                <h2 id="h-p1">전기 · 조명</h2>
+                <p class="cen">Select Your Scope</p>
+                <h2 id="h-trades">필요한 공사를 선택해 주세요 <span class="h-sub">(복수 선택)</span></h2>
               </div>
             </header>
 
-            <div class="q">
-              <fieldset>
-                <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
-                <div class="opts">
-                  <label class="opt"><input type="checkbox" name="전기·조명_작업 범위" value="전체 등기구 교체"><span class="box" aria-hidden="true"></span><span class="tx">전체 등기구 교체</span></label>
-                  <label class="opt"><input type="checkbox" name="전기·조명_작업 범위" value="매입등(다운라이트) 타공·증설"><span class="box" aria-hidden="true"></span><span class="tx">매입등(다운라이트) 타공·증설</span></label>
-                  <label class="opt"><input type="checkbox" name="전기·조명_작업 범위" value="간접조명(우물·커튼박스·주방·신발장)"><span class="box" aria-hidden="true"></span><span class="tx">간접조명(우물·커튼박스·주방·신발장)</span></label>
-                  <label class="opt"><input type="checkbox" name="전기·조명_작업 범위" value="스위치·콘센트 전체 교체(유럽형·르그랑·융 등)"><span class="box" aria-hidden="true"></span><span class="tx">스위치·콘센트 전체 교체(유럽형·르그랑·융 등)</span></label>
-                  <label class="opt"><input type="checkbox" name="전기·조명_작업 범위" value="콘센트·USB 증설 및 위치 이동"><span class="box" aria-hidden="true"></span><span class="tx">콘센트·USB 증설 및 위치 이동</span></label>
-                  <label class="opt"><input type="checkbox" name="전기·조명_작업 범위" value="실링팬·벽걸이 TV 매립 배선"><span class="box" aria-hidden="true"></span><span class="tx">실링팬·벽걸이 TV 매립 배선</span></label>
-                  <label class="opt"><input type="checkbox" name="전기·조명_작업 범위" value="통신·인터넷·인터폰·비디오폰 이동"><span class="box" aria-hidden="true"></span><span class="tx">통신·인터넷·인터폰·비디오폰 이동</span></label>
-                  <label class="opt"><input type="checkbox" name="전기·조명_작업 범위" value="주방 인덕션·식기세척기 전용회로"><span class="box" aria-hidden="true"></span><span class="tx">주방 인덕션·식기세척기 전용회로</span></label>
-                  <label class="opt" data-none><input type="checkbox" name="전기·조명_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
-                </div>
-              </fieldset>
+            <div class="trades-head">
+              <span class="sel-badge" id="sel-badge" aria-live="polite">선택된 공정 <b id="sel-count">0</b>개</span>
+              <div class="t-tools">
+                <button class="tool" type="button" id="t-all">전체 선택</button>
+                <span class="tool-sep" aria-hidden="true"></span>
+                <button class="tool" type="button" id="t-none">선택 해제</button>
+              </div>
             </div>
 
-            <div class="q">
-              <fieldset>
-                <legend class="q-l">조명 색온도 <em>하나만 선택</em></legend>
-                <div class="chips">
-                  <label class="chip"><input type="radio" name="전기·조명_조명 색온도" value="주백색 4000K(자연광)"><span>주백색 4000K(자연광)</span></label>
-                  <label class="chip"><input type="radio" name="전기·조명_조명 색온도" value="전구색 3000K(따뜻한 느낌)"><span>전구색 3000K(따뜻한 느낌)</span></label>
-                  <label class="chip"><input type="radio" name="전기·조명_조명 색온도" value="주광색 5700K(밝은 백색)"><span>주광색 5700K(밝은 백색)</span></label>
-                  <label class="chip"><input type="radio" name="전기·조명_조명 색온도" value="공간별 다르게"><span>공간별 다르게</span></label>
-                  <label class="chip"><input type="radio" name="전기·조명_조명 색온도" value="추천 희망"><span>추천 희망</span></label>
-                </div>
-              </fieldset>
+            <div class="tgrid" id="trade-chips">
+              <label class="tchip" data-trade="electric">
+                <input type="checkbox" name="선택 공정" value="전기 · 조명" data-trade="electric">
+                <span class="tc-in"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="tc-t">전기 · 조명</span></span>
+              </label>
+              <label class="tchip" data-trade="carpentry">
+                <input type="checkbox" name="선택 공정" value="목공" data-trade="carpentry">
+                <span class="tc-in"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="tc-t">목공</span></span>
+              </label>
+              <label class="tchip" data-trade="film">
+                <input type="checkbox" name="선택 공정" value="필름" data-trade="film">
+                <span class="tc-in"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="tc-t">필름</span></span>
+              </label>
+              <label class="tchip" data-trade="furniture">
+                <input type="checkbox" name="선택 공정" value="가구 (주방·수납)" data-trade="furniture">
+                <span class="tc-in"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="tc-t">가구 (주방·수납)</span></span>
+              </label>
+              <label class="tchip" data-trade="wallpaper">
+                <input type="checkbox" name="선택 공정" value="도배" data-trade="wallpaper">
+                <span class="tc-in"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="tc-t">도배</span></span>
+              </label>
+              <label class="tchip" data-trade="demo">
+                <input type="checkbox" name="선택 공정" value="철거 · 설비" data-trade="demo">
+                <span class="tc-in"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="tc-t">철거 · 설비</span></span>
+              </label>
+              <label class="tchip" data-trade="tile">
+                <input type="checkbox" name="선택 공정" value="타일" data-trade="tile">
+                <span class="tc-in"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="tc-t">타일</span></span>
+              </label>
+              <label class="tchip" data-trade="bath">
+                <input type="checkbox" name="선택 공정" value="욕실" data-trade="bath">
+                <span class="tc-in"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="tc-t">욕실</span></span>
+              </label>
+              <label class="tchip" data-trade="floor">
+                <input type="checkbox" name="선택 공정" value="바닥 (마루·장판)" data-trade="floor">
+                <span class="tc-in"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="tc-t">바닥 (마루·장판)</span></span>
+              </label>
+              <label class="tchip" data-trade="window">
+                <input type="checkbox" name="선택 공정" value="샷시 (창호)" data-trade="window">
+                <span class="tc-in"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="tc-t">샷시 (창호)</span></span>
+              </label>
+              <label class="tchip" data-trade="door">
+                <input type="checkbox" name="선택 공정" value="중문" data-trade="door">
+                <span class="tc-in"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="tc-t">중문</span></span>
+              </label>
+              <label class="tchip" data-trade="extra">
+                <input type="checkbox" name="선택 공정" value="탄성코트 · 입주청소" data-trade="extra">
+                <span class="tc-in"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="tc-t">탄성코트 · 입주청소</span></span>
+              </label>
             </div>
 
-            <div class="q">
-              <label class="q-l" for="d-p1">상세 요청 <em>자유 작성</em></label>
-              <textarea class="inp" id="d-p1" name="전기·조명_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
-            </div>
-            <div class="q">
-              <label class="q-l" for="b-p1">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
-              <input class="inp" id="b-p1" type="text" name="전기·조명_희망 브랜드·자재·모델" placeholder="예: 융, 르그랑, 나노, 비츠조명, 필립스 휴 등">
-            </div>
+            <p class="tguide">위에서 원하시는 공정을 누르시면 아래에 세부 체크리스트가 펼쳐집니다 :)</p>
           </section>
+
+          <!-- 01 전기 · 조명 -->
+          <div class="acc" data-trade="electric" aria-hidden="true">
+            <div class="acc-in">
+              <section class="card trade-card" id="p1" aria-labelledby="h-p1">
+                <header class="card-h">
+                  <span class="cnum" aria-hidden="true">01</span>
+                  <div>
+                    <p class="cen">Electric &amp; Lighting</p>
+                    <h2 id="h-p1">전기 · 조명</h2>
+                  </div>
+                  <button class="fold-btn" type="button" aria-label="전기 · 조명 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="opts">
+                      <label class="opt"><input type="checkbox" name="전기·조명_작업 범위" value="전체 등기구 교체"><span class="box" aria-hidden="true"></span><span class="tx">전체 등기구 교체</span></label>
+                      <label class="opt"><input type="checkbox" name="전기·조명_작업 범위" value="매입등(다운라이트) 타공·증설"><span class="box" aria-hidden="true"></span><span class="tx">매입등(다운라이트) 타공·증설</span></label>
+                      <label class="opt"><input type="checkbox" name="전기·조명_작업 범위" value="간접조명(우물·커튼박스·주방·신발장)"><span class="box" aria-hidden="true"></span><span class="tx">간접조명(우물·커튼박스·주방·신발장)</span></label>
+                      <label class="opt"><input type="checkbox" name="전기·조명_작업 범위" value="스위치·콘센트 전체 교체(유럽형·르그랑·융 등)"><span class="box" aria-hidden="true"></span><span class="tx">스위치·콘센트 전체 교체(유럽형·르그랑·융 등)</span></label>
+                      <label class="opt"><input type="checkbox" name="전기·조명_작업 범위" value="콘센트·USB 증설 및 위치 이동"><span class="box" aria-hidden="true"></span><span class="tx">콘센트·USB 증설 및 위치 이동</span></label>
+                      <label class="opt"><input type="checkbox" name="전기·조명_작업 범위" value="실링팬·벽걸이 TV 매립 배선"><span class="box" aria-hidden="true"></span><span class="tx">실링팬·벽걸이 TV 매립 배선</span></label>
+                      <label class="opt"><input type="checkbox" name="전기·조명_작업 범위" value="통신·인터넷·인터폰·비디오폰 이동"><span class="box" aria-hidden="true"></span><span class="tx">통신·인터넷·인터폰·비디오폰 이동</span></label>
+                      <label class="opt"><input type="checkbox" name="전기·조명_작업 범위" value="주방 인덕션·식기세척기 전용회로"><span class="box" aria-hidden="true"></span><span class="tx">주방 인덕션·식기세척기 전용회로</span></label>
+                      <label class="opt" data-none><input type="checkbox" name="전기·조명_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">조명 색온도 <em>하나만 선택</em></legend>
+                    <div class="chips">
+                      <label class="chip"><input type="radio" name="전기·조명_조명 색온도" value="주백색 4000K(자연광)"><span>주백색 4000K(자연광)</span></label>
+                      <label class="chip"><input type="radio" name="전기·조명_조명 색온도" value="전구색 3000K(따뜻한 느낌)"><span>전구색 3000K(따뜻한 느낌)</span></label>
+                      <label class="chip"><input type="radio" name="전기·조명_조명 색온도" value="주광색 5700K(밝은 백색)"><span>주광색 5700K(밝은 백색)</span></label>
+                      <label class="chip"><input type="radio" name="전기·조명_조명 색온도" value="공간별 다르게"><span>공간별 다르게</span></label>
+                      <label class="chip"><input type="radio" name="전기·조명_조명 색온도" value="추천 희망"><span>추천 희망</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="q">
+                  <label class="q-l" for="d-p1">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="inp" id="d-p1" name="전기·조명_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
+                </div>
+                <div class="q">
+                  <label class="q-l" for="b-p1">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="inp" id="b-p1" type="text" name="전기·조명_희망 브랜드·자재·모델" placeholder="예: 융, 르그랑, 나노, 비츠조명, 필립스 휴 등">
+                </div>
+              </section>
+            </div>
+          </div>
 
           <!-- 02 목공 -->
-          <section class="card rv" id="p2" aria-labelledby="h-p2">
-            <header class="card-h">
-              <span class="cnum" aria-hidden="true">02</span>
-              <div>
-                <p class="cen">Carpentry</p>
-                <h2 id="h-p2">목공</h2>
-              </div>
-            </header>
+          <div class="acc" data-trade="carpentry" aria-hidden="true">
+            <div class="acc-in">
+              <section class="card trade-card" id="p2" aria-labelledby="h-p2">
+                <header class="card-h">
+                  <span class="cnum" aria-hidden="true">02</span>
+                  <div>
+                    <p class="cen">Carpentry</p>
+                    <h2 id="h-p2">목공</h2>
+                  </div>
+                  <button class="fold-btn" type="button" aria-label="목공 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
 
-            <div class="q">
-              <fieldset>
-                <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
-                <div class="opts">
-                  <label class="opt"><input type="checkbox" name="목공_작업 범위" value="무몰딩·마이너스 몰딩"><span class="box" aria-hidden="true"></span><span class="tx">무몰딩·마이너스 몰딩</span></label>
-                  <label class="opt"><input type="checkbox" name="목공_작업 범위" value="평몰딩·크라운 몰딩 교체"><span class="box" aria-hidden="true"></span><span class="tx">평몰딩·크라운 몰딩 교체</span></label>
-                  <label class="opt"><input type="checkbox" name="목공_작업 범위" value="걸레받이 교체"><span class="box" aria-hidden="true"></span><span class="tx">걸레받이 교체</span></label>
-                  <label class="opt"><input type="checkbox" name="목공_작업 범위" value="우물천장 평탄화 또는 신설"><span class="box" aria-hidden="true"></span><span class="tx">우물천장 평탄화 또는 신설</span></label>
-                  <label class="opt"><input type="checkbox" name="목공_작업 범위" value="간접등 박스·커튼박스"><span class="box" aria-hidden="true"></span><span class="tx">간접등 박스·커튼박스</span></label>
-                  <label class="opt"><input type="checkbox" name="목공_작업 범위" value="가벽·아치 게이트"><span class="box" aria-hidden="true"></span><span class="tx">가벽·아치 게이트</span></label>
-                  <label class="opt"><input type="checkbox" name="목공_작업 범위" value="중문 틀·문선(9mm 문선 등)"><span class="box" aria-hidden="true"></span><span class="tx">중문 틀·문선(9mm 문선 등)</span></label>
-                  <label class="opt"><input type="checkbox" name="목공_작업 범위" value="방문·문틀 교체 또는 리폼"><span class="box" aria-hidden="true"></span><span class="tx">방문·문틀 교체 또는 리폼</span></label>
-                  <label class="opt"><input type="checkbox" name="목공_작업 범위" value="히든도어·스텝도어"><span class="box" aria-hidden="true"></span><span class="tx">히든도어·스텝도어</span></label>
-                  <label class="opt"><input type="checkbox" name="목공_작업 범위" value="단열 목공(외벽)"><span class="box" aria-hidden="true"></span><span class="tx">단열 목공(외벽)</span></label>
-                  <label class="opt" data-none><input type="checkbox" name="목공_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="opts">
+                      <label class="opt"><input type="checkbox" name="목공_작업 범위" value="무몰딩·마이너스 몰딩"><span class="box" aria-hidden="true"></span><span class="tx">무몰딩·마이너스 몰딩</span></label>
+                      <label class="opt"><input type="checkbox" name="목공_작업 범위" value="평몰딩·크라운 몰딩 교체"><span class="box" aria-hidden="true"></span><span class="tx">평몰딩·크라운 몰딩 교체</span></label>
+                      <label class="opt"><input type="checkbox" name="목공_작업 범위" value="걸레받이 교체"><span class="box" aria-hidden="true"></span><span class="tx">걸레받이 교체</span></label>
+                      <label class="opt"><input type="checkbox" name="목공_작업 범위" value="우물천장 평탄화 또는 신설"><span class="box" aria-hidden="true"></span><span class="tx">우물천장 평탄화 또는 신설</span></label>
+                      <label class="opt"><input type="checkbox" name="목공_작업 범위" value="간접등 박스·커튼박스"><span class="box" aria-hidden="true"></span><span class="tx">간접등 박스·커튼박스</span></label>
+                      <label class="opt"><input type="checkbox" name="목공_작업 범위" value="가벽·아치 게이트"><span class="box" aria-hidden="true"></span><span class="tx">가벽·아치 게이트</span></label>
+                      <label class="opt"><input type="checkbox" name="목공_작업 범위" value="중문 틀·문선(9mm 문선 등)"><span class="box" aria-hidden="true"></span><span class="tx">중문 틀·문선(9mm 문선 등)</span></label>
+                      <label class="opt"><input type="checkbox" name="목공_작업 범위" value="방문·문틀 교체 또는 리폼"><span class="box" aria-hidden="true"></span><span class="tx">방문·문틀 교체 또는 리폼</span></label>
+                      <label class="opt"><input type="checkbox" name="목공_작업 범위" value="히든도어·스텝도어"><span class="box" aria-hidden="true"></span><span class="tx">히든도어·스텝도어</span></label>
+                      <label class="opt"><input type="checkbox" name="목공_작업 범위" value="단열 목공(외벽)"><span class="box" aria-hidden="true"></span><span class="tx">단열 목공(외벽)</span></label>
+                      <label class="opt" data-none><input type="checkbox" name="목공_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
                 </div>
-              </fieldset>
-            </div>
 
-            <div class="q">
-              <fieldset>
-                <legend class="q-l">중문 형태 <em>하나만 선택</em></legend>
-                <div class="chips">
-                  <label class="chip"><input type="radio" name="목공_중문 형태" value="추가 안 함"><span>추가 안 함</span></label>
-                  <label class="chip"><input type="radio" name="목공_중문 형태" value="슬림 여닫이"><span>슬림 여닫이</span></label>
-                  <label class="chip"><input type="radio" name="목공_중문 형태" value="3연동"><span>3연동</span></label>
-                  <label class="chip"><input type="radio" name="목공_중문 형태" value="원슬라이딩"><span>원슬라이딩</span></label>
-                  <label class="chip"><input type="radio" name="목공_중문 형태" value="추천 희망"><span>추천 희망</span></label>
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">중문 형태 <em>하나만 선택</em></legend>
+                    <div class="chips">
+                      <label class="chip"><input type="radio" name="목공_중문 형태" value="추가 안 함"><span>추가 안 함</span></label>
+                      <label class="chip"><input type="radio" name="목공_중문 형태" value="슬림 여닫이"><span>슬림 여닫이</span></label>
+                      <label class="chip"><input type="radio" name="목공_중문 형태" value="3연동"><span>3연동</span></label>
+                      <label class="chip"><input type="radio" name="목공_중문 형태" value="원슬라이딩"><span>원슬라이딩</span></label>
+                      <label class="chip"><input type="radio" name="목공_중문 형태" value="추천 희망"><span>추천 희망</span></label>
+                    </div>
+                  </fieldset>
                 </div>
-              </fieldset>
-            </div>
 
-            <div class="q">
-              <label class="q-l" for="d-p2">상세 요청 <em>자유 작성</em></label>
-              <textarea class="inp" id="d-p2" name="목공_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
+                <div class="q">
+                  <label class="q-l" for="d-p2">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="inp" id="d-p2" name="목공_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
+                </div>
+                <div class="q">
+                  <label class="q-l" for="b-p2">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="inp" id="b-p2" type="text" name="목공_희망 브랜드·자재·모델" placeholder="예: 영림 도어, 예림, 한솔, 우딘 등">
+                </div>
+              </section>
             </div>
-            <div class="q">
-              <label class="q-l" for="b-p2">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
-              <input class="inp" id="b-p2" type="text" name="목공_희망 브랜드·자재·모델" placeholder="예: 영림 도어, 예림, 한솔, 우딘 등">
-            </div>
-          </section>
+          </div>
 
           <!-- 03 필름 -->
-          <section class="card rv" id="p3" aria-labelledby="h-p3">
-            <header class="card-h">
-              <span class="cnum" aria-hidden="true">03</span>
-              <div>
-                <p class="cen">Interior Film</p>
-                <h2 id="h-p3">필름 <span style="font-weight:400;font-size:.72em;color:var(--taupe);letter-spacing:.02em">(인테리어 필름)</span></h2>
-              </div>
-            </header>
+          <div class="acc" data-trade="film" aria-hidden="true">
+            <div class="acc-in">
+              <section class="card trade-card" id="p3" aria-labelledby="h-p3">
+                <header class="card-h">
+                  <span class="cnum" aria-hidden="true">03</span>
+                  <div>
+                    <p class="cen">Interior Film</p>
+                    <h2 id="h-p3">필름 <span style="font-weight:400;font-size:.72em;color:var(--taupe);letter-spacing:.02em">(인테리어 필름)</span></h2>
+                  </div>
+                  <button class="fold-btn" type="button" aria-label="필름 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
 
-            <div class="q">
-              <fieldset>
-                <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
-                <div class="opts">
-                  <label class="opt"><input type="checkbox" name="필름_작업 범위" value="현관문 내부(외부 제외)"><span class="box" aria-hidden="true"></span><span class="tx">현관문 내부(외부 제외)</span></label>
-                  <label class="opt"><input type="checkbox" name="필름_작업 범위" value="방문·문틀 전체"><span class="box" aria-hidden="true"></span><span class="tx">방문·문틀 전체</span></label>
-                  <label class="opt"><input type="checkbox" name="필름_작업 범위" value="거실·방 샷시 내부"><span class="box" aria-hidden="true"></span><span class="tx">거실·방 샷시 내부</span></label>
-                  <label class="opt"><input type="checkbox" name="필름_작업 범위" value="몰딩·걸레받이"><span class="box" aria-hidden="true"></span><span class="tx">몰딩·걸레받이</span></label>
-                  <label class="opt"><input type="checkbox" name="필름_작업 범위" value="싱크대·상하부장 도어"><span class="box" aria-hidden="true"></span><span class="tx">싱크대·상하부장 도어</span></label>
-                  <label class="opt"><input type="checkbox" name="필름_작업 범위" value="붙박이장·신발장 도어"><span class="box" aria-hidden="true"></span><span class="tx">붙박이장·신발장 도어</span></label>
-                  <label class="opt"><input type="checkbox" name="필름_작업 범위" value="아트월·등박스·기둥"><span class="box" aria-hidden="true"></span><span class="tx">아트월·등박스·기둥</span></label>
-                  <label class="opt"><input type="checkbox" name="필름_작업 범위" value="중문 프레임"><span class="box" aria-hidden="true"></span><span class="tx">중문 프레임</span></label>
-                  <label class="opt" data-none><input type="checkbox" name="필름_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="opts">
+                      <label class="opt"><input type="checkbox" name="필름_작업 범위" value="현관문 내부(외부 제외)"><span class="box" aria-hidden="true"></span><span class="tx">현관문 내부(외부 제외)</span></label>
+                      <label class="opt"><input type="checkbox" name="필름_작업 범위" value="방문·문틀 전체"><span class="box" aria-hidden="true"></span><span class="tx">방문·문틀 전체</span></label>
+                      <label class="opt"><input type="checkbox" name="필름_작업 범위" value="거실·방 샷시 내부"><span class="box" aria-hidden="true"></span><span class="tx">거실·방 샷시 내부</span></label>
+                      <label class="opt"><input type="checkbox" name="필름_작업 범위" value="몰딩·걸레받이"><span class="box" aria-hidden="true"></span><span class="tx">몰딩·걸레받이</span></label>
+                      <label class="opt"><input type="checkbox" name="필름_작업 범위" value="싱크대·상하부장 도어"><span class="box" aria-hidden="true"></span><span class="tx">싱크대·상하부장 도어</span></label>
+                      <label class="opt"><input type="checkbox" name="필름_작업 범위" value="붙박이장·신발장 도어"><span class="box" aria-hidden="true"></span><span class="tx">붙박이장·신발장 도어</span></label>
+                      <label class="opt"><input type="checkbox" name="필름_작업 범위" value="아트월·등박스·기둥"><span class="box" aria-hidden="true"></span><span class="tx">아트월·등박스·기둥</span></label>
+                      <label class="opt"><input type="checkbox" name="필름_작업 범위" value="중문 프레임"><span class="box" aria-hidden="true"></span><span class="tx">중문 프레임</span></label>
+                      <label class="opt" data-none><input type="checkbox" name="필름_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
                 </div>
-              </fieldset>
-            </div>
 
-            <div class="q">
-              <label class="q-l" for="d-p3">상세 요청 <em>자유 작성</em></label>
-              <textarea class="inp" id="d-p3" name="필름_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
+                <div class="q">
+                  <label class="q-l" for="d-p3">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="inp" id="d-p3" name="필름_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
+                </div>
+                <div class="q">
+                  <label class="q-l" for="b-p3">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="inp" id="b-p3" type="text" name="필름_희망 브랜드·자재·모델" placeholder="예: LX Z:IN 베니프, 영림 필름, 현대 L&amp;C 보닥 등 + 컬러번호 예: PS160, ES112 등">
+                </div>
+              </section>
             </div>
-            <div class="q">
-              <label class="q-l" for="b-p3">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
-              <input class="inp" id="b-p3" type="text" name="필름_희망 브랜드·자재·모델" placeholder="예: LX Z:IN 베니프, 영림 필름, 현대 L&amp;C 보닥 등 + 컬러번호 예: PS160, ES112 등">
-            </div>
-          </section>
+          </div>
 
           <!-- 04 가구 -->
-          <section class="card rv" id="p4" aria-labelledby="h-p4">
-            <header class="card-h">
-              <span class="cnum" aria-hidden="true">04</span>
-              <div>
-                <p class="cen">Furniture &amp; Storage</p>
-                <h2 id="h-p4">가구 <span style="font-weight:400;font-size:.72em;color:var(--taupe);letter-spacing:.02em">(주방·수납)</span></h2>
-              </div>
-            </header>
+          <div class="acc" data-trade="furniture" aria-hidden="true">
+            <div class="acc-in">
+              <section class="card trade-card" id="p4" aria-labelledby="h-p4">
+                <header class="card-h">
+                  <span class="cnum" aria-hidden="true">04</span>
+                  <div>
+                    <p class="cen">Furniture &amp; Storage</p>
+                    <h2 id="h-p4">가구 <span style="font-weight:400;font-size:.72em;color:var(--taupe);letter-spacing:.02em">(주방·수납)</span></h2>
+                  </div>
+                  <button class="fold-btn" type="button" aria-label="가구 (주방·수납) 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
 
-            <div class="q">
-              <fieldset>
-                <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
-                <div class="opts">
-                  <label class="opt"><input type="checkbox" name="가구_작업 범위" value="주방 싱크대(상·하부장)"><span class="box" aria-hidden="true"></span><span class="tx">주방 싱크대(상·하부장)</span></label>
-                  <label class="opt"><input type="checkbox" name="가구_작업 범위" value="아일랜드·보조주방"><span class="box" aria-hidden="true"></span><span class="tx">아일랜드·보조주방</span></label>
-                  <label class="opt"><input type="checkbox" name="가구_작업 범위" value="냉장고장·홈바장"><span class="box" aria-hidden="true"></span><span class="tx">냉장고장·홈바장</span></label>
-                  <label class="opt"><input type="checkbox" name="가구_작업 범위" value="키큰장·밥솥·오븐장"><span class="box" aria-hidden="true"></span><span class="tx">키큰장·밥솥·오븐장</span></label>
-                  <label class="opt"><input type="checkbox" name="가구_작업 범위" value="붙박이장·드레스룸(시스템행거)"><span class="box" aria-hidden="true"></span><span class="tx">붙박이장·드레스룸(시스템행거)</span></label>
-                  <label class="opt"><input type="checkbox" name="가구_작업 범위" value="현관 신발장(하부 띄움·간접등)"><span class="box" aria-hidden="true"></span><span class="tx">현관 신발장(하부 띄움·간접등)</span></label>
-                  <label class="opt"><input type="checkbox" name="가구_작업 범위" value="팬트리·수납장·화장대"><span class="box" aria-hidden="true"></span><span class="tx">팬트리·수납장·화장대</span></label>
-                  <label class="opt"><input type="checkbox" name="가구_작업 범위" value="세탁실·베란다 수납장"><span class="box" aria-hidden="true"></span><span class="tx">세탁실·베란다 수납장</span></label>
-                  <label class="opt" data-none><input type="checkbox" name="가구_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="opts">
+                      <label class="opt"><input type="checkbox" name="가구_작업 범위" value="주방 싱크대(상·하부장)"><span class="box" aria-hidden="true"></span><span class="tx">주방 싱크대(상·하부장)</span></label>
+                      <label class="opt"><input type="checkbox" name="가구_작업 범위" value="아일랜드·보조주방"><span class="box" aria-hidden="true"></span><span class="tx">아일랜드·보조주방</span></label>
+                      <label class="opt"><input type="checkbox" name="가구_작업 범위" value="냉장고장·홈바장"><span class="box" aria-hidden="true"></span><span class="tx">냉장고장·홈바장</span></label>
+                      <label class="opt"><input type="checkbox" name="가구_작업 범위" value="키큰장·밥솥·오븐장"><span class="box" aria-hidden="true"></span><span class="tx">키큰장·밥솥·오븐장</span></label>
+                      <label class="opt"><input type="checkbox" name="가구_작업 범위" value="붙박이장·드레스룸(시스템행거)"><span class="box" aria-hidden="true"></span><span class="tx">붙박이장·드레스룸(시스템행거)</span></label>
+                      <label class="opt"><input type="checkbox" name="가구_작업 범위" value="현관 신발장(하부 띄움·간접등)"><span class="box" aria-hidden="true"></span><span class="tx">현관 신발장(하부 띄움·간접등)</span></label>
+                      <label class="opt"><input type="checkbox" name="가구_작업 범위" value="팬트리·수납장·화장대"><span class="box" aria-hidden="true"></span><span class="tx">팬트리·수납장·화장대</span></label>
+                      <label class="opt"><input type="checkbox" name="가구_작업 범위" value="세탁실·베란다 수납장"><span class="box" aria-hidden="true"></span><span class="tx">세탁실·베란다 수납장</span></label>
+                      <label class="opt" data-none><input type="checkbox" name="가구_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
                 </div>
-              </fieldset>
-            </div>
 
-            <div class="q">
-              <fieldset>
-                <legend class="q-l">빌트인 가전 예정 <em>복수 선택 · 지금 정하지 않아도 괜찮아요</em></legend>
-                <div class="opts">
-                  <label class="opt"><input type="checkbox" name="가구_빌트인 가전 예정" value="식기세척기"><span class="box" aria-hidden="true"></span><span class="tx">식기세척기</span></label>
-                  <label class="opt"><input type="checkbox" name="가구_빌트인 가전 예정" value="인덕션"><span class="box" aria-hidden="true"></span><span class="tx">인덕션</span></label>
-                  <label class="opt"><input type="checkbox" name="가구_빌트인 가전 예정" value="로봇청소기장"><span class="box" aria-hidden="true"></span><span class="tx">로봇청소기장</span></label>
-                  <label class="opt"><input type="checkbox" name="가구_빌트인 가전 예정" value="정수기·음식물처리기"><span class="box" aria-hidden="true"></span><span class="tx">정수기·음식물처리기</span></label>
-                  <label class="opt"><input type="checkbox" name="가구_빌트인 가전 예정" value="워시타워"><span class="box" aria-hidden="true"></span><span class="tx">워시타워</span></label>
-                  <label class="opt" data-none><input type="checkbox" name="가구_빌트인 가전 예정" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">빌트인 가전 예정 <em>복수 선택 · 지금 정하지 않아도 괜찮아요</em></legend>
+                    <div class="opts">
+                      <label class="opt"><input type="checkbox" name="가구_빌트인 가전 예정" value="식기세척기"><span class="box" aria-hidden="true"></span><span class="tx">식기세척기</span></label>
+                      <label class="opt"><input type="checkbox" name="가구_빌트인 가전 예정" value="인덕션"><span class="box" aria-hidden="true"></span><span class="tx">인덕션</span></label>
+                      <label class="opt"><input type="checkbox" name="가구_빌트인 가전 예정" value="로봇청소기장"><span class="box" aria-hidden="true"></span><span class="tx">로봇청소기장</span></label>
+                      <label class="opt"><input type="checkbox" name="가구_빌트인 가전 예정" value="정수기·음식물처리기"><span class="box" aria-hidden="true"></span><span class="tx">정수기·음식물처리기</span></label>
+                      <label class="opt"><input type="checkbox" name="가구_빌트인 가전 예정" value="워시타워"><span class="box" aria-hidden="true"></span><span class="tx">워시타워</span></label>
+                      <label class="opt" data-none><input type="checkbox" name="가구_빌트인 가전 예정" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
                 </div>
-              </fieldset>
-            </div>
 
-            <div class="q">
-              <label class="q-l" for="d-p4">상세 요청 <em>자유 작성</em></label>
-              <textarea class="inp" id="d-p4" name="가구_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
+                <div class="q">
+                  <label class="q-l" for="d-p4">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="inp" id="d-p4" name="가구_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
+                </div>
+                <div class="q">
+                  <label class="q-l" for="b-p4">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="inp" id="b-p4" type="text" name="가구_희망 브랜드·자재·모델" placeholder="예: 한솔 도브화이트·포그그레이, 영림, 에넥스, 한샘, LX 오로라·하이막스 상판, 백조 사각볼 등">
+                </div>
+              </section>
             </div>
-            <div class="q">
-              <label class="q-l" for="b-p4">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
-              <input class="inp" id="b-p4" type="text" name="가구_희망 브랜드·자재·모델" placeholder="예: 한솔 도브화이트·포그그레이, 영림, 에넥스, 한샘, LX 오로라·하이막스 상판, 백조 사각볼 등">
-            </div>
-          </section>
+          </div>
 
           <!-- 05 도배 -->
-          <section class="card rv" id="p5" aria-labelledby="h-p5">
-            <header class="card-h">
-              <span class="cnum" aria-hidden="true">05</span>
-              <div>
-                <p class="cen">Wallpaper</p>
-                <h2 id="h-p5">도배</h2>
-              </div>
-            </header>
+          <div class="acc" data-trade="wallpaper" aria-hidden="true">
+            <div class="acc-in">
+              <section class="card trade-card" id="p5" aria-labelledby="h-p5">
+                <header class="card-h">
+                  <span class="cnum" aria-hidden="true">05</span>
+                  <div>
+                    <p class="cen">Wallpaper</p>
+                    <h2 id="h-p5">도배</h2>
+                  </div>
+                  <button class="fold-btn" type="button" aria-label="도배 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
 
-            <div class="q">
-              <fieldset>
-                <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
-                <div class="opts">
-                  <label class="opt"><input type="checkbox" name="도배_작업 범위" value="집 전체 (천장 포함)"><span class="box" aria-hidden="true"></span><span class="tx">집 전체 (천장 포함)</span></label>
-                  <label class="opt"><input type="checkbox" name="도배_작업 범위" value="집 전체 (벽면만)"><span class="box" aria-hidden="true"></span><span class="tx">집 전체 (벽면만)</span></label>
-                  <label class="opt"><input type="checkbox" name="도배_작업 범위" value="거실·주방만"><span class="box" aria-hidden="true"></span><span class="tx">거실·주방만</span></label>
-                  <label class="opt"><input type="checkbox" name="도배_작업 범위" value="방별 부분 도배"><span class="box" aria-hidden="true"></span><span class="tx">방별 부분 도배</span></label>
-                  <label class="opt"><input type="checkbox" name="도배_작업 범위" value="기존 벽지 제거·초배 작업 포함"><span class="box" aria-hidden="true"></span><span class="tx">기존 벽지 제거·초배 작업 포함</span></label>
-                  <label class="opt"><input type="checkbox" name="도배_작업 범위" value="방별 포인트 컬러·투톤"><span class="box" aria-hidden="true"></span><span class="tx">방별 포인트 컬러·투톤</span></label>
-                  <label class="opt" data-none><input type="checkbox" name="도배_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="opts">
+                      <label class="opt"><input type="checkbox" name="도배_작업 범위" value="집 전체 (천장 포함)"><span class="box" aria-hidden="true"></span><span class="tx">집 전체 (천장 포함)</span></label>
+                      <label class="opt"><input type="checkbox" name="도배_작업 범위" value="집 전체 (벽면만)"><span class="box" aria-hidden="true"></span><span class="tx">집 전체 (벽면만)</span></label>
+                      <label class="opt"><input type="checkbox" name="도배_작업 범위" value="거실·주방만"><span class="box" aria-hidden="true"></span><span class="tx">거실·주방만</span></label>
+                      <label class="opt"><input type="checkbox" name="도배_작업 범위" value="방별 부분 도배"><span class="box" aria-hidden="true"></span><span class="tx">방별 부분 도배</span></label>
+                      <label class="opt"><input type="checkbox" name="도배_작업 범위" value="기존 벽지 제거·초배 작업 포함"><span class="box" aria-hidden="true"></span><span class="tx">기존 벽지 제거·초배 작업 포함</span></label>
+                      <label class="opt"><input type="checkbox" name="도배_작업 범위" value="방별 포인트 컬러·투톤"><span class="box" aria-hidden="true"></span><span class="tx">방별 포인트 컬러·투톤</span></label>
+                      <label class="opt" data-none><input type="checkbox" name="도배_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
                 </div>
-              </fieldset>
-            </div>
 
-            <div class="q">
-              <fieldset>
-                <legend class="q-l">자재 선택 <em>하나만 선택</em></legend>
-                <div class="chips">
-                  <label class="chip"><input type="radio" name="도배_자재 선택" value="실크 벽지(표준)"><span>실크 벽지(표준)</span></label>
-                  <label class="chip"><input type="radio" name="도배_자재 선택" value="프리미엄 무광 실크(디아망·베스띠 등)"><span>프리미엄 무광 실크(디아망·베스띠 등)</span></label>
-                  <label class="chip"><input type="radio" name="도배_자재 선택" value="합지"><span>합지</span></label>
-                  <label class="chip"><input type="radio" name="도배_자재 선택" value="상담 후 추천 희망"><span>상담 후 추천 희망</span></label>
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">자재 선택 <em>하나만 선택</em></legend>
+                    <div class="chips">
+                      <label class="chip"><input type="radio" name="도배_자재 선택" value="실크 벽지(표준)"><span>실크 벽지(표준)</span></label>
+                      <label class="chip"><input type="radio" name="도배_자재 선택" value="프리미엄 무광 실크(디아망·베스띠 등)"><span>프리미엄 무광 실크(디아망·베스띠 등)</span></label>
+                      <label class="chip"><input type="radio" name="도배_자재 선택" value="합지"><span>합지</span></label>
+                      <label class="chip"><input type="radio" name="도배_자재 선택" value="상담 후 추천 희망"><span>상담 후 추천 희망</span></label>
+                    </div>
+                  </fieldset>
                 </div>
-              </fieldset>
-            </div>
 
-            <div class="q">
-              <label class="q-l" for="d-p5">상세 요청 <em>자유 작성</em></label>
-              <textarea class="inp" id="d-p5" name="도배_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
-            </div>
-            <div class="q">
-              <label class="q-l" for="b-p5">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
-              <input class="inp" id="b-p5" type="text" name="도배_희망 브랜드·자재·모델" placeholder="예: LX Z:IN 디아망, 개나리벽지, 신한벽지, 서울벽지 + 품번">
-            </div>
-          </section>
-
-          <!-- 06 기타 · 추가 공정 -->
-          <section class="card rv" id="p6" aria-labelledby="h-p6">
-            <header class="card-h">
-              <span class="cnum" aria-hidden="true">06</span>
-              <div>
-                <p class="cen">Etc. &amp; Extra</p>
-                <h2 id="h-p6">기타 · 추가 공정 <span style="font-weight:400;font-size:.66em;color:var(--taupe);letter-spacing:.02em">(필요 시 선택)</span></h2>
-              </div>
-            </header>
-
-            <div class="q">
-              <fieldset>
-                <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
-                <div class="opts">
-                  <label class="opt"><input type="checkbox" name="기타·추가 공정_작업 범위" value="바닥재(강마루·장판·타일마루)"><span class="box" aria-hidden="true"></span><span class="tx">바닥재(강마루·장판·타일마루)</span></label>
-                  <label class="opt"><input type="checkbox" name="기타·추가 공정_작업 범위" value="타일(주방 벽·현관·발코니)"><span class="box" aria-hidden="true"></span><span class="tx">타일(주방 벽·현관·발코니)</span></label>
-                  <label class="opt"><input type="checkbox" name="기타·추가 공정_작업 범위" value="욕실 리모델링"><span class="box" aria-hidden="true"></span><span class="tx">욕실 리모델링</span></label>
-                  <label class="opt"><input type="checkbox" name="기타·추가 공정_작업 범위" value="철거·폐기물 처리"><span class="box" aria-hidden="true"></span><span class="tx">철거·폐기물 처리</span></label>
-                  <label class="opt"><input type="checkbox" name="기타·추가 공정_작업 범위" value="입주청소"><span class="box" aria-hidden="true"></span><span class="tx">입주청소</span></label>
-                  <label class="opt"><input type="checkbox" name="기타·추가 공정_작업 범위" value="탄성코트·결로 페인트"><span class="box" aria-hidden="true"></span><span class="tx">탄성코트·결로 페인트</span></label>
-                  <label class="opt" data-none><input type="checkbox" name="기타·추가 공정_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                <div class="q">
+                  <label class="q-l" for="d-p5">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="inp" id="d-p5" name="도배_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
                 </div>
-              </fieldset>
+                <div class="q">
+                  <label class="q-l" for="b-p5">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="inp" id="b-p5" type="text" name="도배_희망 브랜드·자재·모델" placeholder="예: LX Z:IN 디아망, 개나리벽지, 신한벽지, 서울벽지 + 품번">
+                </div>
+              </section>
             </div>
+          </div>
 
-            <div class="q">
-              <label class="q-l" for="d-p6">상세 요청 <em>자유 작성</em></label>
-              <textarea class="inp" id="d-p6" name="기타·추가 공정_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
+          <!-- 06 철거 · 설비 -->
+          <div class="acc" data-trade="demo" aria-hidden="true">
+            <div class="acc-in">
+              <section class="card trade-card" id="p6" aria-labelledby="h-p6">
+                <header class="card-h">
+                  <span class="cnum" aria-hidden="true">06</span>
+                  <div>
+                    <p class="cen">Demolition &amp; Plumbing</p>
+                    <h2 id="h-p6">철거 · 설비</h2>
+                  </div>
+                  <button class="fold-btn" type="button" aria-label="철거 · 설비 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="opts">
+                      <label class="opt"><input type="checkbox" name="철거·설비_작업 범위" value="바닥 철거(마루·장판)"><span class="box" aria-hidden="true"></span><span class="tx">바닥 철거(마루·장판)</span></label>
+                      <label class="opt"><input type="checkbox" name="철거·설비_작업 범위" value="욕실 올철거(벽·바닥 타일까지)"><span class="box" aria-hidden="true"></span><span class="tx">욕실 올철거(벽·바닥 타일까지)</span></label>
+                      <label class="opt"><input type="checkbox" name="철거·설비_작업 범위" value="욕실 기본 철거(도기류만)"><span class="box" aria-hidden="true"></span><span class="tx">욕실 기본 철거(도기류만)</span></label>
+                      <label class="opt"><input type="checkbox" name="철거·설비_작업 범위" value="싱크대·붙박이장 철거"><span class="box" aria-hidden="true"></span><span class="tx">싱크대·붙박이장 철거</span></label>
+                      <label class="opt"><input type="checkbox" name="철거·설비_작업 범위" value="가벽·문틀 철거"><span class="box" aria-hidden="true"></span><span class="tx">가벽·문틀 철거</span></label>
+                      <label class="opt"><input type="checkbox" name="철거·설비_작업 범위" value="발코니 확장 철거"><span class="box" aria-hidden="true"></span><span class="tx">발코니 확장 철거</span></label>
+                      <label class="opt"><input type="checkbox" name="철거·설비_작업 범위" value="설비·배관 이설"><span class="box" aria-hidden="true"></span><span class="tx">설비·배관 이설</span></label>
+                      <label class="opt"><input type="checkbox" name="철거·설비_작업 범위" value="폐기물 처리"><span class="box" aria-hidden="true"></span><span class="tx">폐기물 처리</span></label>
+                      <label class="opt" data-none><input type="checkbox" name="철거·설비_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="q">
+                  <label class="q-l" for="d-p6">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="inp" id="d-p6" name="철거·설비_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
+                </div>
+                <div class="q">
+                  <label class="q-l" for="b-p6">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="inp" id="b-p6" type="text" name="철거·설비_희망 브랜드·자재·모델" placeholder="예: 배관·밸브 자재, 사다리차·용달 필요 여부 등">
+                </div>
+              </section>
             </div>
-            <div class="q">
-              <label class="q-l" for="b-p6">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
-              <input class="inp" id="b-p6" type="text" name="기타·추가 공정_희망 브랜드·자재·모델" placeholder="예: 동화마루 진 그란데, 구정마루, 아덱스 줄눈, 영림 바이오실리콘 등">
+          </div>
+
+          <!-- 07 타일 -->
+          <div class="acc" data-trade="tile" aria-hidden="true">
+            <div class="acc-in">
+              <section class="card trade-card" id="p7" aria-labelledby="h-p7">
+                <header class="card-h">
+                  <span class="cnum" aria-hidden="true">07</span>
+                  <div>
+                    <p class="cen">Tile</p>
+                    <h2 id="h-p7">타일</h2>
+                  </div>
+                  <button class="fold-btn" type="button" aria-label="타일 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="opts">
+                      <label class="opt"><input type="checkbox" name="타일_작업 범위" value="주방 벽 타일"><span class="box" aria-hidden="true"></span><span class="tx">주방 벽 타일</span></label>
+                      <label class="opt"><input type="checkbox" name="타일_작업 범위" value="현관 바닥 타일"><span class="box" aria-hidden="true"></span><span class="tx">현관 바닥 타일</span></label>
+                      <label class="opt"><input type="checkbox" name="타일_작업 범위" value="베란다·다용도실 바닥 타일"><span class="box" aria-hidden="true"></span><span class="tx">베란다·다용도실 바닥 타일</span></label>
+                      <label class="opt"><input type="checkbox" name="타일_작업 범위" value="욕실 벽·바닥 타일"><span class="box" aria-hidden="true"></span><span class="tx">욕실 벽·바닥 타일</span></label>
+                      <label class="opt"><input type="checkbox" name="타일_작업 범위" value="아트월 대형 타일"><span class="box" aria-hidden="true"></span><span class="tx">아트월 대형 타일</span></label>
+                      <label class="opt"><input type="checkbox" name="타일_작업 범위" value="기존 타일 위 덧방"><span class="box" aria-hidden="true"></span><span class="tx">기존 타일 위 덧방</span></label>
+                      <label class="opt"><input type="checkbox" name="타일_작업 범위" value="졸리컷·메지 색상 지정"><span class="box" aria-hidden="true"></span><span class="tx">졸리컷·메지 색상 지정</span></label>
+                      <label class="opt" data-none><input type="checkbox" name="타일_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="q">
+                  <label class="q-l" for="d-p7">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="inp" id="d-p7" name="타일_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
+                </div>
+                <div class="q">
+                  <label class="q-l" for="b-p7">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="inp" id="b-p7" type="text" name="타일_희망 브랜드·자재·모델" placeholder="예: 포세린 타일 600×1200, 아덱스 메지, 졸리컷 등">
+                </div>
+              </section>
             </div>
-          </section>
+          </div>
+
+          <!-- 08 욕실 -->
+          <div class="acc" data-trade="bath" aria-hidden="true">
+            <div class="acc-in">
+              <section class="card trade-card" id="p8" aria-labelledby="h-p8">
+                <header class="card-h">
+                  <span class="cnum" aria-hidden="true">08</span>
+                  <div>
+                    <p class="cen">Bathroom</p>
+                    <h2 id="h-p8">욕실</h2>
+                  </div>
+                  <button class="fold-btn" type="button" aria-label="욕실 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="opts">
+                      <label class="opt"><input type="checkbox" name="욕실_작업 범위" value="공용(거실) 욕실"><span class="box" aria-hidden="true"></span><span class="tx">공용(거실) 욕실</span></label>
+                      <label class="opt"><input type="checkbox" name="욕실_작업 범위" value="안방(부부) 욕실"><span class="box" aria-hidden="true"></span><span class="tx">안방(부부) 욕실</span></label>
+                      <label class="opt"><input type="checkbox" name="욕실_작업 범위" value="도기류 교체(양변기·세면대)"><span class="box" aria-hidden="true"></span><span class="tx">도기류 교체(양변기·세면대)</span></label>
+                      <label class="opt"><input type="checkbox" name="욕실_작업 범위" value="욕조 철거·샤워부스(조적파티션)"><span class="box" aria-hidden="true"></span><span class="tx">욕조 철거·샤워부스(조적파티션)</span></label>
+                      <label class="opt"><input type="checkbox" name="욕실_작업 범위" value="수전·샤워기·액세서리(무광 니켈·크롬 등)"><span class="box" aria-hidden="true"></span><span class="tx">수전·샤워기·액세서리(무광 니켈·크롬 등)</span></label>
+                      <label class="opt"><input type="checkbox" name="욕실_작업 범위" value="젠다이·거울장·하부장"><span class="box" aria-hidden="true"></span><span class="tx">젠다이·거울장·하부장</span></label>
+                      <label class="opt"><input type="checkbox" name="욕실_작업 범위" value="환풍기(힘펠 등)"><span class="box" aria-hidden="true"></span><span class="tx">환풍기(힘펠 등)</span></label>
+                      <label class="opt"><input type="checkbox" name="욕실_작업 범위" value="방수 — 1차 액체 방수"><span class="box" aria-hidden="true"></span><span class="tx">방수 — 1차 액체 방수</span></label>
+                      <label class="opt"><input type="checkbox" name="욕실_작업 범위" value="방수 — 2차 고마스"><span class="box" aria-hidden="true"></span><span class="tx">방수 — 2차 고마스</span></label>
+                      <label class="opt"><input type="checkbox" name="욕실_작업 범위" value="방수 — 2차 아덱스"><span class="box" aria-hidden="true"></span><span class="tx">방수 — 2차 아덱스</span></label>
+                      <label class="opt" data-none><input type="checkbox" name="욕실_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="q">
+                  <label class="q-l" for="d-p8">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="inp" id="d-p8" name="욕실_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
+                </div>
+                <div class="q">
+                  <label class="q-l" for="b-p8">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="inp" id="b-p8" type="text" name="욕실_희망 브랜드·자재·모델" placeholder="예: 대림바스·계림, 힘펠 환풍기, 고마스·아덱스 방수, 무광 니켈 수전 등">
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 09 바닥 (마루·장판) -->
+          <div class="acc" data-trade="floor" aria-hidden="true">
+            <div class="acc-in">
+              <section class="card trade-card" id="p9" aria-labelledby="h-p9">
+                <header class="card-h">
+                  <span class="cnum" aria-hidden="true">09</span>
+                  <div>
+                    <p class="cen">Flooring</p>
+                    <h2 id="h-p9">바닥 <span class="h-sub">(마루·장판)</span></h2>
+                  </div>
+                  <button class="fold-btn" type="button" aria-label="바닥 (마루·장판) 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="opts">
+                      <label class="opt"><input type="checkbox" name="바닥_작업 범위" value="강마루"><span class="box" aria-hidden="true"></span><span class="tx">강마루</span></label>
+                      <label class="opt"><input type="checkbox" name="바닥_작업 범위" value="원목·엔지니어링 마루"><span class="box" aria-hidden="true"></span><span class="tx">원목·엔지니어링 마루</span></label>
+                      <label class="opt"><input type="checkbox" name="바닥_작업 범위" value="타일마루(정사각 스톤)"><span class="box" aria-hidden="true"></span><span class="tx">타일마루(정사각 스톤)</span></label>
+                      <label class="opt"><input type="checkbox" name="바닥_작업 범위" value="장판(2.2T~5.0T)"><span class="box" aria-hidden="true"></span><span class="tx">장판(2.2T~5.0T)</span></label>
+                      <label class="opt"><input type="checkbox" name="바닥_작업 범위" value="데코타일"><span class="box" aria-hidden="true"></span><span class="tx">데코타일</span></label>
+                      <label class="opt"><input type="checkbox" name="바닥_작업 범위" value="걸레받이·몰딩 마감 맞춤"><span class="box" aria-hidden="true"></span><span class="tx">걸레받이·몰딩 마감 맞춤</span></label>
+                      <label class="opt"><input type="checkbox" name="바닥_작업 범위" value="수평몰탈(단차 보정)"><span class="box" aria-hidden="true"></span><span class="tx">수평몰탈(단차 보정)</span></label>
+                      <label class="opt"><input type="checkbox" name="바닥_작업 범위" value="마루 샌딩·보수"><span class="box" aria-hidden="true"></span><span class="tx">마루 샌딩·보수</span></label>
+                      <label class="opt" data-none><input type="checkbox" name="바닥_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="q">
+                  <label class="q-l" for="d-p9">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="inp" id="d-p9" name="바닥_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
+                </div>
+                <div class="q">
+                  <label class="q-l" for="b-p9">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="inp" id="b-p9" type="text" name="바닥_희망 브랜드·자재·모델" placeholder="예: 동화마루 진 그란데, 구정마루, LX Z:IN 장판, 수평몰탈(셀프레벨링) 등">
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 10 샷시 (창호) -->
+          <div class="acc" data-trade="window" aria-hidden="true">
+            <div class="acc-in">
+              <section class="card trade-card" id="p10" aria-labelledby="h-p10">
+                <header class="card-h">
+                  <span class="cnum" aria-hidden="true">10</span>
+                  <div>
+                    <p class="cen">Windows</p>
+                    <h2 id="h-p10">샷시 <span class="h-sub">(창호)</span></h2>
+                  </div>
+                  <button class="fold-btn" type="button" aria-label="샷시 (창호) 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="opts">
+                      <label class="opt"><input type="checkbox" name="샷시_작업 범위" value="전체 샷시 교체"><span class="box" aria-hidden="true"></span><span class="tx">전체 샷시 교체</span></label>
+                      <label class="opt"><input type="checkbox" name="샷시_작업 범위" value="거실 확장 샷시"><span class="box" aria-hidden="true"></span><span class="tx">거실 확장 샷시</span></label>
+                      <label class="opt"><input type="checkbox" name="샷시_작업 범위" value="방·주방·발코니 부분 샷시"><span class="box" aria-hidden="true"></span><span class="tx">방·주방·발코니 부분 샷시</span></label>
+                      <label class="opt"><input type="checkbox" name="샷시_작업 범위" value="터닝도어 교체"><span class="box" aria-hidden="true"></span><span class="tx">터닝도어 교체</span></label>
+                      <label class="opt"><input type="checkbox" name="샷시_작업 범위" value="로이유리·삼중유리 업그레이드"><span class="box" aria-hidden="true"></span><span class="tx">로이유리·삼중유리 업그레이드</span></label>
+                      <label class="opt"><input type="checkbox" name="샷시_작업 범위" value="샷시 실리콘 코킹 재시공"><span class="box" aria-hidden="true"></span><span class="tx">샷시 실리콘 코킹 재시공</span></label>
+                      <label class="opt"><input type="checkbox" name="샷시_작업 범위" value="방충망·모헤어 교체"><span class="box" aria-hidden="true"></span><span class="tx">방충망·모헤어 교체</span></label>
+                      <label class="opt" data-none><input type="checkbox" name="샷시_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="q">
+                  <label class="q-l" for="d-p10">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="inp" id="d-p10" name="샷시_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
+                </div>
+                <div class="q">
+                  <label class="q-l" for="b-p10">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="inp" id="b-p10" type="text" name="샷시_희망 브랜드·자재·모델" placeholder="예: LX Z:IN·KCC 샷시 색상, 로이유리·삼중유리, 터닝도어 브랜드 등">
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 11 중문 -->
+          <div class="acc" data-trade="door" aria-hidden="true">
+            <div class="acc-in">
+              <section class="card trade-card" id="p11" aria-labelledby="h-p11">
+                <header class="card-h">
+                  <span class="cnum" aria-hidden="true">11</span>
+                  <div>
+                    <p class="cen">Interior Door</p>
+                    <h2 id="h-p11">중문</h2>
+                  </div>
+                  <button class="fold-btn" type="button" aria-label="중문 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="opts">
+                      <label class="opt"><input type="checkbox" name="중문_작업 범위" value="슬림 여닫이 중문"><span class="box" aria-hidden="true"></span><span class="tx">슬림 여닫이 중문</span></label>
+                      <label class="opt"><input type="checkbox" name="중문_작업 범위" value="3연동 중문"><span class="box" aria-hidden="true"></span><span class="tx">3연동 중문</span></label>
+                      <label class="opt"><input type="checkbox" name="중문_작업 범위" value="원슬라이딩 중문"><span class="box" aria-hidden="true"></span><span class="tx">원슬라이딩 중문</span></label>
+                      <label class="opt"><input type="checkbox" name="중문_작업 범위" value="양개형(스윙) 중문"><span class="box" aria-hidden="true"></span><span class="tx">양개형(스윙) 중문</span></label>
+                      <label class="opt"><input type="checkbox" name="중문_작업 범위" value="자동문 옵션"><span class="box" aria-hidden="true"></span><span class="tx">자동문 옵션</span></label>
+                      <label class="opt" data-none><input type="checkbox" name="중문_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">유리 선택 <em>하나만 선택</em></legend>
+                    <div class="chips">
+                      <label class="chip"><input type="radio" name="중문_유리 선택" value="투명"><span>투명</span></label>
+                      <label class="chip"><input type="radio" name="중문_유리 선택" value="모루"><span>모루</span></label>
+                      <label class="chip"><input type="radio" name="중문_유리 선택" value="브론즈"><span>브론즈</span></label>
+                      <label class="chip"><input type="radio" name="중문_유리 선택" value="플룻"><span>플룻</span></label>
+                      <label class="chip"><input type="radio" name="중문_유리 선택" value="추천 희망"><span>추천 희망</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">프레임 색상 <em>하나만 선택</em></legend>
+                    <div class="chips">
+                      <label class="chip"><input type="radio" name="중문_프레임 색상" value="화이트"><span>화이트</span></label>
+                      <label class="chip"><input type="radio" name="중문_프레임 색상" value="우드"><span>우드</span></label>
+                      <label class="chip"><input type="radio" name="중문_프레임 색상" value="블랙"><span>블랙</span></label>
+                      <label class="chip"><input type="radio" name="중문_프레임 색상" value="샴페인골드"><span>샴페인골드</span></label>
+                      <label class="chip"><input type="radio" name="중문_프레임 색상" value="추천 희망"><span>추천 희망</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="q">
+                  <label class="q-l" for="d-p11">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="inp" id="d-p11" name="중문_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
+                </div>
+                <div class="q">
+                  <label class="q-l" for="b-p11">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="inp" id="b-p11" type="text" name="중문_희망 브랜드·자재·모델" placeholder="예: 중문 브랜드·모델, 유리(모루·브론즈), 프레임 색상(샴페인골드 등)">
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 12 탄성코트 · 입주청소 -->
+          <div class="acc" data-trade="extra" aria-hidden="true">
+            <div class="acc-in">
+              <section class="card trade-card" id="p12" aria-labelledby="h-p12">
+                <header class="card-h">
+                  <span class="cnum" aria-hidden="true">12</span>
+                  <div>
+                    <p class="cen">Coating &amp; Cleaning</p>
+                    <h2 id="h-p12">탄성코트 · 입주청소</h2>
+                  </div>
+                  <button class="fold-btn" type="button" aria-label="탄성코트 · 입주청소 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="opts">
+                      <label class="opt"><input type="checkbox" name="탄성코트·입주청소_작업 범위" value="발코니·세탁실 탄성코트(바이오세라믹)"><span class="box" aria-hidden="true"></span><span class="tx">발코니·세탁실 탄성코트(바이오세라믹)</span></label>
+                      <label class="opt"><input type="checkbox" name="탄성코트·입주청소_작업 범위" value="결로 방지·단열 페인트"><span class="box" aria-hidden="true"></span><span class="tx">결로 방지·단열 페인트</span></label>
+                      <label class="opt"><input type="checkbox" name="탄성코트·입주청소_작업 범위" value="입주청소"><span class="box" aria-hidden="true"></span><span class="tx">입주청소</span></label>
+                      <label class="opt"><input type="checkbox" name="탄성코트·입주청소_작업 범위" value="거주청소"><span class="box" aria-hidden="true"></span><span class="tx">거주청소</span></label>
+                      <label class="opt"><input type="checkbox" name="탄성코트·입주청소_작업 범위" value="줄눈 시공(욕실·현관·베란다)"><span class="box" aria-hidden="true"></span><span class="tx">줄눈 시공(욕실·현관·베란다)</span></label>
+                      <label class="opt"><input type="checkbox" name="탄성코트·입주청소_작업 범위" value="새집증후군 시공"><span class="box" aria-hidden="true"></span><span class="tx">새집증후군 시공</span></label>
+                      <label class="opt"><input type="checkbox" name="탄성코트·입주청소_작업 범위" value="실리콘 리폼"><span class="box" aria-hidden="true"></span><span class="tx">실리콘 리폼</span></label>
+                      <label class="opt" data-none><input type="checkbox" name="탄성코트·입주청소_작업 범위" value="해당 없음" data-none><span class="box" aria-hidden="true"></span><span class="tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="q">
+                  <label class="q-l" for="d-p12">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="inp" id="d-p12" name="탄성코트·입주청소_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요."></textarea>
+                </div>
+                <div class="q">
+                  <label class="q-l" for="b-p12">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="inp" id="b-p12" type="text" name="탄성코트·입주청소_희망 브랜드·자재·모델" placeholder="예: 바이오세라믹 탄성코트, 아덱스 줄눈, 영림 바이오실리콘 등">
+                </div>
+              </section>
+            </div>
+          </div>
 
           <!-- 레퍼런스 사진 · 링크 -->
           <section class="card rv" id="ref" aria-labelledby="h-ref">
             <header class="card-h">
-              <span class="cnum" aria-hidden="true">07</span>
+              <span class="cnum" aria-hidden="true">13</span>
               <div>
                 <p class="cen">Reference</p>
                 <h2 id="h-ref">레퍼런스 사진 · 링크</h2>
@@ -780,7 +1217,7 @@ textarea.inp{min-height:94px;resize:vertical;display:block}
           <!-- 꼭 챙기고 싶은 점 -->
           <section class="card rv" id="wish" aria-labelledby="h-wish">
             <header class="card-h">
-              <span class="cnum" aria-hidden="true">08</span>
+              <span class="cnum" aria-hidden="true">14</span>
               <div>
                 <p class="cen">One More Thing</p>
                 <h2 id="h-wish">꼭 챙기고 싶은 점</h2>
@@ -832,12 +1269,19 @@ textarea.inp{min-height:94px;resize:vertical;display:block}
 <!-- 우측 섹션 레일 -->
 <nav class="rail" aria-label="설문 섹션 바로가기">
   <a href="#info"><span>기본</span><i></i></a>
-  <a href="#p1"><span>전기</span><i></i></a>
-  <a href="#p2"><span>목공</span><i></i></a>
-  <a href="#p3"><span>필름</span><i></i></a>
-  <a href="#p4"><span>가구</span><i></i></a>
-  <a href="#p5"><span>도배</span><i></i></a>
-  <a href="#p6"><span>기타</span><i></i></a>
+  <a href="#trades"><span>공정</span><i></i></a>
+  <a href="#p1" data-trade="electric" hidden><span>전기</span><i></i></a>
+  <a href="#p2" data-trade="carpentry" hidden><span>목공</span><i></i></a>
+  <a href="#p3" data-trade="film" hidden><span>필름</span><i></i></a>
+  <a href="#p4" data-trade="furniture" hidden><span>가구</span><i></i></a>
+  <a href="#p5" data-trade="wallpaper" hidden><span>도배</span><i></i></a>
+  <a href="#p6" data-trade="demo" hidden><span>철거</span><i></i></a>
+  <a href="#p7" data-trade="tile" hidden><span>타일</span><i></i></a>
+  <a href="#p8" data-trade="bath" hidden><span>욕실</span><i></i></a>
+  <a href="#p9" data-trade="floor" hidden><span>바닥</span><i></i></a>
+  <a href="#p10" data-trade="window" hidden><span>샷시</span><i></i></a>
+  <a href="#p11" data-trade="door" hidden><span>중문</span><i></i></a>
+  <a href="#p12" data-trade="extra" hidden><span>탄성·청소</span><i></i></a>
   <a href="#ref"><span>레퍼런스</span><i></i></a>
   <a href="#wish"><span>챙길 점</span><i></i></a>
   <a href="#submit"><span>제출</span><i></i></a>
@@ -849,6 +1293,7 @@ textarea.inp{min-height:94px;resize:vertical;display:block}
   var d = document, w = window;
   var reduce = !!(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches);
   d.documentElement.classList.add('js');
+  var refreshRail = function(){};
 
   /* ── 1. 쿼리 파라미터: ?name= 프리필 / ?submitted=1 완료 화면 ── */
   var q = new URLSearchParams(w.location.search);
@@ -873,6 +1318,134 @@ textarea.inp{min-height:94px;resize:vertical;display:block}
       try { w.scrollTo({top: y, behavior: 'instant'}); } catch (e) { w.scrollTo(0, y); }
     });
   }
+
+  /* ── 1b. 공정 선택 → 상세 아코디언 자동 펼침 ─────────── */
+  (function trades(){
+    var TRADES = [
+      {key:'electric',  alias:['electric','전기','조명']},
+      {key:'carpentry', alias:['carpentry','목공']},
+      {key:'film',      alias:['film','필름','인테리어필름']},
+      {key:'furniture', alias:['furniture','가구','주방','수납']},
+      {key:'wallpaper', alias:['wallpaper','도배']},
+      {key:'demo',      alias:['demo','demolition','철거','설비']},
+      {key:'tile',      alias:['tile','타일']},
+      {key:'bath',      alias:['bath','bathroom','욕실']},
+      {key:'floor',     alias:['floor','flooring','바닥','마루','장판']},
+      {key:'window',    alias:['window','windows','샷시','창호']},
+      {key:'door',      alias:['door','중문']},
+      {key:'extra',     alias:['extra','탄성','청소','탄성코트','입주청소']}
+    ];
+    function norm(v){ return String(v || '').toLowerCase().replace(/[\s·・.,\/|_()\[\]{}~-]+/g, ''); }
+    var aliasMap = {};
+    TRADES.forEach(function(t){ aliasMap[t.key] = t.alias.map(norm); });
+
+    var map = {}, keys = [];
+    Array.prototype.forEach.call(d.querySelectorAll('.tchip[data-trade]'), function(chipWrap){
+      var key = chipWrap.getAttribute('data-trade');
+      var input = chipWrap.querySelector('input[type=checkbox]');
+      var acc = d.querySelector('.acc[data-trade="' + key + '"]');
+      if (!input || !acc) return;
+      var card = acc.querySelector('.trade-card');
+      var inputs = Array.prototype.slice.call(card.querySelectorAll('input, textarea, select'));
+      map[key] = {
+        key: key, input: input, acc: acc, card: card, inputs: inputs,
+        rail: d.querySelector('.rail a[data-trade="' + key + '"]')
+      };
+      keys.push(key);
+      input.addEventListener('change', function(){
+        apply(key, input.checked);
+        if (input.checked) reveal(key);
+      });
+      var fold = card.querySelector('.fold-btn');
+      if (fold) fold.addEventListener('click', function(){
+        apply(key, false);
+        var sel = d.getElementById('trades');
+        if (sel) scrollToEl(sel);
+      });
+    });
+
+    function countOn(){
+      var n = 0;
+      keys.forEach(function(k){ if (map[k].input.checked) n++; });
+      return n;
+    }
+    function syncBadge(){
+      var n = countOn();
+      var num = d.getElementById('sel-count');
+      var badge = d.getElementById('sel-badge');
+      if (num) num.textContent = String(n);
+      if (badge) badge.classList.toggle('has', n > 0);
+    }
+    function scrollToEl(el){
+      try { el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'}); }
+      catch(e){ el.scrollIntoView(); }
+    }
+    function reveal(key){
+      var t = map[key]; if (!t) return;
+      w.requestAnimationFrame(function(){
+        var r = t.acc.getBoundingClientRect();
+        var vh = w.innerHeight || d.documentElement.clientHeight;
+        if (r.top > vh - 130 || r.top < 16) scrollToEl(t.acc);
+      });
+    }
+    function apply(key, on, quiet){
+      var t = map[key]; if (!t) return;
+      t.input.checked = !!on;
+      if (on) {
+        t.acc.classList.add('is-open');
+        t.acc.removeAttribute('aria-hidden');
+        t.acc.removeAttribute('inert');
+        t.inputs.forEach(function(el){ el.disabled = false; });
+      } else {
+        t.acc.classList.remove('is-open');
+        t.acc.setAttribute('aria-hidden', 'true');
+        t.acc.setAttribute('inert', '');
+        t.inputs.forEach(function(el){ el.disabled = true; });
+      }
+      if (t.rail) t.rail.hidden = !on;
+      if (!quiet) { syncBadge(); refreshRail(); }
+    }
+
+    /* URL 프리필: ?trades=전기,목공,필름,가구,도배 (한글 또는 영문 키 모두) */
+    var raw = q.getAll('trades').concat(q.getAll('trade'));
+    var tokens = [];
+    raw.forEach(function(v){
+      String(v).split(/[,/|;]+/).forEach(function(piece){ var n = norm(piece); if (n) tokens.push(n); });
+    });
+    var want = {};
+    if (tokens.length) {
+      keys.forEach(function(k){
+        var aliases = aliasMap[k] || [];
+        for (var i = 0; i < tokens.length; i++) {
+          var tk = tokens[i];
+          for (var j = 0; j < aliases.length; j++) {
+            var al = aliases[j];
+            if (!al || al.length < 2) continue;
+            if (tk === al || (tk.length >= 2 && (tk.indexOf(al) > -1 || al.indexOf(tk) > -1))) { want[k] = true; break; }
+          }
+          if (want[k]) break;
+        }
+      });
+    }
+
+    d.documentElement.classList.add('no-anim');
+    keys.forEach(function(k){ apply(k, !!want[k], true); });
+    syncBadge();
+    w.requestAnimationFrame(function(){
+      w.requestAnimationFrame(function(){ d.documentElement.classList.remove('no-anim'); });
+    });
+
+    var allBtn = d.getElementById('t-all');
+    var noneBtn = d.getElementById('t-none');
+    if (allBtn) allBtn.addEventListener('click', function(){
+      keys.forEach(function(k){ apply(k, true, true); });
+      syncBadge(); refreshRail();
+    });
+    if (noneBtn) noneBtn.addEventListener('click', function(){
+      keys.forEach(function(k){ apply(k, false, true); });
+      syncBadge(); refreshRail();
+    });
+  })();
 
   /* ── 2. 배경 눈꽃 캔버스 ─────────────────────────────── */
   (function snow(){
@@ -1164,6 +1737,7 @@ textarea.inp{min-height:94px;resize:vertical;display:block}
   var form = d.getElementById('survey-form');
   var msg = d.getElementById('form-msg');
   var btn = d.getElementById('submit-btn');
+  var pruned = [];
   function showMsg(text){
     if (!msg) return;
     msg.textContent = text;
@@ -1183,12 +1757,12 @@ textarea.inp{min-height:94px;resize:vertical;display:block}
         return;
       }
       var any = total > 0;
-      var checks = form.querySelectorAll('input[type=checkbox]:checked, input[type=radio]:checked');
+      var checks = form.querySelectorAll('input[type=checkbox]:checked:not(:disabled), input[type=radio]:checked:not(:disabled)');
       if (checks.length) any = true;
       if (!any) {
         var fields = form.querySelectorAll('input[type=text], input[type=tel], textarea');
         for (var i = 0; i < fields.length; i++) {
-          if (fields[i].name === '_honey') continue;
+          if (fields[i].name === '_honey' || fields[i].disabled) continue;
           if (fields[i].value && fields[i].value.trim()) { any = true; break; }
         }
       }
@@ -1199,6 +1773,20 @@ textarea.inp{min-height:94px;resize:vertical;display:block}
         if (info) try { info.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'}); } catch(err2){ info.scrollIntoView(); }
         return;
       }
+      /* 비어 있는 입력칸은 전송에서 빼서 메일 본문을 선택·작성한 항목만으로 깔끔하게 */
+      var blanks = form.querySelectorAll('input[type=text], input[type=tel], textarea');
+      for (var bi = 0; bi < blanks.length; bi++) {
+        var bf = blanks[bi];
+        if (bf.disabled || bf.name === '_honey' || bf.value.trim()) continue;
+        bf.disabled = true;
+        pruned.push(bf);
+      }
+      var nextEl = form.querySelector('input[name="_next"]');
+      var nameEl2 = d.getElementById('f-name');
+      if (nextEl) {
+        var nm = nameEl2 && nameEl2.value ? nameEl2.value.trim() : '';
+        nextEl.value = 'https://seoldamofficial.github.io/survey/?submitted=1' + (nm ? '&name=' + encodeURIComponent(nm) : '');
+      }
       form.dataset.sending = '1';
       if (btn) {
         btn.disabled = true;
@@ -1207,6 +1795,22 @@ textarea.inp{min-height:94px;resize:vertical;display:block}
       }
     });
   }
+
+  /* 제출 실패·뒤로가기로 돌아왔을 때 상태 복구 */
+  w.addEventListener('pageshow', function(ev){
+    if (!ev.persisted) return;
+    if (form) form.dataset.sending = '';
+    if (btn) {
+      btn.disabled = false;
+      var bt = btn.querySelector('.sb-t');
+      if (bt) bt.textContent = '설문지 제출하기';
+    }
+    pruned.forEach(function(el){
+      var acc = el.closest ? el.closest('.acc') : null;
+      if (!acc || acc.classList.contains('is-open')) el.disabled = false;
+    });
+    pruned = [];
+  });
 
   /* ── 7. 카드 등장 + 우측 레일 하이라이트 ─────────────── */
   var rvs = Array.prototype.slice.call(d.querySelectorAll('.rv'));
@@ -1222,26 +1826,31 @@ textarea.inp{min-height:94px;resize:vertical;display:block}
   }
 
   (function rail(){
-    var secs = ['info','p1','p2','p3','p4','p5','p6','ref','wish','submit']
-      .map(function(id){ return d.getElementById(id); }).filter(Boolean);
-    var links = {};
-    Array.prototype.forEach.call(d.querySelectorAll('.rail a'), function(a){
-      links[(a.getAttribute('href') || '').replace('#', '')] = a;
-    });
-    if (!secs.length) return;
+    var links = Array.prototype.slice.call(d.querySelectorAll('.rail a'));
+    if (!links.length) return;
     var ticking = false;
     function upd(){
       ticking = false;
-      var mid = w.innerHeight * 0.34, curId = secs[0].id;
-      for (var i = 0; i < secs.length; i++) {
-        if (secs[i].getBoundingClientRect().top <= mid) curId = secs[i].id;
+      var pairs = [];
+      links.forEach(function(a){
+        if (a.hidden) return;
+        var el = d.getElementById((a.getAttribute('href') || '').replace('#', ''));
+        if (el) pairs.push({id: el.id, a: a, el: el});
+      });
+      if (!pairs.length) return;
+      var mid = w.innerHeight * 0.34, curId = pairs[0].id;
+      for (var i = 0; i < pairs.length; i++) {
+        if (pairs[i].el.getBoundingClientRect().top <= mid) curId = pairs[i].id;
       }
-      if (w.innerHeight + w.scrollY >= d.documentElement.scrollHeight - 6) curId = 'submit';
-      for (var k in links) links[k].classList.toggle('is-on', k === curId);
+      if (w.innerHeight + w.scrollY >= d.documentElement.scrollHeight - 6) curId = pairs[pairs.length - 1].id;
+      links.forEach(function(a){
+        a.classList.toggle('is-on', a.getAttribute('href') === '#' + curId);
+      });
     }
     function onScroll(){ if (!ticking) { ticking = true; w.requestAnimationFrame(upd); } }
     w.addEventListener('scroll', onScroll, {passive: true});
     w.addEventListener('resize', upd);
+    refreshRail = upd;
     upd();
   })();
 })();
