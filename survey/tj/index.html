@@ -162,8 +162,8 @@ textarea.inp{min-height:88px;resize:vertical;display:block}
 .chip:hover span{border-color:var(--stone);background:rgba(255,255,255,.7)}
 .chip input:checked + span{background:linear-gradient(150deg,#5A4736 0%,#3B3027 55%,#2E2822 100%);border-color:#2E2822;color:#F8F3EA;font-weight:600;box-shadow:0 10px 20px -15px rgba(46,40,35,.85),inset 0 0 0 1px rgba(200,125,92,.4)}
 .chip input:focus-visible + span{outline:2px solid var(--terra);outline-offset:2px}
-.chip-rec span{border-style:dashed;color:var(--taupe)}
-.chip-rec input:checked + span{background:var(--terra);border-color:var(--terra);border-style:solid;color:#FFF9F4;box-shadow:0 10px 20px -15px rgba(154,78,50,.8)}
+.chip-write span{border-style:dashed;color:var(--taupe)}
+.chip-write input:checked + span{background:var(--terra);border-color:var(--terra);border-style:solid;color:#FFF9F4;box-shadow:0 10px 20px -15px rgba(154,78,50,.8)}
 .memo{margin-top:8px;padding:10px 12px;font-size:14px}
 
 /* 제출 */
@@ -268,7 +268,7 @@ textarea.inp{min-height:88px;resize:vertical;display:block}
     <section class="hero" aria-labelledby="hero-title">
       <p class="eyebrow">탕정시티프라디움 · 부분시공 사전 안내</p>
       <h1 id="hero-title">서수경님, 반갑습니다 <span class="smile">:)</span></h1>
-      <p class="hero-lead">말씀 주신 <strong>2월 5일 ~ 2월 23일</strong> · <strong>5개 공정(도배·필름·가구·목공·전기)</strong> 기준으로 딱 필요한 내용만 가볍게 여쭤봅니다.<br>모르시는 부분은 <strong>추천받기</strong>나 비워 두셔도 괜찮아요!</p>
+      <p class="hero-lead">말씀 주신 <strong>2월 5일 ~ 2월 23일</strong> · <strong>5개 공정(도배·필름·가구·목공·전기)</strong> 기준으로 딱 필요한 내용만 가볍게 여쭤봅니다.<br>원하시는 항목이 없으면 <strong>직접 쓰기</strong>를 누르시거나 비워 두셔도 괜찮아요!</p>
       <p class="hero-note"><i></i>약 1분이면 충분해요 · 모든 항목 선택 사항<i></i></p>
     </section>
 
@@ -371,7 +371,7 @@ textarea.inp{min-height:88px;resize:vertical;display:block}
                 <h2 id="h-trades">5개 공정 · 하고 싶은 것만 <em class="opt">선택</em></h2>
               </div>
             </header>
-            <p class="card-lead">해당되는 버튼을 편하게 눌러 주세요. 여러 개 고르셔도 되고, 잘 모르겠으면 <b>추천받기</b>를 눌러 주세요 :)</p>
+            <p class="card-lead">해당되는 버튼을 편하게 눌러 주세요. 여러 개 고르셔도 되고, 목록에 없는 내용은 <b>직접 쓰기</b>로 적어 주세요 :)</p>
 
             <div class="trades">
 
@@ -385,7 +385,7 @@ textarea.inp{min-height:88px;resize:vertical;display:block}
                   <label class="chip"><input type="checkbox" data-trade="도배" value="전체 실크"><span>전체 실크</span></label>
                   <label class="chip"><input type="checkbox" data-trade="도배" value="부분 도배"><span>부분 도배</span></label>
                   <label class="chip"><input type="checkbox" data-trade="도배" value="천장 포함"><span>천장 포함</span></label>
-                  <label class="chip chip-rec"><input type="checkbox" data-trade="도배" value="추천받기" data-rec><span>추천받기</span></label>
+                  <label class="chip chip-write"><input type="checkbox" data-trade="도배" value="직접 쓰기" data-direct><span>직접 쓰기</span></label>
                 </div>
                 <input class="inp memo" name="도배_메모" type="text" autocomplete="off" placeholder="예: 거실·안방만, 밝은 톤으로" aria-label="도배 한 줄 메모 (선택)">
                 <input type="hidden" name="도배" data-out="도배" disabled>
@@ -401,7 +401,7 @@ textarea.inp{min-height:88px;resize:vertical;display:block}
                   <label class="chip"><input type="checkbox" data-trade="필름" value="문·문틀"><span>문·문틀</span></label>
                   <label class="chip"><input type="checkbox" data-trade="필름" value="샷시"><span>샷시</span></label>
                   <label class="chip"><input type="checkbox" data-trade="필름" value="주방·붙박이장"><span>주방·붙박이장</span></label>
-                  <label class="chip chip-rec"><input type="checkbox" data-trade="필름" value="추천받기" data-rec><span>추천받기</span></label>
+                  <label class="chip chip-write"><input type="checkbox" data-trade="필름" value="직접 쓰기" data-direct><span>직접 쓰기</span></label>
                 </div>
                 <input class="inp memo" name="필름_메모" type="text" autocomplete="off" placeholder="예: 방문 3개 화이트로 통일" aria-label="필름 한 줄 메모 (선택)">
                 <input type="hidden" name="필름" data-out="필름" disabled>
@@ -417,7 +417,7 @@ textarea.inp{min-height:88px;resize:vertical;display:block}
                   <label class="chip"><input type="checkbox" data-trade="가구" value="싱크대·아일랜드"><span>싱크대·아일랜드</span></label>
                   <label class="chip"><input type="checkbox" data-trade="가구" value="붙박이장"><span>붙박이장</span></label>
                   <label class="chip"><input type="checkbox" data-trade="가구" value="드레스룸·수납"><span>드레스룸·수납</span></label>
-                  <label class="chip chip-rec"><input type="checkbox" data-trade="가구" value="추천받기" data-rec><span>추천받기</span></label>
+                  <label class="chip chip-write"><input type="checkbox" data-trade="가구" value="직접 쓰기" data-direct><span>직접 쓰기</span></label>
                 </div>
                 <input class="inp memo" name="가구_메모" type="text" autocomplete="off" placeholder="예: 주방 아일랜드 없이 ㄱ자로" aria-label="가구 한 줄 메모 (선택)">
                 <input type="hidden" name="가구" data-out="가구" disabled>
@@ -433,7 +433,7 @@ textarea.inp{min-height:88px;resize:vertical;display:block}
                   <label class="chip"><input type="checkbox" data-trade="목공" value="간접등·커튼박스"><span>간접등·커튼박스</span></label>
                   <label class="chip"><input type="checkbox" data-trade="목공" value="실링팬 보강"><span>실링팬 보강</span></label>
                   <label class="chip"><input type="checkbox" data-trade="목공" value="가벽·문선"><span>가벽·문선</span></label>
-                  <label class="chip chip-rec"><input type="checkbox" data-trade="목공" value="추천받기" data-rec><span>추천받기</span></label>
+                  <label class="chip chip-write"><input type="checkbox" data-trade="목공" value="직접 쓰기" data-direct><span>직접 쓰기</span></label>
                 </div>
                 <input class="inp memo" name="목공_메모" type="text" autocomplete="off" placeholder="예: 거실 커튼박스·간접등 추가" aria-label="목공 한 줄 메모 (선택)">
                 <input type="hidden" name="목공" data-out="목공" disabled>
@@ -449,7 +449,7 @@ textarea.inp{min-height:88px;resize:vertical;display:block}
                   <label class="chip"><input type="checkbox" data-trade="전기" value="다운라이트·조명"><span>다운라이트·조명</span></label>
                   <label class="chip"><input type="checkbox" data-trade="전기" value="라인조명"><span>라인조명</span></label>
                   <label class="chip"><input type="checkbox" data-trade="전기" value="콘센트·스위치"><span>콘센트·스위치</span></label>
-                  <label class="chip chip-rec"><input type="checkbox" data-trade="전기" value="추천받기" data-rec><span>추천받기</span></label>
+                  <label class="chip chip-write"><input type="checkbox" data-trade="전기" value="직접 쓰기" data-direct><span>직접 쓰기</span></label>
                 </div>
                 <input class="inp memo" name="전기_메모" type="text" autocomplete="off" placeholder="예: 거실 다운라이트 6구, 주방 4구" aria-label="전기 한 줄 메모 (선택)">
                 <input type="hidden" name="전기" data-out="전기" disabled>
@@ -477,21 +477,6 @@ textarea.inp{min-height:88px;resize:vertical;display:block}
             </div>
           </section>
 
-          <!-- 05 통화 편한 시간 확인 -->
-          <section class="card" id="call" aria-labelledby="h-call">
-            <header class="card-h">
-              <span class="cnum" aria-hidden="true">05</span>
-              <div>
-                <p class="cen">Call Time</p>
-                <h2 id="h-call">통화 편한 시간 확인 <em class="opt">선택</em></h2>
-              </div>
-            </header>
-            <div class="q">
-              <label class="q-l" for="f-call">문자로 말씀 주신 시간을 적어 두었어요 <em class="q-em">수정 가능</em></label>
-              <input class="inp" id="f-call" name="통화_가능_시간" type="text" autocomplete="off" value="오후 12:10 또는 오후 17:50 이후" placeholder="예: 평일 오후 5시 이후">
-            </div>
-          </section>
-
           <!-- 제출 -->
           <div class="submit" id="submit">
             <p class="form-msg" id="form-msg" role="alert"></p>
@@ -512,7 +497,7 @@ textarea.inp{min-height:88px;resize:vertical;display:block}
         </div>
         <p class="cen" style="margin-bottom:8px">Thank you</p>
         <h2 id="done-title">서수경님, 보내주셔서 감사합니다 :)</h2>
-        <p>남겨 주신 내용을 꼼꼼히 확인한 뒤, 말씀하신 통화 가능 시간에 맞춰 설담에서 편하게 연락드리겠습니다.</p>
+        <p>남겨 주신 내용을 꼼꼼히 확인한 뒤, 설담에서 편하게 연락드리겠습니다.</p>
         <p class="done-sub">추가로 떠오르는 부분이나 사진이 있으면 언제든 문자·카톡으로 보내 주세요.</p>
         <a class="done-tel" href="tel:01049008923">010-4900-8923</a>
         <div class="done-a">
@@ -559,13 +544,17 @@ textarea.inp{min-height:88px;resize:vertical;display:block}
   var btn = d.getElementById('submit-btn');
   if (!form) return;
 
-  /* ── 2. 5개 공정 칩: 복수 선택 · 추천받기 단독 선택 ──── */
+  /* ── 2. 5개 공정 칩: 복수 선택 · 직접 쓰기(메모 포커스) ── */
   function syncTrade(name){
     var out = form.querySelector('[data-out="' + name + '"]');
     if (!out) return;
     var vals = [];
     var checked = form.querySelectorAll('input[type=checkbox][data-trade="' + name + '"]:checked');
-    Array.prototype.forEach.call(checked, function(c){ vals.push(c.value); });
+    Array.prototype.forEach.call(checked, function(c){
+      /* '직접 쓰기' 라벨은 값으로 보내지 않고, 메모 칸(도배_메모 등) 내용만 전송 */
+      if (c.hasAttribute('data-direct')) return;
+      vals.push(c.value);
+    });
     var joined = vals.join(' · ');
     out.value = joined;
     out.disabled = !joined;
@@ -575,17 +564,15 @@ textarea.inp{min-height:88px;resize:vertical;display:block}
   form.addEventListener('change', function(e){
     var t = e.target;
     if (!t || t.type !== 'checkbox' || !t.getAttribute('data-trade')) return;
-    var group = t.closest ? t.closest('.chips') : null;
-    if (!group) return;
-    if (t.hasAttribute('data-rec') && t.checked) {
-      Array.prototype.forEach.call(group.querySelectorAll('input[type=checkbox]'), function(b){
-        if (b !== t) b.checked = false;
-      });
-    } else if (t.checked) {
-      var rec = group.querySelector('input[data-rec]');
-      if (rec) rec.checked = false;
-    }
     syncTrade(t.getAttribute('data-trade'));
+    if (t.hasAttribute('data-direct') && t.checked) {
+      var trade = t.closest ? t.closest('.trade') : null;
+      var memo = trade ? trade.querySelector('.memo') : null;
+      if (memo) {
+        try { memo.focus(); } catch (err) { memo.focus(); }
+        try { memo.setSelectionRange(memo.value.length, memo.value.length); } catch (err2) {}
+      }
+    }
   });
 
   /* ── 3. 사진 첨부 미리보기 · 10MB 확인 ───────────────── */
