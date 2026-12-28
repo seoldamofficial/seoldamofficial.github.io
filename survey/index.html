@@ -1428,7 +1428,10 @@ html:not(.js) .fold-btn{display:none}
     var msgEl = d.getElementById('addr-msg');
     if (!btn || !modal || !layer) return;
 
-    var SRC = 'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+    var SRC_LIST = [
+      'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js',
+      'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js'
+    ];
     var loading = false, lastFocus = null;
 
     function showErr(){ if (msgEl) msgEl.hidden = false; }
@@ -1497,22 +1500,34 @@ html:not(.js) .fold-btn{display:none}
       if (loading) return;
       loading = true;
       btn.setAttribute('aria-busy', 'true');
-      var s = d.createElement('script');
-      var done = false;
+      var idx = 0;
       function finish(ok){
-        if (done) return;
-        done = true;
         loading = false;
         btn.removeAttribute('aria-busy');
-        if (s.parentNode) s.parentNode.removeChild(s);
         cb(ok);
       }
-      s.src = SRC;
-      s.async = true;
-      s.onload = function(){ finish(!!(w.daum && w.daum.Postcode)); };
-      s.onerror = function(){ finish(false); };
-      setTimeout(function(){ finish(!!(w.daum && w.daum.Postcode)); }, 10000);
-      (d.head || d.documentElement).appendChild(s);
+      function tryNext(){
+        if (w.daum && w.daum.Postcode) { finish(true); return; }
+        if (idx >= SRC_LIST.length) { finish(false); return; }
+        var s = d.createElement('script');
+        var settled = false, timer = 0;
+        function settle(ok){
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          if (ok) { finish(true); return; }
+          if (s.parentNode) s.parentNode.removeChild(s);
+          idx++;
+          tryNext();
+        }
+        s.src = SRC_LIST[idx];
+        s.async = true;
+        s.onload = function(){ settle(!!(w.daum && w.daum.Postcode)); };
+        s.onerror = function(){ settle(false); };
+        timer = setTimeout(function(){ settle(!!(w.daum && w.daum.Postcode)); }, 7000);
+        (d.head || d.documentElement).appendChild(s);
+      }
+      tryNext();
     }
 
     btn.addEventListener('click', function(){
