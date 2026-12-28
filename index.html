@@ -996,6 +996,53 @@
     .foot .plate .kr{font-size:14px}
   }
 
+  /* ══════════════════════════════════════════════════════════
+     r43 — 1:1 문의(상담) 섹션 뒷배경: 설담 실제 현장 디테일 컷 슬라이드
+     부드러운 crossfade + 아주 은은한 slow zoom. 가독성을 위해 웜 다크 딤을 깔고
+     섹션 글자를 아이보리 톤으로 바꾼다. 종이 카드(.apply)는 밝은 종이 그대로 두어 대비를 지킨다.
+     ══════════════════════════════════════════════════════════ */
+  .contact{position:relative;overflow:hidden;isolation:isolate;background:var(--night);color:var(--paper)}
+  .contact-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--night)}
+  .contact-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+    opacity:0;transform:scale(1.03);filter:saturate(.9) contrast(1.02);
+    transition:opacity 2.2s ease;will-change:opacity,transform}
+  .contact-bg img.on{opacity:1;animation:cbgzoom 11s linear both}
+  @keyframes cbgzoom{from{transform:scale(1.03)}to{transform:scale(1.12)}}
+  .contact-bg::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:var(--grain),
+      linear-gradient(90deg,rgba(20,17,14,.36) 0%,rgba(20,17,14,.26) 34%,rgba(20,17,14,.05) 68%,rgba(20,17,14,0) 100%),
+      linear-gradient(180deg,rgba(20,17,14,.48) 0%,rgba(20,17,14,.46) 34%,rgba(20,17,14,.62) 68%,rgba(20,17,14,.78) 100%)}
+  .contact > .wrap{position:relative;z-index:2}
+  .contact .sec-label{color:rgba(246,242,234,.8)}
+  .contact .sec-label .num{color:rgba(246,242,234,.55)}
+  .contact .sec-label .bar{background:rgba(246,242,234,.34)}
+  .contact h2{color:var(--paper);text-shadow:0 2px 28px rgba(12,10,8,.4)}
+  .contact .big{color:var(--paper);text-shadow:0 2px 30px rgba(12,10,8,.38)}
+  .contact .big:hover{color:var(--bronze)}
+  .contact .sent-note{border-color:rgba(246,242,234,.3);background:rgba(20,17,14,.55);color:rgba(246,242,234,.9)}
+  .contact .sent-note b{color:var(--paper)}
+  .contact .apply{color:var(--ink);background:rgba(246,242,234,.95);border-color:rgba(246,242,234,.55);
+    box-shadow:0 34px 80px -40px rgba(8,6,5,.85);-webkit-backdrop-filter:blur(12px) saturate(1.05);backdrop-filter:blur(12px) saturate(1.05)}
+  .contact .row .k{color:rgba(246,242,234,.56)}
+  .contact .row .v{color:rgba(246,242,234,.95)}
+  .contact .row .v.nm{color:var(--paper)}
+  .contact .row .v small{color:rgba(246,242,234,.6)}
+  .contact .row .v a{border-bottom-color:rgba(246,242,234,.3)}
+  .contact .row .v a:hover{color:var(--bronze);border-color:var(--bronze)}
+  .contact .row .v a.reel{color:rgba(246,242,234,.9);border-bottom-color:rgba(246,242,234,.32)}
+  .contact .row .v a.reel em{color:rgba(246,242,234,.62)}
+  .contact .row .v a.reel:hover{color:var(--bronze);border-color:var(--bronze)}
+  .contact .foot{border-top-color:rgba(246,242,234,.16);color:rgba(246,242,234,.62)}
+  .contact .foot .plate .sym{color:var(--bronze)}
+  .contact .foot .plate .kr{color:rgba(246,242,234,.94)}
+  .contact .foot .plate .en{color:var(--bronze)}
+  .contact .foot .meta b{color:rgba(246,242,234,.85)}
+  .contact .foot .slogan{color:rgba(246,242,234,.56)}
+  @media (max-width:700px){
+    .contact-bg::after{background:var(--grain),
+      linear-gradient(180deg,rgba(20,17,14,.56) 0%,rgba(20,17,14,.58) 34%,rgba(20,17,14,.7) 68%,rgba(20,17,14,.84) 100%)}
+  }
+
   /* ── 전체 시공 사례 (미니앱 전용 뷰 · 공개본 portfolio.html) ── */
   .pfolio{
     position:fixed;inset:0;z-index:110;background:var(--paper);background-image:var(--grain);
@@ -1099,6 +1146,19 @@
   .cf-privacy.err{border-color:#A8503F}
   .cf-hours{grid-column:1/-1;margin:2px 0 0;font-size:12px;letter-spacing:.03em;color:var(--ink-soft)}
   .cf-hours b{font-family:var(--serif);font-weight:400;font-size:13.5px;color:var(--ink);letter-spacing:.04em;margin-left:6px}
+  /* r43: 1:1 문의 — 상세 설문지 함께 작성(선택) 체크박스 */
+  .cf-survey{grid-column:1 / -1;display:flex;align-items:flex-start;gap:12px;margin:0;
+    border:1px solid var(--hair-strong);border-left:3px solid var(--terra);background:var(--paper);
+    padding:13px 16px 12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:border-color .25s,background .25s,box-shadow .25s}
+  .cf-survey:hover{border-color:var(--taupe);border-left-color:var(--terra-d)}
+  .cf-survey:has(input:checked){border-color:var(--terra);border-left-color:var(--terra);background:#FBF6EE;box-shadow:0 0 0 1px rgba(169,112,74,.16)}
+  .cf-survey input{flex:0 0 auto;width:19px;height:19px;margin:2px 0 0;accent-color:var(--terra);cursor:pointer}
+  .cf-survey input:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+  .cf-survey-t{display:block;min-width:0}
+  .cf-survey-t b{display:block;font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:.03em;line-height:1.45;color:var(--ink)}
+  .cf-survey-t b em{font-style:normal;font-family:var(--sans);font-weight:500;font-size:10.5px;letter-spacing:.08em;color:var(--terra);margin-left:4px}
+  .cf-survey-t small{display:block;margin-top:4px;font-size:11.5px;line-height:1.7;letter-spacing:.01em;color:var(--ink-soft)}
 
   /* 시공 사례 — 릴스퀘어형 사각형 카드 그리드 (r28)
      카드 한 장 = 현장 하나. 사진은 정사각(1:1, pjc-<id>.jpg)이고 위에 아무것도 얹지 않는다.
@@ -1340,6 +1400,7 @@
     .rv-img .ph img{transform:none}
     .hero-cap.cap-in .hc-ko,.hero-cap.cap-in .hc-en,.hero-hint i::after{animation:none}
     .modal,.sheet,.hslide,.v-frame img,.v-frame video,.pfolio,.pcard .ph img{transition:none}
+    .contact-bg img,.contact-bg img.on{animation:none!important;transition:none!important;transform:none!important}
   }
 </style>
 <noscript>
@@ -1823,6 +1884,17 @@
   </section>
 
   <section class="contact" id="contact" data-sec="상담">
+    <!-- r43: 1:1 문의 섹션 뒷배경 — 설담 실제 현장 디테일 컷 8장 (장식용 · 클릭·포커스 방해 없음) -->
+    <div class="contact-bg" aria-hidden="true">
+      <img class="on" src="img/work/hero-01-island.jpg" alt="" decoding="async">
+      <img src="img/work/yonggok-02-dress-island.jpg" alt="" loading="lazy" decoding="async">
+      <img src="img/work/cheongdang-05-kitchen-island.jpg" alt="" loading="lazy" decoding="async">
+      <img src="img/work/eumbong-10-bath.jpg" alt="" loading="lazy" decoding="async">
+      <img src="img/work/sambu-a07-kitchen-wide.jpg" alt="" loading="lazy" decoding="async">
+      <img src="img/work/eumbong-05-living.jpg" alt="" loading="lazy" decoding="async">
+      <img src="img/work/sambu-a01-living-wide.jpg" alt="" loading="lazy" decoding="async">
+      <img src="img/work/eumbong-07-island.jpg" alt="" loading="lazy" decoding="async">
+    </div>
     <div class="wrap">
       <p class="sec-label"><span class="num">04</span><span class="bar"></span>상담</p>
       <h2 class="rv-line" data-rv><span class="ln"><span>상담 문의</span></span></h2>
@@ -3581,7 +3653,13 @@
 
         <p class="cf-hours">상담 가능 시간 <b>평일 09:00 ~ 20:00</b></p>
 
-
+        <label class="cf-survey" for="cf-survey">
+          <input id="cf-survey" name="상세_설문지_작성_여부" type="checkbox" value="희망">
+          <span class="cf-survey-t">
+            <b>상세 설문지도 함께 작성할게요 <em>(선택)</em></b>
+            <small>체크하시면 접수 후 원하시는 공정·참고 사진 체크리스트로 바로 이어집니다.</small>
+          </span>
+        </label>
 
         <div class="cf-actions">
           <button type="submit" class="btn solid" id="cf-send">문의 보내기</button>
@@ -4302,7 +4380,33 @@
     var idleText = btn.textContent;
     var timer = 0, started = 0, warned = false, settled = false;
 
+    /* r43: '상세 설문지도 함께 작성할게요' — 체크하면 접수 뒤 바로 맞춤 설문지(/survey/)로
+       성함·연락처를 들고 이어 간다. 체크하지 않으면 기존처럼 sent.html 로 끝난다. */
+    var surveyChk = el('cf-survey');
+    var nextInput = form.querySelector('input[name="_next"]');
+    var sentNext = nextInput ? nextInput.value : 'https://seoldamofficial.github.io/sent.html';
+    var SURVEY_BASE = 'https://seoldamofficial.github.io/survey/';
+    var wantSurvey = false;
+
     function cv(id){ var n = el(id); return n ? n.value.trim() : ''; }
+    function surveyUrl(){
+      var n = cv('cf-name'), p = cv('cf-tel');
+      if (!n || !p) return SURVEY_BASE;
+      return SURVEY_BASE + '?name=' + encodeURIComponent(n) + '&phone=' + encodeURIComponent(p);
+    }
+    function syncNext(){
+      var url = (surveyChk && surveyChk.checked) ? surveyUrl() : sentNext;
+      if (!url) url = SURVEY_BASE;
+      if (nextInput) nextInput.value = url;
+      return url;
+    }
+    if (nextInput && surveyChk){
+      surveyChk.addEventListener('change', syncNext);
+      ['cf-name', 'cf-tel'].forEach(function(id){
+        var n = el(id);
+        if (n) n.addEventListener('input', function(){ if (surveyChk.checked) syncNext(); });
+      });
+    }
     function say(msg, state){
       if (!status) return;
       status.hidden = !msg;
@@ -4328,20 +4432,28 @@
       }
     }
     function smsBody(){
-      return [
+      var lines = [
         '설담 1:1 문의',
         '성함: ' + cv('cf-name'),
         '연락처: ' + cv('cf-tel'),
         '인테리어 현장 주소: ' + (cv('cf-addr') || '-'),
         '개인정보 수집·이용 동의: 동의'
-      ].join('\n');
+      ];
+      if (surveyChk && surveyChk.checked) lines.push('상세 설문지 함께 작성: 희망');
+      return lines.join('\n');
     }
-    function toSuccess(){
+    function toSuccess(survey){
       if (settled) return;
       settled = true;
       clearInterval(timer);
       btn.textContent = idleText;
       btn.removeAttribute('aria-busy');
+      if (survey){
+        say('문의가 접수되었습니다. 상세 설문지로 이동합니다…', 'busy');
+        var go = surveyUrl() || SURVEY_BASE;
+        setTimeout(function(){ window.location.href = go; }, 450);
+        return;
+      }
       showOnly(panel);
     }
     function toFallback(){
@@ -4359,7 +4471,8 @@
         if (frame){
           try { href = frame.contentWindow.location.href || ''; } catch(err){ href = ''; }
         }
-        if (href.indexOf('sent.html') > -1){ toSuccess(); return; }
+        if (href.indexOf('sent.html') > -1){ toSuccess(false); return; }
+        if (wantSurvey && href.indexOf('/survey/') > -1){ toSuccess(true); return; }
         var t = Date.now() - started;
         if (t > 15000 && warned === false){
           warned = 1;
@@ -4420,6 +4533,16 @@
         e.preventDefault();
         say('인터넷 연결이 끊겨 있습니다. 연결을 확인하신 뒤 다시 보내 주시거나 010-4900-8923으로 전화 주세요.', 'error');
         return;
+      }
+
+      /* r43: 체크박스 상태로 _next 를 확정한다 — 체크 시 접수 뒤 설문지로 성함·연락처를 들고 이어 간다.
+         _next 가 비거나 설문지 주소가 아니게 되면 설문지 첫 주소로 깔끔하게 떨어뜨린다. */
+      wantSurvey = !!(surveyChk && surveyChk.checked);
+      var nextUrl = syncNext();
+      if (!nextUrl) nextUrl = wantSurvey ? SURVEY_BASE : sentNext;
+      if (wantSurvey && nextUrl.indexOf('/survey/') === -1){
+        nextUrl = SURVEY_BASE;
+        if (nextInput) nextInput.value = nextUrl;
       }
 
       /* 한 번만 보낸다 — 보내는 동안 버튼을 잠그고, 접수 페이지가 뜨는지 지켜본다. */
@@ -5349,6 +5472,43 @@
     new IntersectionObserver(function(es){
       es.forEach(function(e){ inq.classList.toggle('hide', e.isIntersecting); });
     }, { threshold: 0.12 }).observe(ct);
+  });
+
+  /* ── r43: 1:1 문의 섹션 뒷배경 — 설담 현장 디테일 컷 crossfade + slow zoom ──
+     섹션이 화면에 들어와 있을 때만 돌고, prefers-reduced-motion 이면 첫 컷만 그대로 둔다. */
+  safe(function(){
+    var bg = document.querySelector('.contact-bg');
+    if (!bg) return;
+    var shots = Array.prototype.slice.call(bg.querySelectorAll('img'));
+    if (shots.length < 2 || reduce) return;
+    var idx = 0, timer = 0, active = false, loaded = false;
+    var HOLD = 5600;             /* 한 컷에 머무는 시간(ms) — 2.2s crossfade 포함 */
+    function eager(){
+      if (loaded) return;
+      loaded = true;
+      shots.forEach(function(im){ if (im.getAttribute('loading') === 'lazy') im.loading = 'eager'; });
+    }
+    function next(){
+      var n = (idx + 1) % shots.length;
+      shots[idx].classList.remove('on');
+      idx = n;
+      shots[idx].classList.add('on');
+    }
+    function play(){ if (!timer && !document.hidden) timer = setInterval(next, HOLD); }
+    function pause(){ if (timer){ clearInterval(timer); timer = 0; } }
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(en){
+          active = en.isIntersecting;
+          if (active){ eager(); play(); } else pause();
+        });
+      }, { rootMargin: '12% 0px', threshold: 0.04 }).observe(bg);
+    } else {
+      eager(); play();
+    }
+    document.addEventListener('visibilitychange', function(){
+      if (!document.hidden && active) play(); else pause();
+    });
   });
 
   /* ── 현장 히스토리 (뷰어 안 전환 탭) ───────────────────── */
