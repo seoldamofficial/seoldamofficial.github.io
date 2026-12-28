@@ -1159,6 +1159,166 @@
   .cf-survey-t b{display:block;font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:.03em;line-height:1.45;color:var(--ink)}
   .cf-survey-t b em{font-style:normal;font-family:var(--sans);font-weight:500;font-size:10.5px;letter-spacing:.08em;color:var(--terra);margin-left:4px}
   .cf-survey-t small{display:block;margin-top:4px;font-size:11.5px;line-height:1.7;letter-spacing:.01em;color:var(--ink-soft)}
+  /* r44: 1:1 문의 — 상세 설문지 인라인 아코디언 (기존 /survey/ 핵심을 모달 안으로 이식) */
+  .cf-survey-chev{flex:0 0 auto;align-self:center;margin-left:auto;width:28px;height:28px;border:1px solid var(--hair-strong);border-radius:999px;display:grid;place-items:center;color:var(--taupe);transition:transform .45s var(--ease),background .25s,border-color .25s,color .25s}
+  .cf-survey-chev svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .cf-survey:has(input:checked) .cf-survey-chev{transform:rotate(180deg);background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .cf-survey-t{flex:1 1 auto;min-width:0}
+
+  /* 모달이 스크롤 컨테이너 — 내용이 펼쳐져도 앵커 보정으로 스크롤이 튀지 않게 */
+  #consult .sheet{overflow-anchor:none}
+  .cf-sv{width:100%;min-width:0;display:grid;grid-template-rows:0fr;opacity:0;pointer-events:none;overflow-anchor:none;scroll-margin-top:70px;
+    margin-top:calc(-1 * clamp(14px,2vw,20px));
+    transition:grid-template-rows .55s var(--ease),opacity .38s ease}
+  .cf-sv > .cf-sv-in{overflow:hidden;min-height:0;min-width:0;overflow-anchor:none}
+  .cf-sv.is-open{grid-template-rows:1fr;opacity:1;pointer-events:auto}
+  .cf-sv *{overflow-anchor:none}
+  .cf-sv-pad{padding-top:clamp(14px,2vw,18px)}
+
+  .cf-sv-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:13px 15px 12px;border:1px solid var(--hair);border-left:3px solid var(--bronze);background:var(--paper-2)}
+  .cf-sv-ht{min-width:0;flex:1 1 240px}
+  .cf-sv-ht b{display:block;font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:.03em;line-height:1.4;color:var(--ink)}
+  .cf-sv-ht small{display:block;margin-top:3px;font-size:11.6px;line-height:1.65;letter-spacing:.01em;color:var(--ink-soft)}
+  .cf-sv-tools{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+  .cf-sv .sv-sel-badge{display:inline-flex;align-items:baseline;gap:4px;padding:6px 11px 5px;border:1px solid var(--hair-strong);border-radius:999px;background:rgba(255,255,255,.5);font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--ink-soft);line-height:1.2;transition:border-color .3s,background .3s,color .3s}
+  .cf-sv .sv-sel-badge b{font-family:var(--num);font-weight:600;font-size:14px;line-height:1;color:var(--taupe);transition:color .3s}
+  .cf-sv .sv-sel-badge.sv-badge-on{border-color:var(--bronze);background:rgba(198,169,132,.18);color:var(--ink)}
+  .cf-sv .sv-sel-badge.sv-badge-on b{color:var(--ink)}
+  .cf-sv .sv-tool{font-size:11.5px;letter-spacing:.02em;color:var(--taupe);padding:5px 6px;border-bottom:1px solid transparent;line-height:1.4;background:none;border-radius:0;transition:color .2s,border-color .2s}
+  .cf-sv .sv-tool:hover{color:var(--ink);border-bottom-color:var(--hair-strong)}
+  .cf-sv .sv-tsep{display:block;width:1px;height:11px;background:var(--hair-strong);margin:0 1px}
+
+  /* 공정 선택 칩 */
+  .cf-sv .sv-tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+  .cf-sv .sv-tchip{position:relative;display:block;min-width:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cf-sv .sv-tchip.sv-is-wide{grid-column:1 / -1}
+  .cf-sv .sv-tchip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;margin:0}
+  .cf-sv .sv-tc-in{display:flex;align-items:center;gap:9px;min-height:50px;padding:10px 12px;border:1px solid var(--hair-strong);border-radius:3px;background:rgba(255,255,255,.44);font-size:13.2px;font-weight:600;line-height:1.35;letter-spacing:.01em;color:var(--ink);transition:background .3s var(--ease),border-color .3s,color .3s,box-shadow .3s,transform .18s}
+  .cf-sv .sv-tchip:hover .sv-tc-in{border-color:var(--taupe);background:rgba(255,255,255,.72)}
+  .cf-sv .sv-tchip:active .sv-tc-in{transform:scale(.985)}
+  .cf-sv .sv-tc-ck{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--hair-strong);background:rgba(255,255,255,.62);display:grid;place-items:center;color:var(--ink);transition:background .25s,border-color .25s}
+  .cf-sv .sv-tc-ck svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.5);transition:opacity .2s,transform .25s var(--ease)}
+  .cf-sv .sv-tc-t{min-width:0}
+  .cf-sv .sv-tchip input:checked + .sv-tc-in{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:0 14px 26px -18px rgba(59,53,48,.8)}
+  .cf-sv .sv-tchip input:checked + .sv-tc-in .sv-tc-ck{background:var(--bronze);border-color:var(--bronze);color:var(--ink)}
+  .cf-sv .sv-tchip input:checked + .sv-tc-in .sv-tc-ck svg{opacity:1;transform:scale(1)}
+  .cf-sv .sv-tchip input:focus-visible + .sv-tc-in{outline:2px solid var(--bronze);outline-offset:2px}
+
+  /* 공정 상세 아코디언 */
+  .cf-sv .sv-acc{display:grid;grid-template-rows:0fr;margin-top:0;opacity:0;pointer-events:none;overflow-anchor:none;
+    transition:grid-template-rows .5s var(--ease),margin-top .5s var(--ease),opacity .35s ease}
+  .cf-sv .sv-acc > .sv-acc-in{overflow:hidden;min-height:0;min-width:0}
+  .cf-sv .sv-acc.is-open{grid-template-rows:1fr;margin-top:10px;opacity:1;pointer-events:auto}
+
+  /* 카드 */
+  .cf-sv .sv-card{position:relative;background:rgba(252,248,242,.92);border:1px solid var(--hair);border-radius:3px;padding:clamp(15px,2.2vw,22px) clamp(14px,2.4vw,22px)}
+  .cf-sv .sv-card + .sv-card{margin-top:10px}
+  .cf-sv .sv-card-h{display:flex;align-items:flex-start;gap:11px;padding-bottom:11px;border-bottom:1px solid var(--hair)}
+  .cf-sv .sv-cnum{flex:0 0 auto;font-family:var(--latin);font-style:italic;font-weight:300;font-size:clamp(22px,2.6vw,28px);line-height:.95;color:var(--bronze);margin-top:2px}
+  .cf-sv .sv-cen{margin:0 0 2px;font-family:var(--latin);font-weight:500;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe)}
+  .cf-sv .sv-h{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(16.5px,1.8vw,19px);letter-spacing:.03em;line-height:1.35;color:var(--ink)}
+  .cf-sv .sv-h-sub{font-weight:400;font-size:.72em;color:var(--taupe);letter-spacing:.02em}
+  .cf-sv .sv-fold-btn{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;padding:5px 10px;border:1px solid var(--hair-strong);border-radius:999px;font-size:10.5px;letter-spacing:.05em;color:var(--taupe);line-height:1.2;white-space:nowrap;background:transparent;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+  .cf-sv .sv-fold-btn:hover{color:var(--ink);border-color:var(--taupe);background:rgba(255,255,255,.55)}
+  .cf-sv .sv-fold-btn svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+  .cf-sv .sv-q{margin-top:15px}
+  .cf-sv .sv-card-h + .sv-q{margin-top:15px}
+  .cf-sv fieldset{border:0;padding:0;margin:0;min-width:0}
+  .cf-sv .sv-q-l{display:block;width:100%;margin:0 0 8px;padding:0;font-size:12.6px;font-weight:600;letter-spacing:.02em;color:var(--ink);line-height:1.5}
+  .cf-sv .sv-q-l em{font-style:normal;font-weight:400;font-size:11px;color:var(--stone);letter-spacing:.02em;margin-left:5px}
+
+  /* 객관식 — 체크 카드 */
+  .cf-sv .sv-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .cf-sv .sv-opt{position:relative;display:flex;align-items:flex-start;gap:9px;margin:0;padding:9px 11px;border:1px solid var(--hair);border-radius:3px;background:rgba(255,255,255,.44);cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s;font-size:12.6px;line-height:1.55;color:var(--ink)}
+  .cf-sv .sv-opt:hover{border-color:var(--hair-strong);background:rgba(255,255,255,.7)}
+  .cf-sv .sv-opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;margin:0}
+  .cf-sv .sv-box{flex:0 0 auto;width:16px;height:16px;margin-top:2px;border:1.5px solid var(--hair-strong);border-radius:2px;background:#FFFDF9;transition:background .2s,border-color .2s;display:grid;place-items:center}
+  .cf-sv .sv-box::after{content:"";width:8px;height:4px;border-left:1.7px solid #F6F2EA;border-bottom:1.7px solid #F6F2EA;transform:rotate(-45deg) translate(0,-1px);opacity:0;transition:opacity .15s}
+  .cf-sv .sv-opt input:checked + .sv-box{background:var(--ink);border-color:var(--ink)}
+  .cf-sv .sv-opt input:checked + .sv-box::after{opacity:1}
+  .cf-sv .sv-opt:has(input:checked){border-color:var(--ink);background:#FFFDF9;box-shadow:inset 0 0 0 1px var(--ink)}
+  .cf-sv .sv-opt input:focus-visible + .sv-box{outline:2px solid var(--bronze);outline-offset:2px}
+  .cf-sv .sv-opt[data-none]{border-style:dashed}
+  .cf-sv .sv-opt[data-none] .sv-tx{color:var(--taupe)}
+
+  /* 객관식 — 라디오 칩 */
+  .cf-sv .sv-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .cf-sv .sv-chip{position:relative;cursor:pointer;display:inline-flex;margin:0}
+  .cf-sv .sv-chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;margin:0}
+  .cf-sv .sv-chip span{display:inline-block;padding:7px 13px 6px;border:1px solid var(--hair-strong);border-radius:999px;background:rgba(255,255,255,.44);font-size:12.4px;line-height:1.5;color:var(--ink);transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+  .cf-sv .sv-chip:hover span{border-color:var(--ink)}
+  .cf-sv .sv-chip input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:0 8px 18px -12px rgba(59,53,48,.7)}
+  .cf-sv .sv-chip input:focus-visible + span{outline:2px solid var(--bronze);outline-offset:2px}
+
+  /* 주관식 입력 */
+  .cf-sv .sv-inp{width:100%;font:inherit;font-size:13.5px;color:var(--ink);background:rgba(255,255,255,.6);border:1px solid var(--hair-strong);border-radius:2px;padding:10px 12px;line-height:1.7;transition:border-color .2s,box-shadow .2s,background .2s;appearance:none;-webkit-appearance:none}
+  .cf-sv .sv-inp::placeholder{color:#A5998A;opacity:.95;font-size:12.4px}
+  .cf-sv .sv-inp:hover{border-color:var(--taupe)}
+  .cf-sv .sv-inp:focus{outline:none;border-color:var(--ink);background:#FFFDF9;box-shadow:0 0 0 3px rgba(198,169,132,.24)}
+  .cf-sv textarea.sv-inp{min-height:80px;resize:vertical;display:block}
+
+  /* 참고 예시 박스 */
+  .cf-sv .sv-ex{margin-top:12px;border:1px solid var(--hair);border-left:2px solid var(--bronze);background:rgba(239,232,220,.55);padding:11px 13px 10px;border-radius:0 3px 3px 0}
+  .cf-sv .sv-ex-t{margin:0 0 5px;font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--ink-soft)}
+  .cf-sv .sv-ex ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+  .cf-sv .sv-ex li{position:relative;padding-left:11px;font-size:11.8px;line-height:1.7;color:var(--ink-soft)}
+  .cf-sv .sv-ex li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--bronze)}
+  .cf-sv .sv-ex-note{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--hair-strong);font-size:11.3px;line-height:1.65;color:var(--taupe)}
+
+  /* 레퍼런스 사진 첨부 */
+  .cf-sv .sv-files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .cf-sv .sv-fs{position:relative;min-width:0}
+  .cf-sv .sv-fs input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .cf-sv .sv-fs-l{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:112px;margin:0;padding:12px 8px;border:1px dashed var(--hair-strong);border-radius:3px;background:rgba(255,255,255,.36);cursor:pointer;text-align:center;transition:border-color .2s,background .2s;overflow:hidden}
+  .cf-sv .sv-fs-l:hover{border-color:var(--bronze);background:rgba(255,255,255,.6)}
+  .cf-sv .sv-fs input:focus-visible + .sv-fs-l{outline:2px solid var(--bronze);outline-offset:2px}
+  .cf-sv .sv-fs-empty{display:flex;flex-direction:column;align-items:center;gap:5px}
+  .cf-sv .sv-fs-ic{width:24px;height:24px;color:var(--taupe)}
+  .cf-sv .sv-fs-t{font-size:11.8px;font-weight:600;letter-spacing:.03em;color:var(--ink);line-height:1.4}
+  .cf-sv .sv-fs-s{font-size:10.2px;color:var(--stone);letter-spacing:.02em;line-height:1.4}
+  .cf-sv .sv-fs-prev{display:none;width:100%;flex-direction:column;align-items:center;gap:5px;min-width:0}
+  .cf-sv .sv-fs.sv-has .sv-fs-empty{display:none}
+  .cf-sv .sv-fs.sv-has .sv-fs-prev{display:flex}
+  .cf-sv .sv-fs-prev img{width:100%;height:68px;object-fit:cover;border-radius:2px;display:block}
+  .cf-sv .sv-fs-pdf{width:100%;height:68px;display:grid;place-items:center;background:var(--paper-2);border:1px solid var(--hair);border-radius:2px;font-family:var(--latin);font-weight:500;letter-spacing:.24em;font-size:12px;color:var(--ink-soft)}
+  .cf-sv .sv-fs-meta{display:flex;flex-direction:column;align-items:center;min-width:0;max-width:100%}
+  .cf-sv .sv-fs-name{font-size:10.5px;color:var(--ink-soft);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cf-sv .sv-fs-size{font-size:9.8px;color:var(--stone)}
+  .cf-sv .sv-fs.sv-has .sv-fs-l{border-style:solid;border-color:var(--taupe);background:#FFFDF9;padding:7px}
+  .cf-sv .sv-fs-x{position:absolute;top:5px;right:5px;z-index:2;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(59,53,48,.86);color:var(--paper);font-size:10.5px;line-height:1;padding:0;transition:background .2s}
+  .cf-sv .sv-fs-x:hover{background:#7A3E2E}
+  .cf-sv .sv-fs-x[hidden]{display:none!important}
+  .cf-sv .sv-fs-total{margin:9px 0 0;font-size:11.3px;color:var(--taupe);line-height:1.6}
+  .cf-sv .sv-fs-total.sv-over{color:#8A3B22}
+
+  /* 하단 액션 바 — 설문이 길어져도 문의 보내기가 항상 손닿게.
+     sheet 의 아래쪽 여백(24px + 안전영역)까지 덮어 그 아래로 내용이 비쳐 보이지 않게 한다. */
+  .cf-actions{position:sticky;bottom:calc(-1 * (24px + env(safe-area-inset-bottom,0px)));z-index:4;margin:0 calc(-1 * clamp(16px,3vw,26px));padding:11px clamp(16px,3vw,26px) calc(13px + 24px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--hair);box-shadow:0 -12px 20px -16px rgba(59,53,48,.28)}
+
+  @media (max-width:640px){
+    .cf-sv .sv-tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .cf-sv .sv-tc-in{min-height:46px;padding:9px 10px;gap:8px;font-size:12.4px}
+    .cf-sv .sv-tc-ck{width:18px;height:18px}
+    .cf-sv .sv-opts{grid-template-columns:1fr}
+    .cf-sv .sv-opt{font-size:13px;padding:10px 11px}
+    .cf-sv .sv-chip span{font-size:12.4px;padding:8px 13px 7px}
+    .cf-sv .sv-inp{font-size:16px}
+    .cf-sv .sv-inp::placeholder{font-size:13px}
+    .cf-sv textarea.sv-inp{font-size:15px}
+    .cf-sv .sv-files{grid-template-columns:1fr;gap:7px}
+    .cf-sv .sv-fs-l{min-height:76px;flex-direction:row;justify-content:flex-start;text-align:left;padding:11px 13px;gap:11px}
+    .cf-sv .sv-fs-empty{flex-direction:row;gap:10px}
+    .cf-sv .sv-fs.sv-has .sv-fs-l{padding:9px 11px}
+    .cf-sv .sv-fs.sv-has .sv-fs-prev{flex-direction:row;gap:11px}
+    .cf-sv .sv-fs-prev img,.cf-sv .sv-fs-pdf{width:54px;height:54px;flex:0 0 54px;object-fit:cover}
+    .cf-sv .sv-fs-meta{align-items:flex-start}
+    .cf-sv .sv-fs-name{font-size:12px}
+    .cf-actions{padding-left:16px;padding-right:16px;margin-left:-16px;margin-right:-16px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .cf-sv,.cf-sv .sv-acc,.cf-sv .sv-tc-in,.cf-sv .sv-tc-ck svg,.cf-survey-chev{transition:none!important}
+  }
 
   /* 시공 사례 — 릴스퀘어형 사각형 카드 그리드 (r28)
      카드 한 장 = 현장 하나. 사진은 정사각(1:1, pjc-<id>.jpg)이고 위에 아무것도 얹지 않는다.
@@ -1301,7 +1461,7 @@
   /* 상담 신청 폼 */
   .sheet.wide{max-width:860px}
   .cf-lead{font-size:13px;color:var(--ink-soft);margin-top:9px;line-height:1.85;max-width:62ch}
-  .cform{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,20px) clamp(16px,2.4vw,26px);margin-top:clamp(16px,2.4vw,22px)}
+  .cform{display:flex;flex-direction:column;gap:clamp(14px,2vw,20px);margin-top:clamp(16px,2.4vw,22px)}
   .fld{min-width:0;border:0;padding:0;margin:0}
   .fld.wide{grid-column:1 / -1}
   .fld > label,.fld > legend{display:block;font-size:11.5px;letter-spacing:.05em;color:var(--taupe);margin:0 0 6px;padding:0}
@@ -3654,12 +3814,796 @@
         <p class="cf-hours">상담 가능 시간 <b>평일 09:00 ~ 20:00</b></p>
 
         <label class="cf-survey" for="cf-survey">
-          <input id="cf-survey" name="상세_설문지_작성_여부" type="checkbox" value="희망">
+          <input id="cf-survey" name="상세_설문지_작성_여부" type="checkbox" value="희망" aria-expanded="false">
           <span class="cf-survey-t">
             <b>상세 설문지도 함께 작성할게요 <em>(선택)</em></b>
-            <small>체크하시면 접수 후 원하시는 공정·참고 사진 체크리스트로 바로 이어집니다.</small>
+            <small>누르면 이 자리에서 바로 펼쳐집니다. 공정·참고 사진을 함께 적어 주시면 더 정확하게 상담드립니다.</small>
           </span>
+          <span class="cf-survey-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
         </label>
+
+<!-- r44: 상세 설문지 인라인 아코디언 — 토글을 누르면 이 자리에서 바로 펼쳐진다 (기존 /survey/ 핵심 이식) -->
+<div class="cf-sv" id="cf-sv" aria-hidden="true" inert>
+  <div class="cf-sv-in">
+    <div class="cf-sv-pad">
+      <div class="cf-sv-head">
+        <div class="cf-sv-ht">
+          <b>상세 설문지</b>
+          <small>원하시는 공정을 누르시면 아래에 세부 체크리스트가 펼쳐집니다. 비워 두신 항목은 상담 때 편하게 정하면 좋아요 :)</small>
+        </div>
+        <div class="cf-sv-tools">
+          <span class="sv-sel-badge" id="sv-sel-badge" aria-live="polite">선택된 공정 <b id="sv-sel-count">0</b>개</span>
+          <button class="sv-tool" type="button" id="sv-all">전체 선택</button>
+          <span class="sv-tsep" aria-hidden="true"></span>
+          <button class="sv-tool" type="button" id="sv-none">선택 해제</button>
+        </div>
+      </div>
+
+      <div class="sv-tgrid" id="sv-trade-chips">
+<label class="sv-tchip" data-trade="electric">
+                <input type="checkbox" name="선택 공정" value="전기 · 조명" data-trade="electric" disabled>
+                <span class="sv-tc-in"><span class="sv-tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="sv-tc-t">전기 · 조명</span></span>
+              </label>
+              <label class="sv-tchip" data-trade="carpentry">
+                <input type="checkbox" name="선택 공정" value="목공" data-trade="carpentry" disabled>
+                <span class="sv-tc-in"><span class="sv-tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="sv-tc-t">목공</span></span>
+              </label>
+              <label class="sv-tchip" data-trade="film">
+                <input type="checkbox" name="선택 공정" value="필름" data-trade="film" disabled>
+                <span class="sv-tc-in"><span class="sv-tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="sv-tc-t">필름</span></span>
+              </label>
+              <label class="sv-tchip" data-trade="furniture">
+                <input type="checkbox" name="선택 공정" value="가구 (주방·수납)" data-trade="furniture" disabled>
+                <span class="sv-tc-in"><span class="sv-tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="sv-tc-t">가구 (주방·수납)</span></span>
+              </label>
+              <label class="sv-tchip" data-trade="wallpaper">
+                <input type="checkbox" name="선택 공정" value="도배" data-trade="wallpaper" disabled>
+                <span class="sv-tc-in"><span class="sv-tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="sv-tc-t">도배</span></span>
+              </label>
+              <label class="sv-tchip" data-trade="demo">
+                <input type="checkbox" name="선택 공정" value="철거 · 설비" data-trade="demo" disabled>
+                <span class="sv-tc-in"><span class="sv-tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="sv-tc-t">철거 · 설비</span></span>
+              </label>
+              <label class="sv-tchip" data-trade="tile">
+                <input type="checkbox" name="선택 공정" value="타일" data-trade="tile" disabled>
+                <span class="sv-tc-in"><span class="sv-tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="sv-tc-t">타일</span></span>
+              </label>
+              <label class="sv-tchip" data-trade="bath">
+                <input type="checkbox" name="선택 공정" value="욕실" data-trade="bath" disabled>
+                <span class="sv-tc-in"><span class="sv-tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="sv-tc-t">욕실</span></span>
+              </label>
+              <label class="sv-tchip" data-trade="floor">
+                <input type="checkbox" name="선택 공정" value="바닥 (마루·장판)" data-trade="floor" disabled>
+                <span class="sv-tc-in"><span class="sv-tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="sv-tc-t">바닥 (마루·장판)</span></span>
+              </label>
+              <label class="sv-tchip" data-trade="window">
+                <input type="checkbox" name="선택 공정" value="샷시 (창호)" data-trade="window" disabled>
+                <span class="sv-tc-in"><span class="sv-tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="sv-tc-t">샷시 (창호)</span></span>
+              </label>
+              <label class="sv-tchip" data-trade="door">
+                <input type="checkbox" name="선택 공정" value="중문" data-trade="door" disabled>
+                <span class="sv-tc-in"><span class="sv-tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="sv-tc-t">중문</span></span>
+              </label>
+              <label class="sv-tchip" data-trade="extra">
+                <input type="checkbox" name="선택 공정" value="탄성코트 · 입주청소" data-trade="extra" disabled>
+                <span class="sv-tc-in"><span class="sv-tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="sv-tc-t">탄성코트 · 입주청소</span></span>
+              </label>
+              <label class="sv-tchip sv-is-wide" data-trade="permit">
+                <input type="checkbox" name="선택 공정" value="보양 · 동의서 · 행위허가" data-trade="permit" disabled>
+                <span class="sv-tc-in"><span class="sv-tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="sv-tc-t">보양 · 동의서 · 행위허가</span></span>
+              </label>
+      </div>
+
+<div class="sv-acc" inert data-trade="electric" aria-hidden="true">
+            <div class="sv-acc-in">
+              <section class="sv-card sv-trade-card" id="sv-p1" aria-labelledby="sv-h-p1">
+                <header class="sv-card-h">
+                  <span class="sv-cnum" aria-hidden="true">01</span>
+                  <div>
+                    <p class="sv-cen">Electric &amp; Lighting</p>
+                    <h3 class="sv-h" id="sv-h-p1">전기 · 조명</h3>
+                  </div>
+                  <button class="sv-fold-btn" type="button" aria-label="전기 · 조명 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="sv-opts">
+                      <label class="sv-opt"><input type="checkbox" name="전기·조명_작업 범위" value="전체 등기구 교체" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">전체 등기구 교체</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="전기·조명_작업 범위" value="매입등(다운라이트) 타공·증설" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">매입등(다운라이트) 타공·증설</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="전기·조명_작업 범위" value="간접조명(우물·커튼박스·주방·신발장)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">간접조명(우물·커튼박스·주방·신발장)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="전기·조명_작업 범위" value="스위치·콘센트 전체 교체(유럽형·르그랑·융 등)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">스위치·콘센트 전체 교체(유럽형·르그랑·융 등)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="전기·조명_작업 범위" value="콘센트·USB 증설 및 위치 이동" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">콘센트·USB 증설 및 위치 이동</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="전기·조명_작업 범위" value="실링팬·벽걸이 TV 매립 배선" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">실링팬·벽걸이 TV 매립 배선</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="전기·조명_작업 범위" value="통신·인터넷·인터폰·비디오폰 이동" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">통신·인터넷·인터폰·비디오폰 이동</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="전기·조명_작업 범위" value="주방 인덕션·식기세척기 전용회로" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">주방 인덕션·식기세척기 전용회로</span></label>
+                      <label class="sv-opt" data-none><input type="checkbox" name="전기·조명_작업 범위" value="해당 없음" data-none disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">조명 색온도 <em>하나만 선택</em></legend>
+                    <div class="sv-chips">
+                      <label class="sv-chip"><input type="radio" name="전기·조명_조명 색온도" value="주백색 4000K(자연광)" disabled><span>주백색 4000K(자연광)</span></label>
+                      <label class="sv-chip"><input type="radio" name="전기·조명_조명 색온도" value="전구색 3000K(따뜻한 느낌)" disabled><span>전구색 3000K(따뜻한 느낌)</span></label>
+                      <label class="sv-chip"><input type="radio" name="전기·조명_조명 색온도" value="주광색 5700K(밝은 백색)" disabled><span>주광색 5700K(밝은 백색)</span></label>
+                      <label class="sv-chip"><input type="radio" name="전기·조명_조명 색온도" value="공간별 다르게" disabled><span>공간별 다르게</span></label>
+                      <label class="sv-chip"><input type="radio" name="전기·조명_조명 색온도" value="추천 희망" disabled><span>추천 희망</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-d-p1">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="sv-inp" id="sv-d-p1" name="전기·조명_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요." disabled></textarea>
+                </div>
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-b-p1">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="sv-inp" id="sv-b-p1" type="text" name="전기·조명_희망 브랜드·자재·모델" placeholder="예: 융, 르그랑, 나노, 비츠조명, 필립스 휴 등" disabled>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 02 목공 -->
+          <div class="sv-acc" inert data-trade="carpentry" aria-hidden="true">
+            <div class="sv-acc-in">
+              <section class="sv-card sv-trade-card" id="sv-p2" aria-labelledby="sv-h-p2">
+                <header class="sv-card-h">
+                  <span class="sv-cnum" aria-hidden="true">02</span>
+                  <div>
+                    <p class="sv-cen">Carpentry</p>
+                    <h3 class="sv-h" id="sv-h-p2">목공</h3>
+                  </div>
+                  <button class="sv-fold-btn" type="button" aria-label="목공 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="sv-opts">
+                      <label class="sv-opt"><input type="checkbox" name="목공_작업 범위" value="무몰딩·마이너스 몰딩" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">무몰딩·마이너스 몰딩</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="목공_작업 범위" value="평몰딩·크라운 몰딩 교체" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">평몰딩·크라운 몰딩 교체</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="목공_작업 범위" value="걸레받이 교체" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">걸레받이 교체</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="목공_작업 범위" value="우물천장 평탄화 또는 신설" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">우물천장 평탄화 또는 신설</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="목공_작업 범위" value="간접등 박스·커튼박스" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">간접등 박스·커튼박스</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="목공_작업 범위" value="가벽·아치 게이트" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">가벽·아치 게이트</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="목공_작업 범위" value="중문 틀·문선(9mm 문선 등)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">중문 틀·문선(9mm 문선 등)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="목공_작업 범위" value="방문·문틀 교체 또는 리폼" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">방문·문틀 교체 또는 리폼</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="목공_작업 범위" value="히든도어·스텝도어" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">히든도어·스텝도어</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="목공_작업 범위" value="단열 목공(외벽)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">단열 목공(외벽)</span></label>
+                      <label class="sv-opt" data-none><input type="checkbox" name="목공_작업 범위" value="해당 없음" data-none disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">중문 형태 <em>하나만 선택</em></legend>
+                    <div class="sv-chips">
+                      <label class="sv-chip"><input type="radio" name="목공_중문 형태" value="추가 안 함" disabled><span>추가 안 함</span></label>
+                      <label class="sv-chip"><input type="radio" name="목공_중문 형태" value="슬림 여닫이" disabled><span>슬림 여닫이</span></label>
+                      <label class="sv-chip"><input type="radio" name="목공_중문 형태" value="3연동" disabled><span>3연동</span></label>
+                      <label class="sv-chip"><input type="radio" name="목공_중문 형태" value="원슬라이딩" disabled><span>원슬라이딩</span></label>
+                      <label class="sv-chip"><input type="radio" name="목공_중문 형태" value="추천 희망" disabled><span>추천 희망</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-d-p2">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="sv-inp" id="sv-d-p2" name="목공_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요." disabled></textarea>
+                </div>
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-b-p2">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="sv-inp" id="sv-b-p2" type="text" name="목공_희망 브랜드·자재·모델" placeholder="예: 영림 도어, 예림, 한솔, 우딘 등" disabled>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 03 필름 -->
+          <div class="sv-acc" inert data-trade="film" aria-hidden="true">
+            <div class="sv-acc-in">
+              <section class="sv-card sv-trade-card" id="sv-p3" aria-labelledby="sv-h-p3">
+                <header class="sv-card-h">
+                  <span class="sv-cnum" aria-hidden="true">03</span>
+                  <div>
+                    <p class="sv-cen">Interior Film</p>
+                    <h3 class="sv-h" id="sv-h-p3">필름 <span style="font-weight:400;font-size:.72em;color:var(--taupe);letter-spacing:.02em">(인테리어 필름)</span></h3>
+                  </div>
+                  <button class="sv-fold-btn" type="button" aria-label="필름 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="sv-opts">
+                      <label class="sv-opt"><input type="checkbox" name="필름_작업 범위" value="현관문 내부(외부 제외)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">현관문 내부(외부 제외)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="필름_작업 범위" value="방문·문틀 전체" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">방문·문틀 전체</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="필름_작업 범위" value="거실·방 샷시 내부" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">거실·방 샷시 내부</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="필름_작업 범위" value="몰딩·걸레받이" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">몰딩·걸레받이</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="필름_작업 범위" value="싱크대·상하부장 도어" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">싱크대·상하부장 도어</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="필름_작업 범위" value="붙박이장·신발장 도어" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">붙박이장·신발장 도어</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="필름_작업 범위" value="아트월·등박스·기둥" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">아트월·등박스·기둥</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="필름_작업 범위" value="중문 프레임" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">중문 프레임</span></label>
+                      <label class="sv-opt" data-none><input type="checkbox" name="필름_작업 범위" value="해당 없음" data-none disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-d-p3">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="sv-inp" id="sv-d-p3" name="필름_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요." disabled></textarea>
+                </div>
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-b-p3">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="sv-inp" id="sv-b-p3" type="text" name="필름_희망 브랜드·자재·모델" placeholder="예: LX Z:IN 베니프, 영림 필름, 현대 L&amp;C 보닥 등 + 컬러번호 예: PS160, ES112 등" disabled>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 04 가구 -->
+          <div class="sv-acc" inert data-trade="furniture" aria-hidden="true">
+            <div class="sv-acc-in">
+              <section class="sv-card sv-trade-card" id="sv-p4" aria-labelledby="sv-h-p4">
+                <header class="sv-card-h">
+                  <span class="sv-cnum" aria-hidden="true">04</span>
+                  <div>
+                    <p class="sv-cen">Furniture &amp; Storage</p>
+                    <h3 class="sv-h" id="sv-h-p4">가구 <span style="font-weight:400;font-size:.72em;color:var(--taupe);letter-spacing:.02em">(주방·수납)</span></h3>
+                  </div>
+                  <button class="sv-fold-btn" type="button" aria-label="가구 (주방·수납) 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="sv-opts">
+                      <label class="sv-opt"><input type="checkbox" name="가구_작업 범위" value="주방 싱크대(상·하부장)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">주방 싱크대(상·하부장)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="가구_작업 범위" value="아일랜드·보조주방" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">아일랜드·보조주방</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="가구_작업 범위" value="냉장고장·홈바장" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">냉장고장·홈바장</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="가구_작업 범위" value="키큰장·밥솥·오븐장" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">키큰장·밥솥·오븐장</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="가구_작업 범위" value="붙박이장·드레스룸(시스템행거)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">붙박이장·드레스룸(시스템행거)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="가구_작업 범위" value="현관 신발장(하부 띄움·간접등)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">현관 신발장(하부 띄움·간접등)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="가구_작업 범위" value="팬트리·수납장·화장대" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">팬트리·수납장·화장대</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="가구_작업 범위" value="세탁실·베란다 수납장" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">세탁실·베란다 수납장</span></label>
+                      <label class="sv-opt" data-none><input type="checkbox" name="가구_작업 범위" value="해당 없음" data-none disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">빌트인 가전 예정 <em>복수 선택 · 지금 정하지 않아도 괜찮아요</em></legend>
+                    <div class="sv-opts">
+                      <label class="sv-opt"><input type="checkbox" name="가구_빌트인 가전 예정" value="식기세척기" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">식기세척기</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="가구_빌트인 가전 예정" value="인덕션" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">인덕션</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="가구_빌트인 가전 예정" value="로봇청소기장" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">로봇청소기장</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="가구_빌트인 가전 예정" value="정수기·음식물처리기" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">정수기·음식물처리기</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="가구_빌트인 가전 예정" value="워시타워" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">워시타워</span></label>
+                      <label class="sv-opt" data-none><input type="checkbox" name="가구_빌트인 가전 예정" value="해당 없음" data-none disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-d-p4">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="sv-inp" id="sv-d-p4" name="가구_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요." disabled></textarea>
+                </div>
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-b-p4">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="sv-inp" id="sv-b-p4" type="text" name="가구_희망 브랜드·자재·모델" placeholder="예: 한솔 도브화이트·포그그레이, 영림, 에넥스, 한샘, LX 오로라·하이막스 상판, 백조 사각볼 등" disabled>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 05 도배 -->
+          <div class="sv-acc" inert data-trade="wallpaper" aria-hidden="true">
+            <div class="sv-acc-in">
+              <section class="sv-card sv-trade-card" id="sv-p5" aria-labelledby="sv-h-p5">
+                <header class="sv-card-h">
+                  <span class="sv-cnum" aria-hidden="true">05</span>
+                  <div>
+                    <p class="sv-cen">Wallpaper</p>
+                    <h3 class="sv-h" id="sv-h-p5">도배</h3>
+                  </div>
+                  <button class="sv-fold-btn" type="button" aria-label="도배 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="sv-opts">
+                      <label class="sv-opt"><input type="checkbox" name="도배_작업 범위" value="집 전체 (천장 포함)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">집 전체 (천장 포함)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="도배_작업 범위" value="집 전체 (벽면만)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">집 전체 (벽면만)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="도배_작업 범위" value="거실·주방만" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">거실·주방만</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="도배_작업 범위" value="방별 부분 도배" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">방별 부분 도배</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="도배_작업 범위" value="기존 벽지 제거·초배 작업 포함" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">기존 벽지 제거·초배 작업 포함</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="도배_작업 범위" value="방별 포인트 컬러·투톤" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">방별 포인트 컬러·투톤</span></label>
+                      <label class="sv-opt" data-none><input type="checkbox" name="도배_작업 범위" value="해당 없음" data-none disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">자재 선택 <em>하나만 선택</em></legend>
+                    <div class="sv-chips">
+                      <label class="sv-chip"><input type="radio" name="도배_자재 선택" value="실크 벽지(표준)" disabled><span>실크 벽지(표준)</span></label>
+                      <label class="sv-chip"><input type="radio" name="도배_자재 선택" value="프리미엄 무광 실크(디아망·베스띠 등)" disabled><span>프리미엄 무광 실크(디아망·베스띠 등)</span></label>
+                      <label class="sv-chip"><input type="radio" name="도배_자재 선택" value="합지" disabled><span>합지</span></label>
+                      <label class="sv-chip"><input type="radio" name="도배_자재 선택" value="상담 후 추천 희망" disabled><span>상담 후 추천 희망</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-d-p5">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="sv-inp" id="sv-d-p5" name="도배_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요." disabled></textarea>
+                </div>
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-b-p5">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="sv-inp" id="sv-b-p5" type="text" name="도배_희망 브랜드·자재·모델" placeholder="예: LX Z:IN 디아망, 개나리벽지, 신한벽지, 서울벽지 + 품번" disabled>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 06 철거 · 설비 -->
+          <div class="sv-acc" inert data-trade="demo" aria-hidden="true">
+            <div class="sv-acc-in">
+              <section class="sv-card sv-trade-card" id="sv-p6" aria-labelledby="sv-h-p6">
+                <header class="sv-card-h">
+                  <span class="sv-cnum" aria-hidden="true">06</span>
+                  <div>
+                    <p class="sv-cen">Demolition &amp; Plumbing</p>
+                    <h3 class="sv-h" id="sv-h-p6">철거 · 설비</h3>
+                  </div>
+                  <button class="sv-fold-btn" type="button" aria-label="철거 · 설비 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="sv-opts">
+                      <label class="sv-opt"><input type="checkbox" name="철거·설비_작업 범위" value="바닥 철거(마루·장판)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">바닥 철거(마루·장판)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="철거·설비_작업 범위" value="욕실 올철거(벽·바닥 타일까지)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">욕실 올철거(벽·바닥 타일까지)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="철거·설비_작업 범위" value="욕실 기본 철거(도기류만)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">욕실 기본 철거(도기류만)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="철거·설비_작업 범위" value="싱크대·붙박이장 철거" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">싱크대·붙박이장 철거</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="철거·설비_작업 범위" value="가벽·문틀 철거" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">가벽·문틀 철거</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="철거·설비_작업 범위" value="발코니 확장 철거" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">발코니 확장 철거</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="철거·설비_작업 범위" value="설비·배관 이설" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">설비·배관 이설</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="철거·설비_작업 범위" value="폐기물 처리" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">폐기물 처리</span></label>
+                      <label class="sv-opt" data-none><input type="checkbox" name="철거·설비_작업 범위" value="해당 없음" data-none disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-d-p6">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="sv-inp" id="sv-d-p6" name="철거·설비_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요." disabled></textarea>
+                </div>
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-b-p6">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="sv-inp" id="sv-b-p6" type="text" name="철거·설비_희망 브랜드·자재·모델" placeholder="예: 배관·밸브 자재, 사다리차·용달 필요 여부 등" disabled>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 07 타일 -->
+          <div class="sv-acc" inert data-trade="tile" aria-hidden="true">
+            <div class="sv-acc-in">
+              <section class="sv-card sv-trade-card" id="sv-p7" aria-labelledby="sv-h-p7">
+                <header class="sv-card-h">
+                  <span class="sv-cnum" aria-hidden="true">07</span>
+                  <div>
+                    <p class="sv-cen">Tile</p>
+                    <h3 class="sv-h" id="sv-h-p7">타일</h3>
+                  </div>
+                  <button class="sv-fold-btn" type="button" aria-label="타일 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="sv-opts">
+                      <label class="sv-opt"><input type="checkbox" name="타일_작업 범위" value="주방 벽 타일" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">주방 벽 타일</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="타일_작업 범위" value="현관 바닥 타일" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">현관 바닥 타일</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="타일_작업 범위" value="베란다·다용도실 바닥 타일" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">베란다·다용도실 바닥 타일</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="타일_작업 범위" value="욕실 벽·바닥 타일" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">욕실 벽·바닥 타일</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="타일_작업 범위" value="아트월 대형 타일" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">아트월 대형 타일</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="타일_작업 범위" value="기존 타일 위 덧방" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">기존 타일 위 덧방</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="타일_작업 범위" value="졸리컷·메지 색상 지정" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">졸리컷·메지 색상 지정</span></label>
+                      <label class="sv-opt" data-none><input type="checkbox" name="타일_작업 범위" value="해당 없음" data-none disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-d-p7">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="sv-inp" id="sv-d-p7" name="타일_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요." disabled></textarea>
+                </div>
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-b-p7">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="sv-inp" id="sv-b-p7" type="text" name="타일_희망 브랜드·자재·모델" placeholder="예: 포세린 타일 600×1200, 아덱스 메지, 졸리컷 등" disabled>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 08 욕실 -->
+          <div class="sv-acc" inert data-trade="bath" aria-hidden="true">
+            <div class="sv-acc-in">
+              <section class="sv-card sv-trade-card" id="sv-p8" aria-labelledby="sv-h-p8">
+                <header class="sv-card-h">
+                  <span class="sv-cnum" aria-hidden="true">08</span>
+                  <div>
+                    <p class="sv-cen">Bathroom</p>
+                    <h3 class="sv-h" id="sv-h-p8">욕실</h3>
+                  </div>
+                  <button class="sv-fold-btn" type="button" aria-label="욕실 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="sv-opts">
+                      <label class="sv-opt"><input type="checkbox" name="욕실_작업 범위" value="공용(거실) 욕실" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">공용(거실) 욕실</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="욕실_작업 범위" value="안방(부부) 욕실" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">안방(부부) 욕실</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="욕실_작업 범위" value="도기류 교체(양변기·세면대)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">도기류 교체(양변기·세면대)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="욕실_작업 범위" value="욕조 철거·샤워부스(조적파티션)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">욕조 철거·샤워부스(조적파티션)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="욕실_작업 범위" value="수전·샤워기·액세서리(무광 니켈·크롬 등)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">수전·샤워기·액세서리(무광 니켈·크롬 등)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="욕실_작업 범위" value="젠다이·거울장·하부장" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">젠다이·거울장·하부장</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="욕실_작업 범위" value="환풍기(힘펠 등)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">환풍기(힘펠 등)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="욕실_작업 범위" value="방수 — 1차 액체 방수" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">방수 — 1차 액체 방수</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="욕실_작업 범위" value="방수 — 2차 고마스" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">방수 — 2차 고마스</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="욕실_작업 범위" value="방수 — 2차 아덱스" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">방수 — 2차 아덱스</span></label>
+                      <label class="sv-opt" data-none><input type="checkbox" name="욕실_작업 범위" value="해당 없음" data-none disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-d-p8">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="sv-inp" id="sv-d-p8" name="욕실_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요." disabled></textarea>
+                </div>
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-b-p8">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="sv-inp" id="sv-b-p8" type="text" name="욕실_희망 브랜드·자재·모델" placeholder="예: 대림바스·계림, 힘펠 환풍기, 고마스·아덱스 방수, 무광 니켈 수전 등" disabled>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 09 바닥 (마루·장판) -->
+          <div class="sv-acc" inert data-trade="floor" aria-hidden="true">
+            <div class="sv-acc-in">
+              <section class="sv-card sv-trade-card" id="sv-p9" aria-labelledby="sv-h-p9">
+                <header class="sv-card-h">
+                  <span class="sv-cnum" aria-hidden="true">09</span>
+                  <div>
+                    <p class="sv-cen">Flooring</p>
+                    <h3 class="sv-h" id="sv-h-p9">바닥 <span class="sv-h-sub">(마루·장판)</span></h3>
+                  </div>
+                  <button class="sv-fold-btn" type="button" aria-label="바닥 (마루·장판) 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="sv-opts">
+                      <label class="sv-opt"><input type="checkbox" name="바닥_작업 범위" value="강마루" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">강마루</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="바닥_작업 범위" value="원목·엔지니어링 마루" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">원목·엔지니어링 마루</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="바닥_작업 범위" value="타일마루(정사각 스톤)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">타일마루(정사각 스톤)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="바닥_작업 범위" value="장판(2.2T~5.0T)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">장판(2.2T~5.0T)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="바닥_작업 범위" value="데코타일" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">데코타일</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="바닥_작업 범위" value="걸레받이·몰딩 마감 맞춤" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">걸레받이·몰딩 마감 맞춤</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="바닥_작업 범위" value="수평몰탈(단차 보정)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">수평몰탈(단차 보정)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="바닥_작업 범위" value="마루 샌딩·보수" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">마루 샌딩·보수</span></label>
+                      <label class="sv-opt" data-none><input type="checkbox" name="바닥_작업 범위" value="해당 없음" data-none disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-d-p9">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="sv-inp" id="sv-d-p9" name="바닥_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요." disabled></textarea>
+                </div>
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-b-p9">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="sv-inp" id="sv-b-p9" type="text" name="바닥_희망 브랜드·자재·모델" placeholder="예: 동화마루 진 그란데, 구정마루, LX Z:IN 장판, 수평몰탈(셀프레벨링) 등" disabled>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 10 샷시 (창호) -->
+          <div class="sv-acc" inert data-trade="window" aria-hidden="true">
+            <div class="sv-acc-in">
+              <section class="sv-card sv-trade-card" id="sv-p10" aria-labelledby="sv-h-p10">
+                <header class="sv-card-h">
+                  <span class="sv-cnum" aria-hidden="true">10</span>
+                  <div>
+                    <p class="sv-cen">Windows</p>
+                    <h3 class="sv-h" id="sv-h-p10">샷시 <span class="sv-h-sub">(창호)</span></h3>
+                  </div>
+                  <button class="sv-fold-btn" type="button" aria-label="샷시 (창호) 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="sv-opts">
+                      <label class="sv-opt"><input type="checkbox" name="샷시_작업 범위" value="전체 샷시 교체" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">전체 샷시 교체</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="샷시_작업 범위" value="거실 확장 샷시" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">거실 확장 샷시</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="샷시_작업 범위" value="방·주방·발코니 부분 샷시" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">방·주방·발코니 부분 샷시</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="샷시_작업 범위" value="터닝도어 교체" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">터닝도어 교체</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="샷시_작업 범위" value="로이유리·삼중유리 업그레이드" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">로이유리·삼중유리 업그레이드</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="샷시_작업 범위" value="샷시 실리콘 코킹 재시공" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">샷시 실리콘 코킹 재시공</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="샷시_작업 범위" value="방충망·모헤어 교체" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">방충망·모헤어 교체</span></label>
+                      <label class="sv-opt" data-none><input type="checkbox" name="샷시_작업 범위" value="해당 없음" data-none disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-d-p10">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="sv-inp" id="sv-d-p10" name="샷시_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요." disabled></textarea>
+                </div>
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-b-p10">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="sv-inp" id="sv-b-p10" type="text" name="샷시_희망 브랜드·자재·모델" placeholder="예: LX Z:IN·KCC 샷시 색상, 로이유리·삼중유리, 터닝도어 브랜드 등" disabled>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 11 중문 -->
+          <div class="sv-acc" inert data-trade="door" aria-hidden="true">
+            <div class="sv-acc-in">
+              <section class="sv-card sv-trade-card" id="sv-p11" aria-labelledby="sv-h-p11">
+                <header class="sv-card-h">
+                  <span class="sv-cnum" aria-hidden="true">11</span>
+                  <div>
+                    <p class="sv-cen">Interior Door</p>
+                    <h3 class="sv-h" id="sv-h-p11">중문</h3>
+                  </div>
+                  <button class="sv-fold-btn" type="button" aria-label="중문 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="sv-opts">
+                      <label class="sv-opt"><input type="checkbox" name="중문_작업 범위" value="슬림 여닫이 중문" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">슬림 여닫이 중문</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="중문_작업 범위" value="3연동 중문" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">3연동 중문</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="중문_작업 범위" value="원슬라이딩 중문" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">원슬라이딩 중문</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="중문_작업 범위" value="양개형(스윙) 중문" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">양개형(스윙) 중문</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="중문_작업 범위" value="자동문 옵션" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">자동문 옵션</span></label>
+                      <label class="sv-opt" data-none><input type="checkbox" name="중문_작업 범위" value="해당 없음" data-none disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">유리 선택 <em>하나만 선택</em></legend>
+                    <div class="sv-chips">
+                      <label class="sv-chip"><input type="radio" name="중문_유리 선택" value="투명" disabled><span>투명</span></label>
+                      <label class="sv-chip"><input type="radio" name="중문_유리 선택" value="모루" disabled><span>모루</span></label>
+                      <label class="sv-chip"><input type="radio" name="중문_유리 선택" value="브론즈" disabled><span>브론즈</span></label>
+                      <label class="sv-chip"><input type="radio" name="중문_유리 선택" value="플룻" disabled><span>플룻</span></label>
+                      <label class="sv-chip"><input type="radio" name="중문_유리 선택" value="추천 희망" disabled><span>추천 희망</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">프레임 색상 <em>하나만 선택</em></legend>
+                    <div class="sv-chips">
+                      <label class="sv-chip"><input type="radio" name="중문_프레임 색상" value="화이트" disabled><span>화이트</span></label>
+                      <label class="sv-chip"><input type="radio" name="중문_프레임 색상" value="우드" disabled><span>우드</span></label>
+                      <label class="sv-chip"><input type="radio" name="중문_프레임 색상" value="블랙" disabled><span>블랙</span></label>
+                      <label class="sv-chip"><input type="radio" name="중문_프레임 색상" value="샴페인골드" disabled><span>샴페인골드</span></label>
+                      <label class="sv-chip"><input type="radio" name="중문_프레임 색상" value="추천 희망" disabled><span>추천 희망</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-d-p11">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="sv-inp" id="sv-d-p11" name="중문_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요." disabled></textarea>
+                </div>
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-b-p11">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="sv-inp" id="sv-b-p11" type="text" name="중문_희망 브랜드·자재·모델" placeholder="예: 중문 브랜드·모델, 유리(모루·브론즈), 프레임 색상(샴페인골드 등)" disabled>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 12 탄성코트 · 입주청소 -->
+          <div class="sv-acc" inert data-trade="extra" aria-hidden="true">
+            <div class="sv-acc-in">
+              <section class="sv-card sv-trade-card" id="sv-p12" aria-labelledby="sv-h-p12">
+                <header class="sv-card-h">
+                  <span class="sv-cnum" aria-hidden="true">12</span>
+                  <div>
+                    <p class="sv-cen">Coating &amp; Cleaning</p>
+                    <h3 class="sv-h" id="sv-h-p12">탄성코트 · 입주청소</h3>
+                  </div>
+                  <button class="sv-fold-btn" type="button" aria-label="탄성코트 · 입주청소 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="sv-opts">
+                      <label class="sv-opt"><input type="checkbox" name="탄성코트·입주청소_작업 범위" value="발코니·세탁실 탄성코트(바이오세라믹)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">발코니·세탁실 탄성코트(바이오세라믹)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="탄성코트·입주청소_작업 범위" value="결로 방지·단열 페인트" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">결로 방지·단열 페인트</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="탄성코트·입주청소_작업 범위" value="입주청소" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">입주청소</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="탄성코트·입주청소_작업 범위" value="거주청소" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">거주청소</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="탄성코트·입주청소_작업 범위" value="줄눈 시공(욕실·현관·베란다)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">줄눈 시공(욕실·현관·베란다)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="탄성코트·입주청소_작업 범위" value="새집증후군 시공" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">새집증후군 시공</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="탄성코트·입주청소_작업 범위" value="실리콘 리폼" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">실리콘 리폼</span></label>
+                      <label class="sv-opt" data-none><input type="checkbox" name="탄성코트·입주청소_작업 범위" value="해당 없음" data-none disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">해당 없음</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-d-p12">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="sv-inp" id="sv-d-p12" name="탄성코트·입주청소_상세 요청" rows="3" placeholder="객관식에 없거나 공간별(거실·안방·주방 등)로 다르게 원하시는 점을 적어 주세요." disabled></textarea>
+                </div>
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-b-p12">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="sv-inp" id="sv-b-p12" type="text" name="탄성코트·입주청소_희망 브랜드·자재·모델" placeholder="예: 바이오세라믹 탄성코트, 아덱스 줄눈, 영림 바이오실리콘 등" disabled>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 13 보양 · 동의서 · 행위허가 -->
+          <div class="sv-acc" inert data-trade="permit" aria-hidden="true">
+            <div class="sv-acc-in">
+              <section class="sv-card sv-trade-card" id="sv-p13" aria-labelledby="sv-h-p13">
+                <header class="sv-card-h">
+                  <span class="sv-cnum" aria-hidden="true">13</span>
+                  <div>
+                    <p class="sv-cen">Protection &amp; Permit</p>
+                    <h3 class="sv-h" id="sv-h-p13">보양 · 동의서 · 행위허가</h3>
+                  </div>
+                  <button class="sv-fold-btn" type="button" aria-label="보양 · 동의서 · 행위허가 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="sv-q">
+                  <fieldset>
+                    <legend class="sv-q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="sv-opts">
+                      <label class="sv-opt"><input type="checkbox" name="보양·동의서·행위허가_작업 범위" value="엘리베이터 보양 (내부·벽면 보호 시공)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">엘리베이터 보양 (내부·벽면 보호 시공)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="보양·동의서·행위허가_작업 범위" value="복도·바닥 보양" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">복도·바닥 보양</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="보양·동의서·행위허가_작업 범위" value="보양 철거 (준공 후)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">보양 철거 (준공 후)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="보양·동의서·행위허가_작업 범위" value="입주민 동의서 대행 (세대별 수거)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">입주민 동의서 대행 (세대별 수거)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="보양·동의서·행위허가_작업 범위" value="행위허가 대행 (비내력벽 철거·발코니 확장 등)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">행위허가 대행 (비내력벽 철거·발코니 확장 등)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="보양·동의서·행위허가_작업 범위" value="공사 신고·관리사무소 서류 안내" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">공사 신고·관리사무소 서류 안내</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="보양·동의서·행위허가_작업 범위" value="직접 진행 예정 (반셀프)" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">직접 진행 예정 (반셀프)</span></label>
+                      <label class="sv-opt"><input type="checkbox" name="보양·동의서·행위허가_작업 범위" value="상담 후 결정" disabled><span class="sv-box" aria-hidden="true"></span><span class="sv-tx">상담 후 결정</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-d-p13">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="sv-inp" id="sv-d-p13" name="보양·동의서·행위허가_상세 요청" rows="3" placeholder="관리사무소 규정, 작업 가능 시간, 확장/구조 변경 여부 등" disabled></textarea>
+                </div>
+
+                <div class="sv-q">
+                  <label class="sv-q-l" for="sv-b-p13">희망 브랜드 · 자재 · 모델 <em>없으면 비워 두거나 ‘추천 희망’</em></label>
+                  <input class="sv-inp" id="sv-b-p13" type="text" name="보양·동의서·행위허가_희망 브랜드·자재·모델" placeholder="예: 보양재, 관리사무소 지정 업체 등" disabled>
+                </div>
+
+                <div class="sv-ex">
+                  <p class="sv-ex-t">관리사무소 규정 참고</p>
+                  <ul>
+                    <li>보양·동의서·행위허가는 아파트 관리사무소 규정에 따라 필요 여부와 방식이 달라요.</li>
+                    <li>비내력벽 철거·발코니 확장 등 구조 변경은 관리사무소 행위허가(신고)가 먼저 필요합니다.</li>
+                    <li>입주민 동의서는 세대별로 받아야 하며, 작업 가능 시간(소음 공사 시간)도 관리사무소마다 달라요.</li>
+                  </ul>
+                  <p class="sv-ex-note">관리사무소 규정을 문자로 보내주시면 확인해서 가능한 범위를 함께 안내드릴게요 :)</p>
+                </div>
+              </section>
+            </div>
+          </div>
+
+<section class="sv-card" id="sv-ref" aria-labelledby="sv-h-ref">
+            <header class="sv-card-h">
+              <span class="sv-cnum" aria-hidden="true">14</span>
+              <div>
+                <p class="sv-cen">Reference</p>
+                <h3 class="sv-h" id="sv-h-ref">레퍼런스 사진 · 링크</h3>
+              </div>
+            </header>
+
+            <div class="sv-q" style="margin-top:8px">
+              <p class="sv-q-l">원하는 레퍼런스 사진 첨부 <em>최대 3장 · 합계 10MB까지</em></p>
+              <div class="sv-files">
+                <div class="sv-fs">
+                  <input id="sv-file-1" type="file" name="attachment" accept="image/*,application/pdf,.pdf" disabled>
+                  <label class="sv-fs-l" for="sv-file-1">
+                    <span class="sv-fs-empty">
+                      <svg class="sv-fs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"/><path d="M7.5 9.5 12 5l4.5 4.5"/><path d="M4 16.5V19a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2.5"/></svg>
+                      <span class="sv-fs-t">사진 선택 · 1</span>
+                      <span class="sv-fs-s">이미지 / PDF</span>
+                    </span>
+                    <span class="sv-fs-prev"></span>
+                  </label>
+                  <button class="sv-fs-x" type="button" aria-label="첨부 파일 빼기" hidden>✕</button>
+                </div>
+                <div class="sv-fs">
+                  <input id="sv-file-2" type="file" name="attachment2" accept="image/*,application/pdf,.pdf" disabled>
+                  <label class="sv-fs-l" for="sv-file-2">
+                    <span class="sv-fs-empty">
+                      <svg class="sv-fs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"/><path d="M7.5 9.5 12 5l4.5 4.5"/><path d="M4 16.5V19a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2.5"/></svg>
+                      <span class="sv-fs-t">사진 선택 · 2</span>
+                      <span class="sv-fs-s">이미지 / PDF</span>
+                    </span>
+                    <span class="sv-fs-prev"></span>
+                  </label>
+                  <button class="sv-fs-x" type="button" aria-label="첨부 파일 빼기" hidden>✕</button>
+                </div>
+                <div class="sv-fs">
+                  <input id="sv-file-3" type="file" name="attachment3" accept="image/*,application/pdf,.pdf" disabled>
+                  <label class="sv-fs-l" for="sv-file-3">
+                    <span class="sv-fs-empty">
+                      <svg class="sv-fs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"/><path d="M7.5 9.5 12 5l4.5 4.5"/><path d="M4 16.5V19a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2.5"/></svg>
+                      <span class="sv-fs-t">사진 선택 · 3</span>
+                      <span class="sv-fs-s">이미지 / PDF</span>
+                    </span>
+                    <span class="sv-fs-prev"></span>
+                  </label>
+                  <button class="sv-fs-x" type="button" aria-label="첨부 파일 빼기" hidden>✕</button>
+                </div>
+              </div>
+              <p class="sv-fs-total" id="sv-fs-total" hidden></p>
+            </div>
+
+            <div class="sv-q">
+              <label class="sv-q-l" for="sv-f-ref-link">레퍼런스 참고 링크 <em>선택 · 여러 개 적어 주셔도 좋아요</em></label>
+              <textarea class="sv-inp" id="sv-f-ref-link" name="레퍼런스 링크" rows="3" placeholder="인스타그램 · 핀터레스트 · 네이버 블로그 링크를 붙여넣어 주세요." disabled></textarea>
+            </div>
+
+            <div class="sv-ex">
+              <p class="sv-ex-t">이렇게 적어 주시면 좋아요</p>
+              <ul>
+                <li>예시) 인스타그램·핀터레스트·네이버 블로그 링크</li>
+                <li>예시) “인스타에서 본 우드톤 간접등 느낌”, “사진 1번은 주방 상판, 2번은 방문 필름 느낌 원해요”</li>
+              </ul>
+              <p class="sv-ex-note">용량이 큰 파일은 문자나 카톡으로 바로 보내셔도 됩니다! (첨부는 최대 3장 · 합계 10MB까지 가능해요)</p>
+            </div>
+          </section>
+
+<section class="sv-card" id="sv-wish" aria-labelledby="sv-h-wish">
+            <header class="sv-card-h">
+              <span class="sv-cnum" aria-hidden="true">15</span>
+              <div>
+                <p class="sv-cen">One More Thing</p>
+                <h3 class="sv-h" id="sv-h-wish">기타 전달 말씀</h3>
+              </div>
+            </header>
+            <div class="sv-q">
+              <label class="sv-q-l" for="sv-f-wish">꼭 챙기고 싶은 점 · 하고 싶은 말씀 <em>선택</em></label>
+              <textarea class="sv-inp" id="sv-f-wish" name="기타 전달 말씀" rows="5" placeholder="기존 집에서 불편했던 점, 꼭 유지·보완하고 싶은 부분, 라이프스타일(아이·반려동물·재택근무 등)을 편하게 적어 주세요." disabled></textarea>
+            </div>
+          </section>
+    </div>
+  </div>
+</div>
 
         <div class="cf-actions">
           <button type="submit" class="btn solid" id="cf-send">문의 보내기</button>
@@ -4380,33 +5324,190 @@
     var idleText = btn.textContent;
     var timer = 0, started = 0, warned = false, settled = false;
 
-    /* r43: '상세 설문지도 함께 작성할게요' — 체크하면 접수 뒤 바로 맞춤 설문지(/survey/)로
-       성함·연락처를 들고 이어 간다. 체크하지 않으면 기존처럼 sent.html 로 끝난다. */
+    /* r44: '상세 설문지도 함께 작성할게요' — 접수 뒤 설문지로 넘어가던 2단계를 없애고,
+       토글을 누르면 이 자리에서 바로 아래로 상세 설문지(13공정 체크리스트·레퍼런스·기타 말씀)가 펼쳐진다.
+       접힌 동안에는 설문 입력값을 disabled 로 두어 전송하지 않고, 토글을 켜면 한 번의 접수로 함께 보낸다. */
     var surveyChk = el('cf-survey');
+    var svRoot = el('cf-sv');
     var nextInput = form.querySelector('input[name="_next"]');
     var sentNext = nextInput ? nextInput.value : 'https://seoldamofficial.github.io/sent.html';
-    var SURVEY_BASE = 'https://seoldamofficial.github.io/survey/';
+    var subjInput = form.querySelector('input[name="_subject"]');
+    var baseSubject = subjInput ? subjInput.value : '[설담 홈페이지] 인테리어 상담 신청';
+    var SV_SUBJECT = '[설담 설문지] 1:1 문의 + 상세 설문 접수';
     var wantSurvey = false;
+    var svTrades = {}, svKeys = [];
+    var SV_MAX_TOTAL = 10 * 1024 * 1024, svPruned = [];
 
     function cv(id){ var n = el(id); return n ? n.value.trim() : ''; }
-    function surveyUrl(){
-      var n = cv('cf-name'), p = cv('cf-tel');
-      if (!n || !p) return SURVEY_BASE;
-      return SURVEY_BASE + '?name=' + encodeURIComponent(n) + '&phone=' + encodeURIComponent(p);
+    function svAll(sel, root){ return Array.prototype.slice.call((root || svRoot).querySelectorAll(sel)); }
+    function syncSubject(){
+      if (subjInput) subjInput.value = wantSurvey ? SV_SUBJECT : baseSubject;
+      if (nextInput) nextInput.value = sentNext;
     }
-    function syncNext(){
-      var url = (surveyChk && surveyChk.checked) ? surveyUrl() : sentNext;
-      if (!url) url = SURVEY_BASE;
-      if (nextInput) nextInput.value = url;
-      return url;
-    }
-    if (nextInput && surveyChk){
-      surveyChk.addEventListener('change', syncNext);
-      ['cf-name', 'cf-tel'].forEach(function(id){
-        var n = el(id);
-        if (n) n.addEventListener('input', function(){ if (surveyChk.checked) syncNext(); });
+
+    /* 접힌 설문·닫힌 공정의 입력값은 disabled → 전송에서 빠진다 */
+    function svSyncDisabled(){
+      if (!svRoot) return;
+      svAll('input, textarea, select').forEach(function(inp){
+        if (!wantSurvey){ inp.disabled = true; return; }
+        var acc = inp.closest ? inp.closest('.sv-acc') : null;
+        inp.disabled = acc ? !acc.classList.contains('is-open') : false;
       });
     }
+    function svCount(){
+      var n = 0;
+      svKeys.forEach(function(k){ if (svTrades[k].input.checked) n++; });
+      var num = el('sv-sel-count'), badge = el('sv-sel-badge');
+      if (num) num.textContent = String(n);
+      if (badge) badge.classList.toggle('sv-badge-on', n > 0);
+      return n;
+    }
+    function svApply(key, on){
+      var t = svTrades[key];
+      if (!t) return;
+      t.input.checked = !!on;
+      if (on){
+        t.acc.classList.add('is-open');
+        t.acc.removeAttribute('aria-hidden');
+        t.acc.removeAttribute('inert');
+      } else {
+        t.acc.classList.remove('is-open');
+        t.acc.setAttribute('aria-hidden', 'true');
+        t.acc.setAttribute('inert', '');
+      }
+      svSyncDisabled();
+      svCount();
+    }
+    function setSurvey(on){
+      wantSurvey = !!on;
+      if (surveyChk) surveyChk.checked = wantSurvey;
+      if (surveyChk) surveyChk.setAttribute('aria-expanded', wantSurvey ? 'true' : 'false');
+      if (svRoot){
+        svRoot.classList.toggle('is-open', wantSurvey);
+        if (wantSurvey){ svRoot.removeAttribute('inert'); svRoot.removeAttribute('aria-hidden'); }
+        else { svRoot.setAttribute('inert', ''); svRoot.setAttribute('aria-hidden', 'true'); }
+      }
+      svSyncDisabled();
+      svCount();
+      syncSubject();
+      clearTimeout(svRevealTimer);
+      if (wantSurvey) svRevealTimer = setTimeout(revealSurvey, 560);
+    }
+    /* 토글을 켜면 펼쳐진 설문의 첫머리('상세 설문지' 머리)가 모달 상단 바 바로 아래 오도록
+       모달 안에서만 부드럽게 내려 준다 — 페이지 이동·앵커 튐 없음. */
+    var svRevealTimer = 0;
+    function revealSurvey(){
+      if (!wantSurvey || !consult || !svRoot) return;
+      var sheetEl = consult.querySelector('.sheet');
+      if (!sheetEl) return;
+      var barEl = sheetEl.querySelector('.bar');
+      var headEl = svRoot.querySelector('.cf-sv-head') || svRoot;
+      var bh = barEl ? barEl.offsetHeight : 56;
+      var top = headEl.getBoundingClientRect().top - sheetEl.getBoundingClientRect().top + sheetEl.scrollTop - bh - 10;
+      if (top < 0) top = 0;
+      var reduce = false;
+      try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(err){}
+      try { sheetEl.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' }); }
+      catch(err){ sheetEl.scrollTop = top; }
+    }
+
+    if (svRoot){
+      /* 공정 칩 → 해당 공정 상세 아코디언만 아래로 펼침 (자동 스크롤 없음) */
+      svAll('.sv-acc[data-trade]').forEach(function(acc){
+        var key = acc.getAttribute('data-trade');
+        var input = svRoot.querySelector('.sv-tchip[data-trade="' + key + '"] input[type=checkbox]');
+        if (!input) return;
+        svTrades[key] = { acc: acc, input: input };
+        svKeys.push(key);
+        input.addEventListener('change', function(){ svApply(key, input.checked); });
+        var fold = acc.querySelector('.sv-fold-btn');
+        if (fold) fold.addEventListener('click', function(){ svApply(key, false); });
+      });
+      var svAllBtn = el('sv-all'), svNoneBtn = el('sv-none');
+      if (svAllBtn) svAllBtn.addEventListener('click', function(){ svKeys.forEach(function(k){ svApply(k, true); }); });
+      if (svNoneBtn) svNoneBtn.addEventListener('click', function(){ svKeys.forEach(function(k){ svApply(k, false); }); });
+
+      /* '해당 없음' 은 단독 선택 */
+      svAll('.sv-opts').forEach(function(group){
+        var none = group.querySelector('input[data-none]');
+        if (!none) return;
+        var boxes = svAll('input[type=checkbox]', group);
+        group.addEventListener('change', function(e){
+          var t = e.target;
+          if (!t || t.type !== 'checkbox') return;
+          if (t === none && t.checked){ boxes.forEach(function(b){ if (b !== none) b.checked = false; }); }
+          else if (t !== none && t.checked && none.checked){ none.checked = false; }
+        });
+      });
+
+      /* 레퍼런스 사진 미리보기 + 합계 용량 */
+      var svTotal = el('sv-fs-total');
+      function svFmt(b){
+        if (b < 1024) return b + ' B';
+        if (b < 1048576) return (b / 1024).toFixed(b < 10240 ? 1 : 0) + ' KB';
+        return (b / 1048576).toFixed(1) + ' MB';
+      }
+      function svFileInputs(){ return svAll('.sv-fs input[type=file]'); }
+      function svTotalSize(){
+        var t = 0;
+        svFileInputs().forEach(function(inp){ if (inp.files && inp.files[0]) t += inp.files[0].size; });
+        return t;
+      }
+      function svRefreshTotal(){
+        if (!svTotal) return;
+        var count = 0, t = svTotalSize();
+        svFileInputs().forEach(function(inp){ if (inp.files && inp.files[0]) count++; });
+        if (!count){ svTotal.hidden = true; svTotal.classList.remove('sv-over'); svTotal.textContent = ''; return; }
+        svTotal.hidden = false;
+        svTotal.classList.toggle('sv-over', t > SV_MAX_TOTAL);
+        svTotal.textContent = '첨부 ' + count + '장 · 합계 ' + svFmt(t) + ' / 최대 3장 · 10MB' + (t > SV_MAX_TOTAL ? ' — 10MB를 넘었어요. 큰 사진은 문자·카톡으로 보내 주세요!' : '');
+      }
+      svAll('.sv-fs').forEach(function(fs){
+        var input = fs.querySelector('input[type=file]');
+        var prev = fs.querySelector('.sv-fs-prev');
+        var x = fs.querySelector('.sv-fs-x');
+        var url = null;
+        function clear(){ if (url){ URL.revokeObjectURL(url); url = null; } prev.innerHTML = ''; fs.classList.remove('sv-has'); x.hidden = true; }
+        x.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); input.value = ''; clear(); svRefreshTotal(); });
+        input.addEventListener('change', function(){
+          clear();
+          var f = input.files && input.files[0];
+          if (!f){ svRefreshTotal(); return; }
+          fs.classList.add('sv-has'); x.hidden = false;
+          var vis;
+          if (f.type.indexOf('image/') === 0){ url = URL.createObjectURL(f); vis = document.createElement('img'); vis.src = url; vis.alt = '첨부 사진 미리보기'; }
+          else { vis = document.createElement('span'); vis.className = 'sv-fs-pdf'; var ext = (f.name.split('.').pop() || 'FILE').toUpperCase(); vis.textContent = ext.slice(0, 5); }
+          var meta = document.createElement('span'); meta.className = 'sv-fs-meta';
+          var nm = document.createElement('span'); nm.className = 'sv-fs-name'; nm.textContent = f.name;
+          var sz = document.createElement('span'); sz.className = 'sv-fs-size'; sz.textContent = svFmt(f.size);
+          meta.appendChild(nm); meta.appendChild(sz);
+          prev.appendChild(vis); prev.appendChild(meta);
+          svRefreshTotal();
+        });
+      });
+    }
+
+    /* 비어 있는 주관식 칸은 전송에서 빼서 메일 본문을 선택·작성한 항목만으로 깔끔하게 */
+    function svPruneEmpty(){
+      svPruned = [];
+      if (!wantSurvey || !svRoot) return;
+      svAll('textarea.sv-inp, input.sv-inp[type="text"]').forEach(function(inp){
+        if (inp.disabled || inp.value.trim()) return;
+        inp.disabled = true; svPruned.push(inp);
+      });
+    }
+    function svRestorePruned(){
+      svPruned.forEach(function(inp){
+        var acc = inp.closest ? inp.closest('.sv-acc') : null;
+        if (wantSurvey && (!acc || acc.classList.contains('is-open'))) inp.disabled = false;
+      });
+      svPruned = [];
+    }
+    if (surveyChk){
+      surveyChk.setAttribute('aria-controls', 'cf-sv');
+      surveyChk.addEventListener('change', function(){ setSurvey(surveyChk.checked); });
+    }
+    setSurvey(false);
     function say(msg, state){
       if (!status) return;
       status.hidden = !msg;
@@ -4439,27 +5540,54 @@
         '인테리어 현장 주소: ' + (cv('cf-addr') || '-'),
         '개인정보 수집·이용 동의: 동의'
       ];
-      if (surveyChk && surveyChk.checked) lines.push('상세 설문지 함께 작성: 희망');
+      if (wantSurvey){
+        lines.push('상세 설문지 함께 작성: 희망');
+        var sv = surveySummary();
+        if (sv.length){ lines.push(''); lines = lines.concat(sv); }
+      }
       return lines.join('\n');
     }
-    function toSuccess(survey){
+    function surveySummary(){
+      var out = [], groups = {}, order = [];
+      if (!wantSurvey || !svRoot) return out;
+      svAll('input[type=checkbox]:checked, input[type=radio]:checked, textarea.sv-inp, input.sv-inp[type="text"], input[type=file]').forEach(function(n){
+        if (n.disabled) return;
+        if (n.type === 'file'){
+          if (n.files && n.files.length) out.push('첨부 사진: ' + n.files[0].name);
+          return;
+        }
+        if (n.tagName === 'TEXTAREA' || n.type === 'text'){
+          var v = n.value.trim();
+          if (v) out.push(n.name + ': ' + v);
+          return;
+        }
+        if (!n.name) return;
+        if (!groups[n.name]){ groups[n.name] = []; order.push(n.name); }
+        groups[n.name].push(n.value);
+      });
+      order.forEach(function(n){ out.push(n + ': ' + groups[n].join(', ')); });
+      return out;
+    }
+    function toSuccess(){
       if (settled) return;
       settled = true;
       clearInterval(timer);
       btn.textContent = idleText;
+      btn.disabled = false;
       btn.removeAttribute('aria-busy');
-      if (survey){
-        say('문의가 접수되었습니다. 상세 설문지로 이동합니다…', 'busy');
-        var go = surveyUrl() || SURVEY_BASE;
-        setTimeout(function(){ window.location.href = go; }, 450);
-        return;
-      }
+      svRestorePruned();
+      var st = panel ? panel.querySelector('.cf-sent-t') : null;
+      if (st) st.textContent = wantSurvey ? '문의와 상세 설문이 접수되었습니다.' : '문의가 접수되었습니다.';
       showOnly(panel);
     }
     function toFallback(){
       if (settled) return;
       settled = true;
       clearInterval(timer);
+      btn.textContent = idleText;
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+      svRestorePruned();
       var sms = el('cf-sms');
       if (sms) sms.setAttribute('href', 'sms:+821049008923?&body=' + encodeURIComponent(smsBody()));
       showOnly(fallback);
@@ -4471,8 +5599,7 @@
         if (frame){
           try { href = frame.contentWindow.location.href || ''; } catch(err){ href = ''; }
         }
-        if (href.indexOf('sent.html') > -1){ toSuccess(false); return; }
-        if (wantSurvey && href.indexOf('/survey/') > -1){ toSuccess(true); return; }
+        if (href.indexOf('sent.html') > -1){ toSuccess(); return; }
         var t = Date.now() - started;
         if (t > 15000 && warned === false){
           warned = 1;
@@ -4535,21 +5662,31 @@
         return;
       }
 
-      /* r43: 체크박스 상태로 _next 를 확정한다 — 체크 시 접수 뒤 설문지로 성함·연락처를 들고 이어 간다.
-         _next 가 비거나 설문지 주소가 아니게 되면 설문지 첫 주소로 깔끔하게 떨어뜨린다. */
+      /* r44: 토글 상태를 확정하고 _subject 를 바꾼다 — 상세 설문 포함 시 [설담 설문지] 키워드,
+         _next 는 늘 sent.html. 접힌 설문 입력값은 disabled 라 함께 전송되지 않는다. */
       wantSurvey = !!(surveyChk && surveyChk.checked);
-      var nextUrl = syncNext();
-      if (!nextUrl) nextUrl = wantSurvey ? SURVEY_BASE : sentNext;
-      if (wantSurvey && nextUrl.indexOf('/survey/') === -1){
-        nextUrl = SURVEY_BASE;
-        if (nextInput) nextInput.value = nextUrl;
+      syncSubject();
+
+      /* 상세 설문을 함께 쓰는 경우: 레퍼런스 사진 합계 10MB 초과는 미리 막는다 */
+      if (wantSurvey){
+        var svTotalNow = 0;
+        svAll('.sv-fs input[type=file]').forEach(function(inp){ if (inp.files && inp.files[0]) svTotalNow += inp.files[0].size; });
+        if (svTotalNow > SV_MAX_TOTAL){
+          e.preventDefault();
+          say('첨부하신 사진의 합계가 10MB를 넘었어요. 큰 사진은 문자나 카카오톡으로 보내 주시면 바로 확인할게요.', 'error');
+          var refBox = el('sv-ref');
+          if (refBox) refBox.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          return;
+        }
       }
 
       /* 한 번만 보낸다 — 보내는 동안 버튼을 잠그고, 접수 페이지가 뜨는지 지켜본다. */
+      svPruneEmpty();
       btn.disabled = true;
       btn.setAttribute('aria-busy', 'true');
       btn.textContent = '보내는 중…';
       say('문의를 보내고 있습니다. 끝나면 이 자리에서 접수 안내를 보여 드립니다.', 'busy');
+      setTimeout(svRestorePruned, 3000);
       watch();
     });
   });
