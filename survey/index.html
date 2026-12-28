@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>맞춤 시공 사전 설문지 | 설담 SEOLDAM</title>
-<meta name="description" content="설담 인테리어 맞춤 시공 사전 설문지. 필요한 공사를 선택하시면 전기·조명, 목공, 필름, 가구, 도배, 철거·설비, 타일, 욕실, 바닥, 샷시, 중문, 탄성코트·입주청소까지 공정별 체크리스트가 펼쳐집니다.">
+<meta name="description" content="설담 인테리어 맞춤 시공 사전 설문지. 필요한 공사를 선택하시면 전기·조명, 목공, 필름, 가구, 도배, 철거·설비, 타일, 욕실, 바닥, 샷시, 중문, 탄성코트·입주청소, 보양·동의서·행위허가까지 공정별 체크리스트가 펼쳐집니다.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F4EDE2">
 <meta name="color-scheme" content="light">
@@ -60,7 +60,7 @@
 
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-anchor:none}
 body{
   margin:0;min-height:100vh;color:var(--ink);font-family:var(--sans);font-size:15px;font-weight:400;line-height:1.75;
   letter-spacing:.005em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
@@ -185,6 +185,30 @@ textarea.inp{min-height:94px;resize:vertical;display:block}
 .fld .hint{margin:0 0 2px;font-size:11.8px;line-height:1.65;color:var(--stone)}
 .g2 + .q{margin-top:26px}
 
+/* 주소 검색 */
+.addr{display:flex;flex-direction:column;gap:8px}
+.addr-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.addr-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 18px;background:var(--ink);color:var(--ivory);border:1px solid var(--ink);border-radius:2px;font-family:var(--sans);font-size:13.5px;font-weight:600;letter-spacing:.06em;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .25s,border-color .25s,opacity .25s;-webkit-tap-highlight-color:transparent}
+.addr-btn:hover{background:#4A4038;border-color:#4A4038}
+.addr-btn:active{transform:translateY(1px)}
+.addr-btn svg{width:15px;height:15px;flex:0 0 auto}
+.addr-btn[aria-busy="true"]{opacity:.65;cursor:default}
+.addr-msg{margin:0;padding:9px 12px;border:1px solid #C79A79;background:#FBF0E6;color:#7A4626;font-size:12.4px;line-height:1.65;border-radius:2px}
+
+/* 주소 검색 모달 (카카오/다음 우편번호 embed) */
+body.addr-open{overflow:hidden}
+.addr-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:14px}
+.addr-modal.is-open{display:flex}
+.addr-back{position:absolute;inset:0;background:rgba(24,20,16,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.addr-dialog{position:relative;display:flex;flex-direction:column;width:min(560px,100%);height:min(640px,100%);background:var(--card-solid);border:1px solid var(--hair-strong);border-radius:4px;box-shadow:0 40px 90px -30px rgba(24,20,16,.62);overflow:hidden}
+.addr-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--hair);background:var(--paper-2)}
+.addr-head .at{margin:0;font-family:var(--serif);font-weight:700;font-size:15.5px;letter-spacing:.05em;line-height:1.3;color:var(--ink)}
+.addr-head .at small{display:block;margin-bottom:2px;font-family:var(--latin);font-weight:500;font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--taupe)}
+.addr-close{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px;border:1px solid var(--hair-strong);border-radius:2px;background:rgba(255,255,255,.6);font-size:12.5px;font-weight:600;letter-spacing:.03em;color:var(--ink-2);cursor:pointer;transition:border-color .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.addr-close:hover{border-color:var(--ink-2);background:#FFFDF9}
+.addr-body{position:relative;flex:1 1 auto;min-height:0;background:#fff}
+.addr-layer{position:absolute;inset:0}
+
 /* 첨부 */
 .files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .fs{position:relative;min-width:0}
@@ -287,6 +311,7 @@ textarea.inp{min-height:94px;resize:vertical;display:block}
 .tool-sep{display:block;width:1px;height:11px;background:var(--hair-strong);margin:0 2px}
 .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
 .tchip{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tchip.is-wide{grid-column:1 / -1}
 .tchip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .tc-in{display:flex;align-items:center;gap:10px;min-height:58px;padding:14px 15px;border:1px solid var(--hair-strong);border-radius:4px;background:rgba(255,255,255,.46);font-size:14px;font-weight:600;line-height:1.35;letter-spacing:.01em;color:var(--ink-2);transition:background .3s var(--ease),border-color .3s,color .3s,box-shadow .3s,transform .18s}
 .tchip:hover .tc-in{border-color:var(--stone);background:rgba(255,255,255,.74)}
@@ -479,16 +504,24 @@ html:not(.js) .fold-btn{display:none}
             <div class="g2" style="margin-top:22px">
               <div class="fld">
                 <label for="f-name">성함 <em>선택</em></label>
-                <input class="inp" id="f-name" name="성함" type="text" autocomplete="name" placeholder="예: 서수경">
+                <input class="inp" id="f-name" name="성함" type="text" autocomplete="name" placeholder="예: 홍길동">
               </div>
               <div class="fld">
                 <label for="f-tel">연락처 <em>선택</em></label>
                 <input class="inp" id="f-tel" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
               </div>
               <div class="fld wide">
-                <label for="f-addr">현장 주소 · 아파트명 · 타입 <em>선택</em></label>
+                <label for="f-zip">현장 주소 · 아파트명 · 타입 <em>선택</em></label>
                 <p class="hint">이미 문자로 알려주신 분은 비워 두셔도 됩니다 :)</p>
-                <input class="inp" id="f-addr" name="현장 주소·아파트명·타입" type="text" autocomplete="street-address" placeholder="예: 아산시 탕정면 ○○아파트 101동 1203호 · 84A">
+                <div class="addr">
+                  <div class="addr-row">
+                    <input class="inp" id="f-zip" name="우편번호" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="우편번호" aria-label="우편번호">
+                    <button class="addr-btn" type="button" id="addr-search" aria-haspopup="dialog" aria-controls="addr-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>주소 검색</span></button>
+                  </div>
+                  <input class="inp" id="f-addr" name="현장_주소" type="text" autocomplete="street-address" placeholder="주소 검색 버튼으로 찾거나 직접 입력해 주세요" aria-label="기본 주소 (도로명/지번)">
+                  <input class="inp" id="f-addr-detail" name="상세주소_타입" type="text" placeholder="예: 101동 1203호 · 84A" aria-label="상세 주소 · 동·호수 · 타입">
+                </div>
+                <p class="addr-msg" id="addr-msg" role="status" hidden>주소 검색을 불러오지 못했어요. 아래에 직접 입력해 주세요.</p>
               </div>
               <div class="fld wide">
                 <label for="f-period">희망 공사 기간 <em>선택</em></label>
@@ -564,6 +597,10 @@ html:not(.js) .fold-btn{display:none}
               <label class="tchip" data-trade="extra">
                 <input type="checkbox" name="선택 공정" value="탄성코트 · 입주청소" data-trade="extra">
                 <span class="tc-in"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="tc-t">탄성코트 · 입주청소</span></span>
+              </label>
+              <label class="tchip is-wide" data-trade="permit">
+                <input type="checkbox" name="선택 공정" value="보양 · 동의서 · 행위허가" data-trade="permit">
+                <span class="tc-in"><span class="tc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span><span class="tc-t">보양 · 동의서 · 행위허가</span></span>
               </label>
             </div>
 
@@ -1146,10 +1183,57 @@ html:not(.js) .fold-btn{display:none}
             </div>
           </div>
 
+          <!-- 13 보양 · 동의서 · 행위허가 -->
+          <div class="acc" data-trade="permit" aria-hidden="true">
+            <div class="acc-in">
+              <section class="card trade-card" id="p13" aria-labelledby="h-p13">
+                <header class="card-h">
+                  <span class="cnum" aria-hidden="true">13</span>
+                  <div>
+                    <p class="cen">Protection &amp; Permit</p>
+                    <h2 id="h-p13">보양 · 동의서 · 행위허가</h2>
+                  </div>
+                  <button class="fold-btn" type="button" aria-label="보양 · 동의서 · 행위허가 상세 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>접기</button>
+                </header>
+
+                <div class="q">
+                  <fieldset>
+                    <legend class="q-l">작업 필요 부분 <em>복수 선택</em></legend>
+                    <div class="opts">
+                      <label class="opt"><input type="checkbox" name="보양·동의서·행위허가_작업 범위" value="엘리베이터 보양 (내부·벽면 보호 시공)"><span class="box" aria-hidden="true"></span><span class="tx">엘리베이터 보양 (내부·벽면 보호 시공)</span></label>
+                      <label class="opt"><input type="checkbox" name="보양·동의서·행위허가_작업 범위" value="복도·바닥 보양"><span class="box" aria-hidden="true"></span><span class="tx">복도·바닥 보양</span></label>
+                      <label class="opt"><input type="checkbox" name="보양·동의서·행위허가_작업 범위" value="보양 철거 (준공 후)"><span class="box" aria-hidden="true"></span><span class="tx">보양 철거 (준공 후)</span></label>
+                      <label class="opt"><input type="checkbox" name="보양·동의서·행위허가_작업 범위" value="입주민 동의서 대행 (세대별 수거)"><span class="box" aria-hidden="true"></span><span class="tx">입주민 동의서 대행 (세대별 수거)</span></label>
+                      <label class="opt"><input type="checkbox" name="보양·동의서·행위허가_작업 범위" value="행위허가 대행 (비내력벽 철거·발코니 확장 등)"><span class="box" aria-hidden="true"></span><span class="tx">행위허가 대행 (비내력벽 철거·발코니 확장 등)</span></label>
+                      <label class="opt"><input type="checkbox" name="보양·동의서·행위허가_작업 범위" value="공사 신고·관리사무소 서류 안내"><span class="box" aria-hidden="true"></span><span class="tx">공사 신고·관리사무소 서류 안내</span></label>
+                      <label class="opt"><input type="checkbox" name="보양·동의서·행위허가_작업 범위" value="직접 진행 예정 (반셀프)"><span class="box" aria-hidden="true"></span><span class="tx">직접 진행 예정 (반셀프)</span></label>
+                      <label class="opt"><input type="checkbox" name="보양·동의서·행위허가_작업 범위" value="상담 후 결정"><span class="box" aria-hidden="true"></span><span class="tx">상담 후 결정</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="q">
+                  <label class="q-l" for="d-p13">상세 요청 <em>자유 작성</em></label>
+                  <textarea class="inp" id="d-p13" name="보양·동의서·행위허가_상세 요청" rows="3" placeholder="관리사무소 규정, 작업 가능 시간, 확장/구조 변경 여부 등"></textarea>
+                </div>
+
+                <div class="ex">
+                  <p class="ex-t">관리사무소 규정 참고</p>
+                  <ul>
+                    <li>보양·동의서·행위허가는 아파트 관리사무소 규정에 따라 필요 여부와 방식이 달라요.</li>
+                    <li>비내력벽 철거·발코니 확장 등 구조 변경은 관리사무소 행위허가(신고)가 먼저 필요합니다.</li>
+                    <li>입주민 동의서는 세대별로 받아야 하며, 작업 가능 시간(소음 공사 시간)도 관리사무소마다 달라요.</li>
+                  </ul>
+                  <p class="ex-note">관리사무소 규정을 문자로 보내주시면 확인해서 가능한 범위를 함께 안내드릴게요 :)</p>
+                </div>
+              </section>
+            </div>
+          </div>
+
           <!-- 레퍼런스 사진 · 링크 -->
           <section class="card rv" id="ref" aria-labelledby="h-ref">
             <header class="card-h">
-              <span class="cnum" aria-hidden="true">13</span>
+              <span class="cnum" aria-hidden="true">14</span>
               <div>
                 <p class="cen">Reference</p>
                 <h2 id="h-ref">레퍼런스 사진 · 링크</h2>
@@ -1217,7 +1301,7 @@ html:not(.js) .fold-btn{display:none}
           <!-- 꼭 챙기고 싶은 점 -->
           <section class="card rv" id="wish" aria-labelledby="h-wish">
             <header class="card-h">
-              <span class="cnum" aria-hidden="true">14</span>
+              <span class="cnum" aria-hidden="true">15</span>
               <div>
                 <p class="cen">One More Thing</p>
                 <h2 id="h-wish">꼭 챙기고 싶은 점</h2>
@@ -1282,10 +1366,23 @@ html:not(.js) .fold-btn{display:none}
   <a href="#p10" data-trade="window" hidden><span>샷시</span><i></i></a>
   <a href="#p11" data-trade="door" hidden><span>중문</span><i></i></a>
   <a href="#p12" data-trade="extra" hidden><span>탄성·청소</span><i></i></a>
+  <a href="#p13" data-trade="permit" hidden><span>보양·허가</span><i></i></a>
   <a href="#ref"><span>레퍼런스</span><i></i></a>
   <a href="#wish"><span>챙길 점</span><i></i></a>
   <a href="#submit"><span>제출</span><i></i></a>
 </nav>
+
+<!-- 주소 검색 모달 (카카오/다음 우편번호) -->
+<div class="addr-modal" id="addr-modal" role="dialog" aria-modal="true" aria-labelledby="addr-title" hidden>
+  <div class="addr-back" data-addr-close></div>
+  <div class="addr-dialog" role="document">
+    <div class="addr-head">
+      <p class="at" id="addr-title"><small>Address Search</small>주소 검색</p>
+      <button class="addr-close" type="button" id="addr-close" data-addr-close aria-label="주소 검색 닫기">✕ 닫기</button>
+    </div>
+    <div class="addr-body"><div class="addr-layer" id="addr-layer"></div></div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -1319,6 +1416,120 @@ html:not(.js) .fold-btn{display:none}
     });
   }
 
+  /* ── 1a. 주소 검색 (카카오/다음 우편번호 embed 모달, 클릭 시 지연 로드) ── */
+  (function address(){
+    var btn = d.getElementById('addr-search');
+    var modal = d.getElementById('addr-modal');
+    var layer = d.getElementById('addr-layer');
+    var closeBtn = d.getElementById('addr-close');
+    var zipEl = d.getElementById('f-zip');
+    var addrEl = d.getElementById('f-addr');
+    var detailEl = d.getElementById('f-addr-detail');
+    var msgEl = d.getElementById('addr-msg');
+    if (!btn || !modal || !layer) return;
+
+    var SRC = 'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+    var loading = false, lastFocus = null;
+
+    function showErr(){ if (msgEl) msgEl.hidden = false; }
+    function hideErr(){ if (msgEl) msgEl.hidden = true; }
+
+    function buildAddress(data){
+      var road = (data.roadAddress || '').trim();
+      var autoRoad = (data.autoRoadAddress || '').trim();
+      var jibun = (data.jibunAddress || '').trim();
+      var autoJibun = (data.autoJibunAddress || '').trim();
+      var base = road || autoRoad || jibun || autoJibun || (data.address || '').trim();
+      var extra = [];
+      var bname = (data.bname || '').trim();
+      var bldg = (data.buildingName || '').trim();
+      if (bname && base.indexOf(bname) === -1) extra.push(bname);
+      if (bldg && base.indexOf(bldg) === -1) extra.push(bldg);
+      if (extra.length) base += ' (' + extra.join(', ') + ')';
+      return base;
+    }
+
+    function focusNoScroll(el){
+      if (!el || !el.focus) return;
+      try { el.focus({preventScroll: true}); } catch(e){ try { el.focus(); } catch(e2){} }
+    }
+
+    function openModal(){
+      lastFocus = d.activeElement;
+      modal.hidden = false;
+      modal.classList.add('is-open');
+      d.body.classList.add('addr-open');
+      focusNoScroll(closeBtn);
+    }
+    function closeModal(){
+      if (!modal.classList.contains('is-open')) return;
+      modal.classList.remove('is-open');
+      modal.hidden = true;
+      d.body.classList.remove('addr-open');
+      layer.innerHTML = '';
+      focusNoScroll(lastFocus && lastFocus.focus ? lastFocus : btn);
+    }
+
+    function mount(){
+      if (!(w.daum && w.daum.Postcode)) { showErr(); return false; }
+      hideErr();
+      openModal();
+      try {
+        new w.daum.Postcode({
+          maxSuggestItems: 5,
+          oncomplete: function(data){
+            if (zipEl) zipEl.value = data.zonecode || data.postcode || '';
+            if (addrEl) addrEl.value = buildAddress(data);
+            closeModal();
+            focusNoScroll(detailEl);
+          }
+        }).embed(layer);
+      } catch (err) {
+        closeModal();
+        showErr();
+        return false;
+      }
+      return true;
+    }
+
+    function load(cb){
+      if (w.daum && w.daum.Postcode) { cb(true); return; }
+      if (loading) return;
+      loading = true;
+      btn.setAttribute('aria-busy', 'true');
+      var s = d.createElement('script');
+      var done = false;
+      function finish(ok){
+        if (done) return;
+        done = true;
+        loading = false;
+        btn.removeAttribute('aria-busy');
+        if (s.parentNode) s.parentNode.removeChild(s);
+        cb(ok);
+      }
+      s.src = SRC;
+      s.async = true;
+      s.onload = function(){ finish(!!(w.daum && w.daum.Postcode)); };
+      s.onerror = function(){ finish(false); };
+      setTimeout(function(){ finish(!!(w.daum && w.daum.Postcode)); }, 10000);
+      (d.head || d.documentElement).appendChild(s);
+    }
+
+    btn.addEventListener('click', function(){
+      if (loading) return;
+      hideErr();
+      if (w.daum && w.daum.Postcode) { mount(); return; }
+      load(function(ok){ if (ok) mount(); else showErr(); });
+    });
+
+    Array.prototype.forEach.call(modal.querySelectorAll('[data-addr-close]'), function(el){
+      el.addEventListener('click', closeModal);
+    });
+    d.addEventListener('keydown', function(e){
+      if ((e.key === 'Escape' || e.key === 'Esc') && modal.classList.contains('is-open')) closeModal();
+    });
+  })();
+
   /* ── 1b. 공정 선택 → 상세 아코디언 자동 펼침 ─────────── */
   (function trades(){
     var TRADES = [
@@ -1333,7 +1544,8 @@ html:not(.js) .fold-btn{display:none}
       {key:'floor',     alias:['floor','flooring','바닥','마루','장판']},
       {key:'window',    alias:['window','windows','샷시','창호']},
       {key:'door',      alias:['door','중문']},
-      {key:'extra',     alias:['extra','탄성','청소','탄성코트','입주청소']}
+      {key:'extra',     alias:['extra','탄성','청소','탄성코트','입주청소']},
+      {key:'permit',    alias:['permit','보양','동의서','행위허가','승강기']}
     ];
     function norm(v){ return String(v || '').toLowerCase().replace(/[\s·・.,\/|_()\[\]{}~-]+/g, ''); }
     var aliasMap = {};
@@ -1354,7 +1566,6 @@ html:not(.js) .fold-btn{display:none}
       keys.push(key);
       input.addEventListener('change', function(){
         apply(key, input.checked);
-        if (input.checked) reveal(key);
       });
       var fold = card.querySelector('.fold-btn');
       if (fold) fold.addEventListener('click', function(){
@@ -1379,14 +1590,6 @@ html:not(.js) .fold-btn{display:none}
     function scrollToEl(el){
       try { el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'}); }
       catch(e){ el.scrollIntoView(); }
-    }
-    function reveal(key){
-      var t = map[key]; if (!t) return;
-      w.requestAnimationFrame(function(){
-        var r = t.acc.getBoundingClientRect();
-        var vh = w.innerHeight || d.documentElement.clientHeight;
-        if (r.top > vh - 130 || r.top < 16) scrollToEl(t.acc);
-      });
     }
     function apply(key, on, quiet){
       var t = map[key]; if (!t) return;
