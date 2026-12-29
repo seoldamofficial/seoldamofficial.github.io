@@ -3,8 +3,8 @@
    · r43(필로스 참고 톤)에서 벗어나 설담 명함의 꺾쇠 심볼 [ ] · 한지 크림 ·
      테라 · 딥우드로 매거진 리듬을 만든다.
    · 바뀌는 곳: 03 시공 사례(매거진 모자이크) · 04 공간의 변화(무대+전환) ·
-     05 자주 묻는 질문(아코디언) · 06 상담(딥우드 배경 + 크림 종이 폼) ·
-     07 오시는 길(설담 정중앙 지도 · 더 큰 지도)
+     05 상담(딥우드 배경 + 크림 종이 폼) · 06 오시는 길(설담 정중앙 지도 · 더 큰 지도) ·
+     07 자주 묻는 질문(아코디언 · r45 하단 이동)
    ══════════════════════════════════════════════════════════════════ */
 :root{
   --r44-ivory:#FAF7F1;          /* 한지 화이트 — 시공 사례 · 오시는 길 */
@@ -15,14 +15,16 @@
   --r44-line-soft:rgba(59,53,48,.09);
 }
 
-/* ── 섹션 배경 톤 교차 ─────────────────────────────────────────────
-   시공 사례(한지 화이트) → 공간의 변화(샌드) → 자주 묻는 질문(크림)
-   → 상담(딥우드) → 오시는 길(한지 화이트) */
+/* ── 섹션 배경 톤 교차 (r45 순서) ──────────────────────────────────
+   시공 사례(한지 화이트) → 공간의 변화(샌드) → 상담(딥우드)
+   → 오시는 길(한지 화이트) → 자주 묻는 질문(크림) → 푸터(크림) */
 .pj{background:var(--r44-ivory)}
 .review{background:var(--r44-sand);border-top:1px solid rgba(59,53,48,.06)}
-.faq{background:var(--r44-cream);border-top:1px solid rgba(59,53,48,.06)}
 .contact{background:var(--r44-wood);background-image:var(--grain);border-top:0}
-.dir{background:var(--r44-ivory);border-top:1px solid var(--r44-line-soft)}
+.dir{background:var(--r44-ivory);border-top:1px solid var(--r44-line-soft);padding-bottom:clamp(56px,8vw,116px)}
+.faq{background:var(--r44-cream);border-top:1px solid rgba(59,53,48,.06)}
+.sd-foot{background:var(--r44-cream)}
+.sd-foot .foot{border-top-color:var(--r44-line)}
 
 /* ══════════════════════════════════════════════════════════════════
    섹션 머리 — 명함 꺾쇠 넘버 [ 03 ] ── 라벨 ────────────────
@@ -181,7 +183,7 @@
 .rv-note{margin-top:clamp(18px,2.2vw,28px);color:var(--stone)}
 
 /* ══════════════════════════════════════════════════════════════════
-   05 자주 묻는 질문 — 아코디언 가로 라인 리스트
+   07 자주 묻는 질문 — 아코디언 가로 라인 리스트 (r45 하단 이동)
    ══════════════════════════════════════════════════════════════════ */
 .faq .faq-head{margin-top:clamp(14px,1.8vw,24px)}
 .faq-lead{justify-self:end}
@@ -207,16 +209,16 @@
 .faq-row[open] .faq-n{color:var(--ink)}
 .faq-panel{padding:0 0 clamp(20px,2.4vw,32px) calc(clamp(14px,2.2vw,30px) + 1.7em);max-width:74ch}
 .faq-a{
-  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  display:block;
+  margin:0;
   font-size:13px;line-height:1.95;color:var(--ink-soft);
+  word-break:keep-all;
 }
-.faq-a i{
-  font-style:normal;font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;
-  padding:3px 8px 2px;border:1px solid var(--hair-strong);border-radius:2px;color:var(--taupe);
-}
+.faq-a a,.faq-note a{color:var(--ink);border-bottom:1px solid var(--hair-strong);transition:color .25s,border-color .25s}
+.faq-a a:hover,.faq-note a:hover{color:var(--terra);border-color:var(--terra)}
 
 /* ══════════════════════════════════════════════════════════════════
-   06 상담 문의 — 딥우드 배경 + 왼쪽 상담 2종 + 오른쪽 크림 종이 폼
+   05 상담 문의 — 딥우드 배경 + 왼쪽 상담 2종 + 오른쪽 크림 종이 폼
    ══════════════════════════════════════════════════════════════════ */
 .contact{padding:clamp(58px,8vw,120px) 0 clamp(56px,8vw,116px);color:var(--paper)}
 .contact .sec-label{width:100%}
@@ -251,7 +253,7 @@
 .c3-alt-btn:hover{color:var(--bronze);border-color:var(--bronze)}
 
 /* ══════════════════════════════════════════════════════════════════
-   07 오시는 길 — 설담 정중앙 지도 · 지도 중심 2단
+   06 오시는 길 — 설담 정중앙 지도 · 지도 중심 2단
    ══════════════════════════════════════════════════════════════════ */
 .dir .dir-head{margin-top:clamp(14px,1.8vw,24px)}
 .dir-lead{justify-self:end}
