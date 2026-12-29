@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>상담 신청 | 설담 SEOLDAM</title>
+<meta name="description" content="설담 인테리어 상담 신청 — 공간 유형, 시공 범위, 착공일, 공간 상황, 평수, 현장 주소를 단계별로 남겨 주시면 설담이 직접 확인하고 연락드립니다. 상담 010-4900-8923">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141210">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 84'%3E%3Crect width='44' height='84' fill='%23F6F2EA'/%3E%3Cg fill='none' stroke='%237B7166' stroke-width='2.4'%3E%3Cpath d='M17.5 2 L2 11 L2 82'/%3E%3Cpath d='M25.5 28 L42 37.5 L42 80.5 L25.5 80.5'/%3E%3C/g%3E%3C/svg%3E">
+
+<!-- ── 웹폰트 (index.html 과 같은 서체) ─────────────────────────── -->
+<style>
+@font-face{font-family:"Seoldam Num";src:url("fonts/noto-serif-kr-600.woff") format("woff");font-weight:600;font-style:normal;font-display:swap}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@200..900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<style>
+  /* ── 설담 토큰 (index.html 과 동일) ─────────────────────────── */
+  :root{
+    --paper:#F6F2EA; --paper-2:#EFE8DC; --paper-3:#E6DCCF; --paper-warm:#F4EEE4;
+    --white:#FBF9F4;
+    --ink:#3B3530; --ink-soft:#5C544B; --taupe:#7B7166; --stone:#95897A;
+    --hair:#DED6C8; --hair-strong:#CBC1B2;
+    --terra:#A9704A; --terra-d:#8C5836;
+    --shadow:0 34px 64px -46px rgba(59,53,48,.6);
+    --serif:"Gowun Batang","Seoldam Serif","Noto Serif KR","Hahmlet","Pretendard",serif;
+    --sans:"Pretendard Variable","Pretendard","Hahmlet",sans-serif;
+    --latin:"Seoldam Display","Cormorant Garamond","Bodoni Moda","Gowun Batang","Noto Serif KR","Hahmlet",serif;
+    --num:"Seoldam Num","Seoldam Serif","Noto Serif KR","Hahmlet","Pretendard",serif;
+    --gut:clamp(18px,5vw,64px);
+    --maxw:1260px;
+    --ease:cubic-bezier(.16,.84,.28,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper-warm);color:var(--ink);
+    font-family:var(--sans);font-size:15px;font-weight:400;line-height:1.75;letter-spacing:.005em;
+    -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ::selection{background:var(--paper-3);color:var(--ink)}
+  .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+
+  /* ── 헤더 ───────────────────────────────────────────────── */
+  .hdr{position:fixed;inset:0 0 auto;z-index:70;height:64px;display:flex;align-items:center;
+    background:rgba(246,242,234,.98);border-bottom:1px solid var(--hair);color:var(--ink)}
+  .hdr .nav{display:flex;align-items:center;gap:clamp(12px,1.9vw,26px);height:100%}
+  .brand{display:inline-flex;align-items:center;gap:11px;margin-right:auto}
+  .brand .sym{width:13px;height:26px;stroke:currentColor;stroke-width:1.2;fill:none;opacity:.8;overflow:visible}
+  .brand .name{display:block;font-family:var(--serif);font-weight:300;font-size:16px;line-height:1;letter-spacing:.44em;margin-right:-.44em}
+  .brand .en{display:block;font-family:var(--latin);font-weight:400;font-size:8px;line-height:1;letter-spacing:.46em;margin-right:-.46em;margin-top:6px;opacity:.72}
+  .nav .link{position:relative;font-size:12.5px;letter-spacing:.1em;padding:6px 0;white-space:nowrap;opacity:.82;transition:opacity .25s}
+  .nav .link:hover{opacity:1}
+  .lk-ext{font-style:normal;font-family:var(--latin);font-size:9px;vertical-align:.12em;margin-left:4px;opacity:.6}
+  .nav-cta{font-size:12.5px;letter-spacing:.08em;background:var(--terra);color:#fff;border:1px solid var(--terra);
+    border-radius:999px;padding:7px 16px 6px;white-space:nowrap;transition:background .25s}
+  .nav-cta:hover{background:var(--terra-d);border-color:var(--terra-d)}
+  .nav-cta[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  @media (max-width:980px){ .nav .link{display:none} }
+  @media (max-width:420px){
+    .brand .name{font-size:15px}
+    .nav-cta{padding:6px 12px 5px;font-size:11.5px}
+  }
+
+  /* ── 상단 제목 ───────────────────────────────────────────── */
+  .cpage{padding:calc(64px + clamp(30px,4.4vw,60px)) 0 clamp(40px,6vw,80px)}
+  .cwrap{max-width:900px}
+  .chero{text-align:center;max-width:640px;margin:0 auto clamp(22px,3vw,34px)}
+  .ck{font-family:var(--latin);font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--terra)}
+  .chero h1{margin:14px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.2vw,52px);letter-spacing:.03em;line-height:1.25;color:var(--ink)}
+  .chero h1 em{font-style:normal;font-weight:700;color:var(--terra)}
+  .clead{margin-top:16px;font-size:13.5px;line-height:1.95;color:var(--ink-soft)}
+
+  /* ── 선택 요약 칩 ─────────────────────────────────────────── */
+  .sum{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 16px;max-width:760px}
+  .chip{display:inline-flex;align-items:baseline;gap:7px;padding:7px 13px 6px;border:1px solid var(--hair-strong);
+    border-radius:999px;background:var(--white);font-size:12px;color:var(--ink);cursor:pointer;
+    transition:border-color .2s,background .2s}
+  .chip i{font-style:normal;font-size:10.5px;letter-spacing:.05em;color:var(--stone)}
+  .chip b{font-weight:500;letter-spacing:.02em}
+  .chip:hover{border-color:var(--ink)}
+
+  /* ── 카드 · 진행바 ────────────────────────────────────────── */
+  .card{
+    margin:0;background:var(--white);border:1px solid var(--hair);border-radius:4px;
+    padding:clamp(20px,3.2vw,42px) clamp(17px,3.2vw,42px) clamp(18px,2.6vw,32px);
+    box-shadow:var(--shadow);
+  }
+  .prog{height:4px;border-radius:99px;background:var(--hair);overflow:hidden}
+  .prog span{display:block;height:100%;width:14.285%;border-radius:99px;background:var(--terra);transition:width .45s var(--ease)}
+  .pmeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+  .stepk{font-family:var(--latin);font-size:10.5px;letter-spacing:.22em;color:var(--terra);text-transform:uppercase}
+  .pstage{font-family:var(--latin);font-size:10px;letter-spacing:.22em;color:var(--stone)}
+
+  .sq{margin:clamp(18px,2.4vw,26px) 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.3vw,28px);letter-spacing:.02em;line-height:1.4;color:var(--ink)}
+  .sh{margin-top:8px;font-size:13px;line-height:1.8;color:var(--ink-soft)}
+
+  /* ── 선택 카드(라디오) ─────────────────────────────────────── */
+  .opts{display:grid;gap:10px;margin-top:clamp(18px,2.4vw,26px)}
+  .opts.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opts.cols-1{grid-template-columns:1fr}
+  .opt{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    min-height:54px;padding:12px 14px;margin:0;
+    border:1px solid var(--hair-strong);border-radius:3px;background:var(--white);
+    text-align:center;font-size:14.5px;letter-spacing:.03em;color:var(--ink);cursor:pointer;
+    transition:border-color .2s,background .2s,color .2s,box-shadow .2s;
+  }
+  .opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .opt:hover{border-color:var(--ink)}
+  .opt:has(input:checked){border-color:var(--terra);background:#FBF2EA;box-shadow:inset 0 0 0 1px var(--terra)}
+  .opt:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+  .opt-wide{justify-content:flex-start;text-align:left;padding:16px 18px;min-height:0}
+  .opt-wide span{display:grid;gap:5px}
+  .opt-wide b{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.04em;color:var(--ink)}
+  .opt-wide i{font-style:normal;font-size:12.5px;line-height:1.65;color:var(--ink-soft);letter-spacing:.01em}
+  .opts.err .opt{border-color:#A8503F}
+
+  .other{margin-top:14px}
+  .other label{display:block;margin:0 0 6px;font-size:12px;letter-spacing:.05em;color:var(--taupe)}
+  .other label em{font-style:normal;font-size:11px;color:var(--stone);margin-left:6px}
+
+  /* ── 입력칸 ─────────────────────────────────────────────── */
+  .fld{min-width:0}
+  .fld label{display:block;margin:0 0 6px;font-size:12px;letter-spacing:.05em;color:var(--taupe)}
+  .fld label i{font-style:normal;color:var(--terra)}
+  .fld label em{font-style:normal;font-size:11px;color:var(--stone);margin-left:6px}
+  .fld input[type=text],.fld input[type=tel],.fld input[type=date],.fld textarea{
+    width:100%;font:inherit;font-size:15px;color:var(--ink);
+    background:var(--white);border:1px solid var(--hair-strong);border-radius:3px;padding:12px 14px;
+    transition:border-color .2s,background .2s;
+  }
+  .fld textarea{line-height:1.7;resize:vertical;min-height:96px}
+  .fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+  .fld input[readonly]{background:var(--paper-2);color:var(--ink-soft)}
+  .fld input::placeholder,.fld textarea::placeholder{color:var(--stone);opacity:.78}
+  .fld input[type=date]{font-family:var(--latin);letter-spacing:.05em;font-size:15.5px}
+  .fld.err input,.fld.err textarea{border-color:#A8503F}
+  .f-err{margin-top:5px;font-size:11.5px;color:#A8503F;line-height:1.5}
+
+  .datef{max-width:320px;margin-top:20px}
+  .chk{display:flex;align-items:flex-start;gap:10px;margin-top:16px;cursor:pointer}
+  .chk input{flex:0 0 auto;width:18px;height:18px;margin:2px 0 0;accent-color:var(--terra)}
+  .chk b{display:block;font-weight:500;font-size:13.5px;letter-spacing:.02em}
+  .chk i{display:block;font-style:normal;font-size:12px;color:var(--ink-soft);line-height:1.65;margin-top:2px}
+  .hint{margin-top:16px;font-size:12px;line-height:1.8;color:var(--stone)}
+  .hint a{color:var(--ink);border-bottom:1px solid var(--hair-strong);font-family:var(--num);font-weight:600;letter-spacing:.02em}
+
+  /* ── 주소 검색 ───────────────────────────────────────────── */
+  .addr{display:grid;gap:14px;margin-top:20px}
+  .row2{display:flex;gap:8px}
+  .row2 input{flex:1;min-width:0}
+  .btn-ghost{flex:0 0 auto;height:48px;padding:0 17px;border:1px solid var(--ink);border-radius:3px;background:var(--ink);color:var(--paper);font-size:13px;letter-spacing:.04em;white-space:nowrap;transition:background .2s,border-color .2s}
+  .btn-ghost:hover{background:var(--terra);border-color:var(--terra)}
+  .linkbtn{font:inherit;font-size:12.5px;color:var(--taupe);text-decoration:underline;text-underline-offset:3px;padding:0;background:none;border:0;cursor:pointer}
+  .linkbtn:hover{color:var(--ink)}
+
+  /* 주소 검색 레이어 (다음 우편번호 서비스 embed) */
+  .pcm{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(22,18,14,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .pcbox{width:min(100%,460px);height:min(560px,84vh);display:flex;flex-direction:column;background:var(--white);border:1px solid var(--hair-strong);border-radius:4px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.5)}
+  .pcbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--hair);background:var(--paper);font-size:12px;letter-spacing:.12em;color:var(--taupe)}
+  .pcbar button{width:32px;height:32px;border:1px solid var(--hair-strong);border-radius:999px;font-size:13px;line-height:1;color:var(--ink-soft)}
+  .pcbar button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .pclayer{flex:1;min-height:0}
+  .pclayer iframe{display:block;width:100%!important;height:100%!important}
+
+  /* ── 7단계 확인 · 동의 ─────────────────────────────────────── */
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .step[data-step="7"] .fld{margin-top:14px}
+  .step[data-step="7"] .f2 .fld{margin-top:0}
+  .rbox{margin-top:18px;border:1px solid var(--hair);border-radius:3px;background:var(--paper-2);padding:14px 16px}
+  .rk{margin:0 0 8px;font-family:var(--latin);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--terra)}
+  .rbox dl{margin:0;display:grid;gap:4px}
+  .rbox dl div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px}
+  .rbox dt{font-size:11.5px;letter-spacing:.03em;color:var(--taupe)}
+  .rbox dd{margin:0;font-size:12.5px;line-height:1.65;color:var(--ink)}
+  .privacy{margin:18px 0 0;padding:12px 16px 12px;border:1px solid var(--hair-strong);border-radius:3px;background:var(--white)}
+  .privacy legend{float:left;width:100%;padding:0;margin:0}
+  .privacy legend + *{clear:both}
+  .privacy::after{content:"";display:block;clear:both}
+  .privacy.err{border-color:#A8503F}
+  .agree{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.6;color:var(--ink);cursor:pointer}
+  .agree input{flex:0 0 auto;width:17px;height:17px;margin:2px 0 0;accent-color:var(--terra)}
+  .agree i{font-style:normal;color:var(--terra)}
+  .privacy dl{margin:8px 0 0;padding-top:10px;border-top:1px solid var(--hair);display:grid;gap:4px}
+  .privacy dl div{display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px}
+  .privacy dt{font-size:11.5px;letter-spacing:.03em;color:var(--taupe)}
+  .privacy dd{margin:0;font-size:11.5px;line-height:1.7;color:var(--ink-soft)}
+
+  /* ── 하단 버튼 ───────────────────────────────────────────── */
+  .err{margin:14px 0 0;font-size:12.5px;line-height:1.6;color:#A8503F}
+  .nav-row{display:flex;align-items:center;gap:10px;margin-top:clamp(20px,2.8vw,30px);padding-top:clamp(16px,2.2vw,22px);border-top:1px solid var(--hair)}
+  .back{flex:0 0 auto;height:52px;padding:0 16px;font-size:13px;letter-spacing:.04em;color:var(--taupe);white-space:nowrap;transition:color .2s}
+  .back:hover{color:var(--ink)}
+  .next{flex:1;height:52px;border-radius:3px;background:var(--ink);color:var(--paper);font-size:14px;letter-spacing:.06em;transition:background .25s,transform .2s}
+  .next:hover{background:var(--terra)}
+  .next:active{transform:translateY(1px)}
+  .next[aria-busy="true"]{opacity:.7;pointer-events:none}
+  .footnote{margin:14px 0 0;text-align:center;font-size:11.5px;letter-spacing:.02em;color:var(--stone)}
+  .footnote a{font-family:var(--num);font-weight:600;letter-spacing:.02em;color:var(--ink-soft);border-bottom:1px solid var(--hair-strong)}
+
+  /* ── 푸터 ───────────────────────────────────────────────── */
+  .ftr{margin-top:clamp(24px,4vw,56px);border-top:1px solid var(--hair);background:var(--paper-2);color:var(--stone);font-size:11.5px;letter-spacing:.03em}
+  .ftr .nav2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(16px,3vw,40px);padding-block:clamp(20px,3vw,30px)}
+  .plate{display:flex;align-items:center;gap:11px}
+  .plate .sym{width:12px;height:23px;stroke:var(--taupe);stroke-width:1.2;fill:none}
+  .plate .kr{display:block;font-family:var(--serif);font-weight:300;font-size:13px;line-height:1;letter-spacing:.4em;margin-right:-.4em;color:var(--ink-soft)}
+  .plate .en{display:block;font-family:var(--latin);font-weight:400;font-size:7.5px;line-height:1;letter-spacing:.42em;margin-right:-.42em;margin-top:5px;color:var(--taupe)}
+  .ftr .meta{line-height:1.65}
+  .ftr .meta b{font-weight:400;color:var(--taupe)}
+  .ftr .slogan{font-family:var(--serif);font-weight:400;font-size:11px;letter-spacing:.08em;color:var(--stone);text-align:right}
+  @media (max-width:820px){
+    .ftr .nav2{grid-template-columns:1fr;justify-items:start;gap:14px}
+    .ftr .slogan{text-align:left}
+  }
+
+  /* ── 모바일 ─────────────────────────────────────────────── */
+  @media (max-width:640px){
+    .f2{grid-template-columns:1fr}
+    .chero h1{font-size:clamp(27px,8vw,36px)}
+    .sq{font-size:clamp(19px,5.4vw,24px)}
+    .opt{min-height:50px;font-size:13.5px;padding:10px 8px}
+    .opt-wide{padding:14px 14px}
+    .opt-wide b{font-size:16px}
+    .opt-wide i{font-size:12px}
+    .btn-ghost{padding:0 13px;height:46px;font-size:12.5px}
+    .rbox dl div{grid-template-columns:70px minmax(0,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="sym-seoldam" viewBox="0 0 44 84">
+    <path d="M17.5 2 L2 11 L2 82"/>
+    <path d="M25.5 28 L42 37.5 L42 80.5 L25.5 80.5"/>
+  </symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="설담 SEOLDAM 홈으로">
+      <svg class="sym" aria-hidden="true" viewBox="0 0 44 84"><use href="#sym-seoldam"/></svg>
+      <span class="txt">
+        <span class="name">설 담</span>
+        <span class="en">SEOLDAM</span>
+      </span>
+    </a>
+    <a class="link" href="index.html#work">시공 사례</a>
+    <a class="link" href="index.html#review">공간의 변화</a>
+    <a class="link" href="https://instagram.com/seoldam_home" target="_blank" rel="noopener">인스타그램<em class="lk-ext" aria-hidden="true">↗</em></a>
+    <a class="nav-cta" href="consult.html" aria-current="page">상담 신청</a>
+  </div>
+</header>
+
+<main class="cpage">
+  <div class="wrap cwrap">
+    <header class="chero">
+      <p class="ck">Seoldam · Consultation</p>
+      <h1>인테리어 <em>상담 신청</em></h1>
+      <p class="clead">어떤 공간의 변화를 꿈꾸고 계신가요?<br>공간 유형부터 시공 범위, 착공일, 평수, 현장 주소까지 차례로 여쭤봅니다.<br>남겨주신 내용을 바탕으로 설담이 직접 실측하고 상담을 진행합니다.</p>
+    </header>
+
+    <!-- 선택한 내용 요약 칩 — 답한 단계만 나타나고, 누르면 그 단계로 돌아간다 -->
+    <nav class="sum" id="sum" aria-label="선택한 내용 요약" hidden></nav>
+
+    <form class="card" id="consult-form" action="https://formsubmit.co/seoldam.official@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="_subject" value="[설담 홈페이지] 상세 상담 신청">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://seoldamofficial.github.io/sent.html">
+      <input type="hidden" name="신청 경로" value="상세 상담 신청 (consult.html)">
+      <input type="hidden" name="상담 요약" id="sum-hidden" value="">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+      <div class="prog" role="progressbar" aria-label="상담 신청 진행률" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"><span id="prog-bar"></span></div>
+      <div class="pmeta">
+        <span class="stepk" id="step-k">01 / 07 · 공간 타입</span>
+        <span class="pstage" id="step-name">STEP 1 OF 7</span>
+      </div>
+
+      <!-- ── 1단계 : 공간 타입 ─────────────────────────────────── -->
+      <section class="step" data-step="1" aria-label="1단계 공간 타입">
+        <h2 class="sq">어떤 공간인가요?</h2>
+        <p class="sh">상담을 원하시는 공간의 유형을 선택해 주세요.</p>
+        <div class="opts cols-2" id="opts-1" role="radiogroup" aria-label="공간 타입">
+          <label class="opt"><input type="radio" name="공간 타입" value="상업공간"><span>상업공간</span></label>
+          <label class="opt"><input type="radio" name="공간 타입" value="아파트"><span>아파트</span></label>
+          <label class="opt"><input type="radio" name="공간 타입" value="빌라&amp;연립"><span>빌라&amp;연립</span></label>
+          <label class="opt"><input type="radio" name="공간 타입" value="오피스텔"><span>오피스텔</span></label>
+          <label class="opt"><input type="radio" name="공간 타입" value="기타"><span>기타</span></label>
+        </div>
+        <div class="other" id="other-wrap" hidden>
+          <label for="space-other">어떤 공간인지 간단히 적어 주세요 <em>선택</em></label>
+          <input type="text" id="space-other" name="공간 기타" placeholder="예: 카페, 학원, 사무실" style="width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--white);border:1px solid var(--hair-strong);border-radius:3px;padding:12px 14px">
+        </div>
+      </section>
+
+      <!-- ── 2단계 : 시공 범위 ─────────────────────────────────── -->
+      <section class="step" data-step="2" hidden aria-label="2단계 시공 범위">
+        <h2 class="sq">어떤 시공을 원하시나요?</h2>
+        <p class="sh">원하시는 시공 범위를 선택해 주세요.</p>
+        <div class="opts cols-1" id="opts-2" role="radiogroup" aria-label="시공 범위">
+          <label class="opt opt-wide"><input type="radio" name="시공 범위" value="전체 시공"><span><b>전체 시공</b><i>창호·배관·설비 등 기초 틀 교체를 기준으로 진행하는 공사</i></span></label>
+          <label class="opt opt-wide"><input type="radio" name="시공 범위" value="부분 시공"><span><b>부분 시공</b><i>주방·싱크대·맞춤가구·일부 마감재 등 필요한 공정 중심으로 진행하는 공사</i></span></label>
+        </div>
+        <!-- [설현우님 확인 후 결정] 부분 시공을 '8개 공정 이상' 같은 기준 문구로 제한하고 싶으시면
+             위 '부분 시공' 설명(i 태그)만 교체하면 된다. 지금은 설담의 주방·부분 시공 강점에 맞춘 문구. -->
+        <p class="hint">설담은 주방·싱크대 교체와 부분 시공도 많이 진행합니다. 필요한 공정만 골라 진행하실 수 있습니다.</p>
+      </section>
+
+      <!-- ── 3단계 : 착공일 ────────────────────────────────────── -->
+      <section class="step" data-step="3" hidden aria-label="3단계 착공일">
+        <h2 class="sq">언제 착공을 원하시나요?</h2>
+        <p class="sh">달력에서 원하시는 착공일을 선택해 주세요.</p>
+        <div class="fld datef" id="fld-date">
+          <label for="start-date">착공일</label>
+          <input id="start-date" name="착공일" type="date">
+        </div>
+        <label class="chk" for="start-approx">
+          <input id="start-approx" name="예상 착공일" type="checkbox" value="예상 착공일이에요">
+          <span><b>예상 착공일이에요</b><i>아직 확정되지 않았어도 대략적인 날짜로 상담할 수 있어요.</i></span>
+        </label>
+        <p class="hint">실측과 자재 발주 준비를 위해 착공일까지 2~3주 이상 여유가 있으면 더 좋습니다. 일정이 촉박하셔도 전화로 먼저 상담해 보세요. <a href="tel:01049008923">010-4900-8923</a></p>
+      </section>
+
+      <!-- ── 4단계 : 공간 상황 ─────────────────────────────────── -->
+      <section class="step" data-step="4" hidden aria-label="4단계 공간 상황">
+        <h2 class="sq">지금 공간 상황은 어떤가요?</h2>
+        <p class="sh">시공하실 시점의 공간 상태를 알려 주세요.</p>
+        <div class="opts cols-2" id="opts-4" role="radiogroup" aria-label="공간 상황">
+          <label class="opt"><input type="radio" name="공간 상황" value="현재 공실"><span>현재 공실</span></label>
+          <label class="opt"><input type="radio" name="공간 상황" value="시공 시 공실 예정"><span>시공 시 공실 예정</span></label>
+          <label class="opt"><input type="radio" name="공간 상황" value="사용/거주중(보관이사 등)"><span>사용/거주중(보관이사 등)</span></label>
+          <label class="opt"><input type="radio" name="공간 상황" value="신축입주"><span>신축입주</span></label>
+        </div>
+      </section>
+
+      <!-- ── 5단계 : 평수 ──────────────────────────────────────── -->
+      <section class="step" data-step="5" hidden aria-label="5단계 평수">
+        <h2 class="sq">대략적인 평수는 어느 정도인가요?</h2>
+        <p class="sh">시공하실 공간의 평수를 기준으로 골라 주세요.</p>
+        <div class="opts cols-2" id="opts-5" role="radiogroup" aria-label="평수">
+          <label class="opt"><input type="radio" name="평수" value="10~19평"><span>10~19평</span></label>
+          <label class="opt"><input type="radio" name="평수" value="20~29평"><span>20~29평</span></label>
+          <label class="opt"><input type="radio" name="평수" value="30~39평"><span>30~39평</span></label>
+          <label class="opt"><input type="radio" name="평수" value="40~50평"><span>40~50평</span></label>
+          <label class="opt"><input type="radio" name="평수" value="51평 이상"><span>51평 이상</span></label>
+        </div>
+      </section>
+
+      <!-- ── 6단계 : 현장 주소 ─────────────────────────────────── -->
+      <section class="step" data-step="6" hidden aria-label="6단계 현장 주소">
+        <h2 class="sq">시공할 현장의 주소를 알려주세요.</h2>
+        <p class="sh">아직 정확한 주소를 모르셔도 괜찮습니다. 동·읍·면 이름만 적어 주셔도 상담이 됩니다.</p>
+        <div class="addr">
+          <div class="fld">
+            <label for="postcode">우편번호</label>
+            <div class="row2">
+              <input id="postcode" name="우편번호" type="text" readonly placeholder="주소 검색">
+              <button type="button" id="addr-search" class="btn-ghost">주소 검색</button>
+            </div>
+          </div>
+          <div class="fld" id="fld-addr1">
+            <label for="addr1">도로명 주소</label>
+            <input id="addr1" name="현장 주소" type="text" readonly placeholder="주소 검색 결과가 여기에 들어갑니다">
+          </div>
+          <div class="fld">
+            <label for="addr2">상세 주소 <em>선택</em></label>
+            <input id="addr2" name="상세 주소" type="text" placeholder="예: 101동 1203호">
+          </div>
+          <p class="hint"><button type="button" class="linkbtn" id="addr-manual">주소 검색이 어려우면 직접 입력할게요</button></p>
+        </div>
+      </section>
+
+      <!-- ── 7단계 : 연락처 및 접수 ─────────────────────────────── -->
+      <section class="step" data-step="7" hidden aria-label="7단계 연락처 및 접수">
+        <h2 class="sq">상담받으실 분의 정보를 알려주세요.</h2>
+        <p class="sh">접수 후 설담이 직접 확인하고 평일 09:00 ~ 20:00 안에 연락드립니다.</p>
+        <div class="f2">
+          <div class="fld" id="fld-name">
+            <label for="c-name">성함 <i>*</i></label>
+            <input id="c-name" name="성함" type="text" autocomplete="name" placeholder="홍길동">
+          </div>
+          <div class="fld" id="fld-tel">
+            <label for="c-tel">연락처 <i>*</i></label>
+            <input id="c-tel" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+          </div>
+        </div>
+        <div class="fld">
+          <label for="c-msg">요청사항 <em>선택</em></label>
+          <textarea id="c-msg" name="요청사항" rows="3" placeholder="궁금하신 점이나 요청하실 내용을 자유롭게 적어 주세요."></textarea>
+        </div>
+
+        <div class="rbox">
+          <p class="rk">신청 내용 확인</p>
+          <dl id="sum-list"></dl>
+        </div>
+
+        <fieldset class="privacy" id="fld-agree">
+          <legend>
+            <label class="agree" for="c-agree"><input id="c-agree" name="개인정보 수집·이용 동의" type="checkbox" value="동의"> <span>개인정보 수집 및 이용에 동의합니다. <i>*</i></span></label>
+          </legend>
+          <dl>
+            <div><dt>수집 항목</dt><dd>성함, 연락처, 공간 유형, 시공 범위, 착공일, 평수, 현장 주소</dd></div>
+            <div><dt>이용 목적</dt><dd>상담, 견적 안내 및 답변</dd></div>
+            <div><dt>보유 기간</dt><dd>상담 종료 후 1년 뒤 파기</dd></div>
+          </dl>
+        </fieldset>
+
+        <p class="hint">보내주신 내용은 상담 목적으로만 사용합니다. 전송이 어려우면 <a href="tel:01049008923">010-4900-8923</a>으로 전화·문자 주셔도 됩니다.</p>
+      </section>
+
+      <p class="err" id="step-err" role="alert" hidden></p>
+
+      <div class="nav-row">
+        <button type="button" class="back" id="btn-back" hidden>← 뒤로</button>
+        <button type="button" class="next" id="btn-next">다음</button>
+      </div>
+      <p class="footnote">문의 전화 <a href="tel:01049008923">010-4900-8923</a> · 상담 가능 시간 평일 09:00 ~ 20:00</p>
+    </form>
+  </div>
+</main>
+
+<footer class="ftr">
+  <div class="wrap nav2">
+    <div class="plate">
+      <svg class="sym" aria-hidden="true" viewBox="0 0 44 84"><use href="#sym-seoldam"/></svg>
+      <span>
+        <span class="kr">설 담</span>
+        <span class="en">SEOLDAM</span>
+      </span>
+    </div>
+    <p class="meta">
+      <b>주방·싱크대·맞춤 가구·목공</b> · 천안·아산<br>
+      충남 아산시 탕정면 용머리길 10, 더콜럼버스2차 B104호
+    </p>
+    <p class="slogan">작은 변화로, 공간을 바꾸는 시작.</p>
+  </div>
+</footer>
+
+<!-- 다음(카카오) 우편번호 — API 키 없이 동작 -->
+<div class="pcm" id="pc-modal" hidden role="dialog" aria-modal="true" aria-label="주소 검색">
+  <div class="pcbox">
+    <div class="pcbar"><span>주소 검색</span><button type="button" id="pc-close" aria-label="주소 검색 닫기">✕</button></div>
+    <div id="pc-layer" class="pclayer"></div>
+  </div>
+</div>
+
+<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script>
+(function(){
+  'use strict';
+  function el(id){ return document.getElementById(id); }
+  var form = el('consult-form');
+  if (!form) return;
+
+  var LAST = 7;
+  var cur = 1;
+  var stepLabels = ['', '공간 타입', '시공 범위', '착공일', '공간 상황', '평수', '현장 주소', '연락처'];
+  var steps = form.querySelectorAll('.step');
+  var progBar = el('prog-bar'), stepK = el('step-k'), stepName = el('step-name');
+  var btnBack = el('btn-back'), btnNext = el('btn-next'), errBox = el('step-err');
+  var sumChips = el('sum'), sumList = el('sum-list'), sumHidden = el('sum-hidden');
+  var dateInput = el('start-date'), approx = el('start-approx');
+  var addr1 = el('addr1'), addr2 = el('addr2'), postcode = el('postcode');
+  var manual = false;
+  var submitted = false;
+
+  /* 오늘 날짜를 min 으로 — 과거 날짜 선택 방지 */
+  try {
+    var today = new Date();
+    var iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+    dateInput.setAttribute('min', iso);
+  } catch (e){}
+
+  function radioVal(name){
+    var n = form.querySelector('input[name="' + name + '"]:checked');
+    return n ? n.value : '';
+  }
+  function dateText(){
+    var d = dateInput.value;
+    if (!d) return approx.checked ? '미정 (예상 착공일이에요)' : '';
+    return d + (approx.checked ? ' (예상 착공일이에요)' : '');
+  }
+  function addressText(){
+    var p = postcode.value.trim(), a = addr1.value.trim(), b = addr2.value.trim();
+    if (!a) return '';
+    return (p ? '(' + p + ') ' : '') + a + (b ? ' ' + b : '');
+  }
+  function valueOf(step){
+    switch (step){
+      case 1: return radioVal('공간 타입');
+      case 2: return radioVal('시공 범위');
+      case 3: return dateText();
+      case 4: return radioVal('공간 상황');
+      case 5: return radioVal('평수');
+      case 6: return addressText();
+    }
+    return '';
+  }
+
+  function showErr(msg){
+    errBox.hidden = !msg;
+    errBox.textContent = msg || '';
+  }
+  function clearFieldErr(){
+    form.querySelectorAll('.fld.err, .opts.err').forEach(function(n){ n.classList.remove('err'); });
+    form.querySelectorAll('.f-err').forEach(function(n){ n.parentNode.removeChild(n); });
+  }
+  function fieldErr(node, msg){
+    if (!node) return;
+    node.classList.add('err');
+    var p = document.createElement('p');
+    p.className = 'f-err';
+    p.textContent = msg;
+    node.appendChild(p);
+  }
+
+  function validate(step){
+    clearFieldErr();
+    if (step === 1 && !radioVal('공간 타입')){ el('opts-1').classList.add('err'); return '공간 타입을 선택해 주세요.'; }
+    if (step === 2 && !radioVal('시공 범위')){ el('opts-2').classList.add('err'); return '시공 범위를 선택해 주세요.'; }
+    if (step === 3 && !dateInput.value && !approx.checked){ el('fld-date').classList.add('err'); return '착공일을 선택해 주세요. 아직 모르시면 \'예상 착공일이에요\'를 체크해 주세요.'; }
+    if (step === 4 && !radioVal('공간 상황')){ el('opts-4').classList.add('err'); return '공간 상황을 선택해 주세요.'; }
+    if (step === 5 && !radioVal('평수')){ el('opts-5').classList.add('err'); return '평수를 선택해 주세요.'; }
+    if (step === 6 && addr1.value.trim().length < 2){ el('fld-addr1').classList.add('err'); fieldErr(el('fld-addr1'), '현장 주소를 검색하거나 직접 입력해 주세요.'); return '현장 주소를 입력해 주세요.'; }
+    if (step === 7){
+      if (!el('c-name').value.trim()){ fieldErr(el('fld-name'), '성함을 적어 주세요.'); return '성함을 적어 주세요.'; }
+      if (!el('c-tel').value.trim()){ fieldErr(el('fld-tel'), '연락처를 적어 주세요.'); return '연락처를 적어 주세요.'; }
+      if (!el('c-agree').checked){ el('fld-agree').classList.add('err'); return '개인정보 수집·이용에 동의해 주세요.'; }
+    }
+    return '';
+  }
+
+  function renderSummary(){
+    // 상단 칩 (1~6단계에서 답한 것만)
+    var chips = [];
+    for (var s = 1; s <= 6; s++){
+      var v = valueOf(s);
+      if (!v) continue;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.setAttribute('data-goto', String(s));
+      var i = document.createElement('i'); i.textContent = stepLabels[s];
+      var bb = document.createElement('b'); bb.textContent = v;
+      b.appendChild(i); b.appendChild(bb);
+      b.addEventListener('click', function(e){
+        var to = parseInt(e.currentTarget.getAttribute('data-goto'), 10);
+        if (to && to !== cur) setStep(to);
+      });
+      chips.push(b);
+    }
+    sumChips.innerHTML = '';
+    chips.forEach(function(c){ sumChips.appendChild(c); });
+    sumChips.hidden = chips.length === 0;
+
+    // 7단계 확인 목록
+    if (sumList){
+      sumList.innerHTML = '';
+      for (var t = 1; t <= 6; t++){
+        var d = document.createElement('div');
+        var dt = document.createElement('dt'); dt.textContent = stepLabels[t];
+        var dd = document.createElement('dd'); dd.textContent = valueOf(t) || '—';
+        d.appendChild(dt); d.appendChild(dd);
+        sumList.appendChild(d);
+      }
+    }
+
+    // hidden 전송용 요약
+    var lines = [];
+    for (var u = 1; u <= 6; u++){ lines.push(stepLabels[u] + ': ' + (valueOf(u) || '-')); }
+    sumHidden.value = lines.join(' / ');
+  }
+
+  function setStep(n){
+    cur = Math.max(1, Math.min(LAST, n));
+    steps.forEach(function(sec){
+      sec.hidden = parseInt(sec.getAttribute('data-step'), 10) !== cur;
+    });
+    progBar.style.width = (cur / LAST * 100) + '%';
+    var prog = progBar.parentNode;
+    prog.setAttribute('aria-valuenow', String(cur));
+    stepK.textContent = '0' + cur + ' / 0' + LAST + ' · ' + stepLabels[cur];
+    stepName.textContent = 'STEP ' + cur + ' OF ' + LAST;
+    btnBack.hidden = (cur === 1);
+    btnNext.textContent = (cur === LAST) ? '상담 신청 보내기' : '다음';
+    showErr('');
+    renderSummary();
+    // 카드 상단이 화면 밖이면 부드럽게 올린다
+    try {
+      var top = form.getBoundingClientRect().top + window.pageYOffset - 84;
+      if (window.pageYOffset > top + 20) window.scrollTo({ top: top, behavior: 'smooth' });
+    } catch (e){}
+  }
+
+  function goNext(){
+    var msg = validate(cur);
+    if (msg){ showErr(msg); return; }
+    if (cur < LAST){ setStep(cur + 1); return; }
+    // 7단계 통과 → 실제 전송
+    if (submitted) return;
+    var msg7 = validate(7);
+    if (msg7){ showErr(msg7); return; }
+    submitted = true;
+    btnNext.setAttribute('aria-busy', 'true');
+    btnNext.textContent = '보내는 중…';
+    renderSummary();
+    // FormSubmit 로 전송 (_next: sent.html) — 로컬 시안에서는 이 버튼을 누르지 않는다.
+    HTMLFormElement.prototype.submit.call(form);
+  }
+
+  btnNext.addEventListener('click', goNext);
+  btnBack.addEventListener('click', function(){ if (cur > 1) setStep(cur - 1); });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    goNext();
+  });
+
+  // 1단계 '기타' 선택 시 입력칸
+  form.querySelectorAll('input[name="공간 타입"]').forEach(function(r){
+    r.addEventListener('change', function(){
+      var wrap = el('other-wrap');
+      if (!wrap) return;
+      wrap.hidden = radioVal('공간 타입') !== '기타';
+      if (!wrap.hidden) el('space-other').focus();
+      renderSummary();
+    });
+  });
+  // 라디오·날짜·체크 변경 시 요약 갱신 + 오류 지우기
+  form.addEventListener('change', function(e){
+    if (e.target && (e.target.type === 'radio' || e.target.type === 'checkbox' || e.target.type === 'date')){
+      showErr('');
+      clearFieldErr();
+      renderSummary();
+    }
+  });
+
+  // ── 주소 검색 (다음 우편번호) ──────────────────────────────
+  var pcModal = el('pc-modal'), pcLayer = el('pc-layer');
+  function closePc(){ pcModal.hidden = true; pcLayer.innerHTML = ''; }
+  el('pc-close').addEventListener('click', closePc);
+  pcModal.addEventListener('click', function(e){ if (e.target === pcModal) closePc(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !pcModal.hidden) closePc(); });
+
+  function switchManual(on){
+    manual = on;
+    postcode.readOnly = !on;
+    addr1.readOnly = !on;
+    el('addr-search').hidden = on;
+    addr1.placeholder = on ? '예: 충남 천안시 불당동 101동 1203호' : '주소 검색 결과가 여기에 들어갑니다';
+    el('addr-manual').textContent = on ? '주소 검색으로 돌아갈게요' : '주소 검색이 어려우면 직접 입력할게요';
+    if (on) addr1.focus();
+  }
+  el('addr-manual').addEventListener('click', function(){ switchManual(!manual); });
+
+  el('addr-search').addEventListener('click', function(){
+    if (window.daum && window.daum.Postcode){
+      pcModal.hidden = false;
+      pcLayer.innerHTML = '';
+      new window.daum.Postcode({
+        width: '100%', height: '100%',
+        oncomplete: function(data){
+          postcode.value = data.zonecode || '';
+          addr1.value = data.roadAddress || data.address || '';
+          closePc();
+          addr2.focus();
+          showErr('');
+          renderSummary();
+        }
+      }).embed(pcLayer);
+    } else {
+      // 스크립트를 못 불러왔을 때 — 직접 입력으로 넘긴다
+      switchManual(true);
+      showErr('주소 검색을 불러오지 못했어요. 아래에 주소를 직접 적어 주세요.');
+    }
+  });
+  [addr1, addr2].forEach(function(inp){
+    inp.addEventListener('input', function(){ clearFieldErr(); renderSummary(); });
+  });
+
+  // 처음 상태
+  setStep(1);
+})();
+</script>
+</body>
+</html>

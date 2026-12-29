@@ -1,0 +1,344 @@
+/* ══════════════════════════════════════════════════════════════════
+   R43 — 필로스디자인 참고 레이아웃 시안 (로컬 프로토타입 전용)
+   · 기존 설담 토큰(--paper, --ink, --terra, --serif …)과 서체는 그대로.
+   · 새로 붙는 섹션(공간의 변화 · 자주 묻는 질문 · 상담 문의 3종 ·
+     오시는 길 2단)과 시공 사례 다듬기만 이 파일에서 정의한다.
+   · 라이브 반영 시에는 이 파일을 index.html <style> 안으로 옮기면 된다.
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+  --r43-white:#FBF9F4;      /* 화이트 톤 — 시공 사례 · 오시는 길 */
+  --r43-sand:#EAE4D9;       /* 아주 연한 샌드/스톤 그레이 — 공간의 변화 */
+  --r43-naver:#03C75A;      /* 네이버 예약 'N' 마크에만 쓰는 포인트 색 */
+  --r43-card-line:rgba(59,53,48,.11);
+}
+
+/* ── 섹션 배경 톤 교차 ─────────────────────────────────────────────
+   디테일(#F6F2EA) → 철학(#F4EEE4) → 시공 사례(#FBF9F4 화이트)
+   → 공간의 변화(#EAE4D9 샌드) → 자주 묻는 질문(#F6F2EA 아이보리)
+   → 상담(#EFE8DC) → 오시는 길(#FBF9F4 화이트) */
+.pj{background:var(--r43-white)}
+.review{background:var(--r43-sand)}
+.faq{background:var(--paper)}
+.contact{background:var(--paper-2)}
+.dir{background:var(--r43-white)}
+
+/* ── 섹션 제목 왼쪽 얇은 세로 바 ──────────────────────────────── */
+.pj-title,.rv-title,.faq-title,.c-title,.dir-title{
+  display:flex;align-items:center;gap:clamp(14px,1.5vw,22px);
+}
+.pj-title::before,.rv-title::before,.faq-title::before,.c-title::before,.dir-title::before{
+  content:"";flex:0 0 auto;width:3px;height:.82em;border-radius:1px;background:var(--terra);
+}
+.pj-title em,.rv-title em,.faq-title em,.c-title em,.dir-title em{
+  font-style:normal;font-weight:700;color:var(--terra);
+}
+/* 상담 제목 h2 안의 마스크 리빌(.ln)은 flex 자식으로 */
+.c-title .ln{min-width:0}
+
+/* ══════════════════════════════════════════════════════════════
+   03 시공 사례 — 제목 정돈 · 메타 줄 · 3열×2줄 접힘 · 전체 보기
+   ══════════════════════════════════════════════════════════════ */
+.pj-desc{max-width:34ch;text-wrap:balance}
+.pjg-meta{letter-spacing:.06em;color:var(--taupe)}
+.pj-foot{
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  margin-top:clamp(32px,4.6vw,58px);padding-top:clamp(22px,3vw,34px);
+  border-top:1px solid var(--line);
+}
+.pj-more{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-width:min(100%,280px);height:52px;padding:0 34px;
+  background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:3px;
+  font-size:13px;letter-spacing:.08em;
+  transition:background .3s var(--ease),border-color .3s var(--ease),transform .25s;
+}
+.pj-more span{font-family:var(--latin);font-size:11px;letter-spacing:.16em;opacity:.72}
+.pj-more i{font-style:normal;font-family:var(--latin);font-size:13px;line-height:1;transition:transform .4s var(--ease)}
+.pj-more:hover{background:var(--terra);border-color:var(--terra)}
+.pj-more:active{transform:translateY(1px)}
+.pj-more[hidden]{display:none!important}
+.pj-foot .more-link{font-size:12.5px;border-bottom-color:transparent;padding-bottom:2px}
+.pj-foot .more-link:hover{border-bottom-color:var(--hair-strong)}
+
+/* ══════════════════════════════════════════════════════════════
+   04 공간의 변화 — 시공 전·후 분리 카드 (후기 문구는 자리 표시)
+   ══════════════════════════════════════════════════════════════ */
+.review{padding:clamp(58px,8.4vw,124px) 0;border-top:1px solid rgba(59,53,48,.07)}
+.rv-head,.faq-head,.dir-head{
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:clamp(18px,3vw,52px);align-items:end;margin-top:clamp(14px,2vw,22px);
+}
+.rv-head{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
+.rv-title,.faq-title,.dir-title{
+  margin:0;font-family:var(--serif);font-weight:400;
+  font-size:clamp(30px,4.6vw,62px);line-height:1.18;letter-spacing:.01em;color:var(--ink);
+}
+.rv-title{font-size:clamp(28px,3.7vw,52px)}
+.rv-title em{white-space:nowrap}
+.rv-lead,.faq-lead,.dir-lead{
+  font-size:13px;line-height:1.95;color:var(--ink-soft);max-width:40ch;justify-self:end;
+}
+.rv-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(18px,2.2vw,32px);margin-top:clamp(28px,3.6vw,48px);
+}
+.rv-card{
+  display:flex;flex-direction:column;min-width:0;
+  background:var(--paper);border:1px solid var(--r43-card-line);border-radius:4px;overflow:hidden;
+  box-shadow:0 24px 50px -42px rgba(59,53,48,.55);
+}
+/* 시공 전 · 시공 후 — 좌우 두 칸을 2px 선으로 또렷하게 나눈다 */
+.ba{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--paper)}
+.ba-fig{position:relative;margin:0;overflow:hidden;aspect-ratio:1/1;background:var(--paper-3)}
+.ba-fig img{display:block;width:100%;height:100%;object-fit:cover}
+.ba-before img{filter:saturate(.62) brightness(.9) contrast(.97)}
+.ba-tag{
+  position:absolute;left:9px;top:9px;z-index:2;display:inline-flex;align-items:baseline;gap:5px;
+  padding:5px 9px 4px;font-family:var(--sans);font-weight:500;font-size:10.5px;letter-spacing:.05em;line-height:1.15;
+  color:#fff;background:rgba(20,16,13,.68);border-radius:2px;
+}
+.ba-tag em{font-style:normal;font-family:var(--latin);font-size:8.5px;letter-spacing:.18em;opacity:.82}
+.ba-after .ba-tag{background:var(--terra)}
+.ba-arrow{
+  position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%);
+  width:34px;height:34px;border-radius:999px;display:grid;place-items:center;
+  background:var(--paper);border:1px solid rgba(59,53,48,.16);
+  font-family:var(--latin);font-size:14px;line-height:1;color:var(--ink);padding-top:1px;
+  box-shadow:0 8px 18px -10px rgba(30,24,18,.5);
+}
+.rv-body{
+  display:flex;flex-direction:column;gap:8px;flex:1;
+  padding:clamp(15px,1.6vw,22px) clamp(15px,1.6vw,22px) clamp(16px,1.8vw,22px);
+}
+.rv-meta{font-family:var(--sans);font-weight:500;font-size:10.5px;letter-spacing:.14em;color:var(--terra)}
+.rv-name{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(18px,1.7vw,24px);letter-spacing:.03em;line-height:1.3;color:var(--ink)}
+.rv-sum{font-size:12.6px;line-height:1.9;color:var(--ink-soft)}
+.rv-quote{
+  margin:4px 0 0;padding:10px 12px;border:1px dashed var(--hair-strong);border-radius:2px;
+  background:rgba(234,228,217,.35);
+  display:flex;gap:8px;align-items:flex-start;
+  font-family:var(--serif);font-size:12px;letter-spacing:.02em;line-height:1.6;color:var(--taupe);
+}
+.rv-quote b{font-family:var(--latin);font-weight:400;font-size:19px;line-height:.9;color:var(--hair-strong)}
+.rv-link{
+  margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+  padding-top:6px;padding-bottom:3px;border-bottom:1px solid var(--hair-strong);
+  font-family:var(--serif);font-size:12.5px;letter-spacing:.04em;color:var(--ink);
+  transition:color .25s,border-color .25s;
+}
+.rv-link span{font-family:var(--latin);font-size:12px;color:var(--stone);transition:transform .4s var(--ease)}
+.rv-link:hover{color:var(--terra);border-color:var(--terra)}
+.rv-link:hover span{transform:translateX(4px)}
+.rv-note{margin-top:clamp(16px,2vw,24px);font-size:11px;letter-spacing:.03em;color:var(--stone);line-height:1.7}
+
+/* ══════════════════════════════════════════════════════════════
+   05 자주 묻는 질문 — 3열 카드 틀 (질문·답변은 초안)
+   ══════════════════════════════════════════════════════════════ */
+.faq{padding:clamp(58px,8.4vw,124px) 0;border-top:1px solid rgba(59,53,48,.07)}
+.faq-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(14px,1.8vw,24px);margin-top:clamp(28px,3.6vw,48px);
+}
+.faq-card{
+  display:flex;flex-direction:column;gap:12px;min-height:clamp(190px,18vw,230px);
+  background:var(--r43-white);border:1px solid var(--r43-card-line);border-radius:4px;
+  padding:clamp(20px,2.2vw,30px);
+  box-shadow:0 24px 50px -44px rgba(59,53,48,.5);
+}
+.faq-k{display:flex;align-items:center;gap:10px;font-family:var(--latin);font-size:10px;letter-spacing:.24em;color:var(--stone)}
+.faq-k b{
+  display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid var(--terra);border-radius:999px;
+  font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:0;color:var(--terra);padding-top:1px;
+}
+.faq-q{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(17px,1.45vw,21px);line-height:1.5;letter-spacing:.02em;color:var(--ink)}
+.faq-a{
+  margin-top:auto;padding-top:12px;border-top:1px solid var(--hair);
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+  font-size:12px;line-height:1.7;color:var(--stone);
+}
+.faq-a i{
+  font-style:normal;font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;
+  padding:3px 7px 2px;border:1px solid var(--hair-strong);border-radius:2px;color:var(--taupe);
+}
+.faq-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;
+  margin-top:clamp(18px,2.4vw,28px);padding-top:clamp(14px,2vw,20px);border-top:1px solid var(--hair);
+}
+.faq-note{font-size:11px;letter-spacing:.03em;color:var(--stone);line-height:1.7}
+.faq-note b{font-weight:500;color:var(--terra)}
+.faq-more{display:inline-flex;align-items:center;gap:9px;font-family:var(--serif);font-size:12.5px;letter-spacing:.04em;color:var(--ink);border-bottom:1px solid var(--hair-strong);padding-bottom:3px;transition:color .25s,border-color .25s}
+.faq-more span{font-family:var(--latin);font-size:12px;color:var(--stone);transition:transform .4s var(--ease)}
+.faq-more:hover{color:var(--terra);border-color:var(--terra)}
+.faq-more:hover span{transform:translateX(4px)}
+
+/* ══════════════════════════════════════════════════════════════
+   06 상담 문의 — 3종 2단 카드 (네이버 예약 · 상세 상담 · 간편 문의)
+   ══════════════════════════════════════════════════════════════ */
+.contact{padding:clamp(56px,8vw,116px) 0 clamp(48px,7vw,96px);border-top:1px solid var(--hair);background:var(--paper-2)}
+.c-lead{margin-top:14px;font-size:13px;line-height:1.9;color:var(--ink-soft);max-width:60ch}
+.c3-grid{
+  display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  gap:clamp(14px,1.8vw,24px);margin-top:clamp(24px,3.2vw,40px);align-items:stretch;
+}
+.c3-left{display:grid;gap:clamp(14px,1.8vw,22px);align-content:start}
+.c3-card{
+  background:var(--paper);border:1px solid var(--r43-card-line);border-radius:4px;
+  padding:clamp(20px,2.2vw,32px);
+  box-shadow:0 22px 48px -40px rgba(59,53,48,.55);
+}
+.c3-k{font-family:var(--latin);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--terra)}
+.c3-card h3{margin:8px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.8vw,25px);letter-spacing:.03em;line-height:1.3;color:var(--ink)}
+.c3-d{margin-top:8px;font-size:12.8px;line-height:1.85;color:var(--ink-soft)}
+.c3-btn{
+  margin-top:16px;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:50px;
+  padding:0 18px;border:1px solid transparent;border-radius:3px;
+  font-size:13px;letter-spacing:.06em;text-align:center;
+  transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .25s;
+}
+.c3-btn:active{transform:translateY(1px)}
+.c3-btn-naver{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.c3-btn-naver:hover{background:var(--taupe);border-color:var(--taupe)}
+.c3-btn-naver .n{
+  display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;
+  background:var(--r43-naver);color:#fff;font-family:var(--sans);font-weight:800;font-size:12px;letter-spacing:0;line-height:1;
+}
+.c3-btn-detail{background:var(--terra);color:#fff;border-color:var(--terra)}
+.c3-btn-detail:hover{background:var(--terra-d);border-color:var(--terra-d)}
+.c3-btn-detail span{font-family:var(--latin);font-size:12px;opacity:.82}
+.c3-note{margin-top:9px;font-size:11.5px;letter-spacing:.02em;color:var(--stone);text-align:center;line-height:1.6}
+.c3-note a{font-family:var(--num);font-weight:600;letter-spacing:.02em;color:var(--ink);border-bottom:1px solid var(--hair-strong);padding-bottom:1px}
+.c3-note.flash{animation:r43note .9s ease}
+@keyframes r43note{0%{color:var(--terra)}100%{color:var(--stone)}}
+
+/* 간편 문의 — 기존 3칸(성함·연락처·현장 주소) + 개인정보 동의 그대로 */
+.qform{margin-top:16px;display:grid;gap:14px}
+.qform iframe{display:none}
+.q-fld{min-width:0}
+.q-fld label{display:block;margin:0 0 6px;font-size:11.5px;letter-spacing:.05em;color:var(--taupe)}
+.q-fld label i{font-style:normal;color:var(--terra);margin-left:2px}
+.q-fld label em{font-style:normal;font-size:10.5px;color:var(--stone);margin-left:6px;letter-spacing:.02em}
+.q-fld input[type=text],.q-fld input[type=tel]{
+  width:100%;font:inherit;font-size:14px;color:var(--ink);
+  background:var(--r43-white);border:1px solid var(--hair);border-radius:3px;padding:11px 13px;
+  transition:border-color .25s,background .25s;
+}
+.q-fld input:focus{outline:none;border-color:var(--ink);background:#fff}
+.q-fld input::placeholder{color:var(--stone);opacity:.75}
+.q-fld.err input{border-color:#A8503F}
+.q-err{margin-top:5px;font-size:11.5px;color:#A8503F;line-height:1.5}
+.q-privacy{margin:0;padding:13px 14px 11px;border:1px solid var(--hair);border-radius:3px;background:var(--r43-white)}
+.q-privacy legend{float:left;width:100%;padding:0;margin:0 0 8px;font-size:11.5px;letter-spacing:.05em;color:var(--taupe)}
+.q-privacy legend + *{clear:both}
+.q-privacy::after{content:"";display:block;clear:both}
+.q-agree{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;line-height:1.6;color:var(--ink);cursor:pointer}
+.q-agree input{flex:0 0 auto;width:16px;height:16px;margin:2px 0 0;accent-color:var(--terra)}
+.q-agree i{font-style:normal;color:var(--terra)}
+.q-terms{margin:9px 0 0;padding-top:9px;border-top:1px solid var(--hair);display:grid;gap:3px}
+.q-terms div{display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px}
+.q-terms dt{font-size:11px;letter-spacing:.03em;color:var(--taupe)}
+.q-terms dd{margin:0;font-size:11.5px;line-height:1.7;color:var(--ink-soft)}
+.q-privacy.err{border-color:#A8503F}
+.q-hours{margin:0;font-size:12px;letter-spacing:.03em;color:var(--ink-soft)}
+.q-hours b{font-family:var(--serif);font-weight:400;font-size:13.5px;letter-spacing:.04em;color:var(--ink);margin-left:6px}
+.c3-btn-submit{margin-top:2px;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.c3-btn-submit:hover{background:var(--terra);border-color:var(--terra)}
+.c3-btn-submit[aria-busy="true"]{opacity:.7;pointer-events:none}
+.c3-btn-submit[disabled]{cursor:default}
+.q-status{margin:0;font-size:12.5px;line-height:1.7;color:var(--taupe)}
+.q-status[data-state=error]{color:#A8503F}
+.q-done{border:1px solid var(--hair-strong);border-radius:3px;background:var(--paper-2);padding:16px 18px}
+.q-done b{display:block;margin-bottom:6px;font-family:var(--serif);font-weight:400;font-size:16px;letter-spacing:.02em;color:var(--ink)}
+.q-done p{font-size:12.5px;line-height:1.85;color:var(--ink-soft)}
+.q-done p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.q-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.q-act a{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:1px solid var(--hair-strong);border-radius:3px;font-size:12px;letter-spacing:.05em;color:var(--ink)}
+.q-act a.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.q-note{margin:0;font-size:10.8px;line-height:1.75;color:var(--stone)}
+
+/* ══════════════════════════════════════════════════════════════
+   07 오시는 길 — 회사정보(왼쪽) + 지도(오른쪽) 2단
+   ══════════════════════════════════════════════════════════════ */
+.dir{padding:clamp(56px,8vw,116px) 0 0;border-top:1px solid var(--hair);background:var(--r43-white)}
+.dir-grid{
+  display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:clamp(14px,2vw,28px);margin-top:clamp(24px,3.2vw,40px);align-items:stretch;
+}
+.dir-info{
+  display:flex;flex-direction:column;
+  background:var(--paper-2);border:1px solid rgba(59,53,48,.08);border-radius:4px;
+  padding:clamp(20px,2.4vw,34px);
+}
+.dir-info h3{margin:0 0 18px;font-family:var(--serif);font-weight:400;font-size:clamp(18px,1.7vw,23px);letter-spacing:.05em;color:var(--ink)}
+.dir-list{list-style:none;margin:0;padding:0;display:grid;gap:15px}
+.dir-list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:11px;align-items:start}
+.dir-ic{width:18px;height:18px;margin-top:4px;fill:none;stroke:var(--taupe);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.dir-list .k{display:block;margin-bottom:2px;font-family:var(--sans);font-weight:500;font-size:10.5px;letter-spacing:.16em;color:var(--stone)}
+.dir-list .v{display:block;font-size:13.5px;line-height:1.65;letter-spacing:.01em;color:var(--ink)}
+.dir-list .v.dir-mail{display:inline}
+a.dir-tel{font-family:var(--num);font-weight:600;font-size:18px;letter-spacing:.02em;color:var(--ink);transition:color .25s}
+a.dir-tel:hover{color:var(--terra)}
+a.dir-mail{font-size:13.5px;color:var(--ink);border-bottom:1px solid var(--hair-strong);padding-bottom:1px;transition:color .25s,border-color .25s}
+a.dir-mail:hover{color:var(--terra);border-color:var(--terra)}
+.dir-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:22px}
+.dir-btn{
+  display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 15px;
+  border:1px solid var(--hair-strong);border-radius:3px;background:var(--r43-white);
+  font-size:12px;letter-spacing:.04em;color:var(--ink);
+  transition:background .25s,color .25s,border-color .25s;
+}
+.dir-btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.dir-btn em{font-style:normal;font-family:var(--latin);font-size:11px;opacity:.7}
+.dir-sns{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:18px;padding-top:14px;border-top:1px solid var(--hair)}
+.dir-sns .k{font-size:10px;letter-spacing:.2em;color:var(--stone)}
+.dir-sns a{font-size:12px;letter-spacing:.02em;color:var(--taupe);border-bottom:1px solid var(--hair-strong);padding-bottom:1px;transition:color .25s,border-color .25s}
+.dir-sns a:hover{color:var(--ink);border-color:var(--ink)}
+
+.dir-map{position:relative;display:flex;min-height:360px}
+.dir-map-frame{
+  position:relative;flex:1;min-height:clamp(320px,40vw,500px);
+  border:1px solid var(--r43-card-line);border-radius:4px;overflow:hidden;background:var(--paper-3);
+}
+.dir-map-frame iframe{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0;filter:saturate(.82) contrast(.98)}
+.dir-map-fallback{
+  position:absolute;inset:0;z-index:0;display:grid;place-items:center;text-align:center;
+  padding:24px;font-family:var(--serif);font-size:13px;line-height:1.8;letter-spacing:.03em;color:var(--taupe);
+  background:repeating-linear-gradient(45deg, rgba(59,53,48,.035) 0 10px, transparent 10px 20px), var(--paper-2);
+}
+.dir-map-go{
+  position:absolute;right:14px;bottom:14px;z-index:3;display:inline-flex;align-items:center;gap:8px;
+  height:42px;padding:0 17px;border-radius:3px;background:var(--ink);color:var(--paper);
+  font-size:12px;letter-spacing:.04em;box-shadow:0 12px 26px -14px rgba(0,0,0,.65);
+  transition:background .25s;
+}
+.dir-map-go:hover{background:var(--terra)}
+.dir-map-go span{font-family:var(--latin);font-size:12px;opacity:.8}
+.dir-foot{margin-top:clamp(28px,4vw,58px)}
+
+/* ── 새 섹션 반응형 ──────────────────────────────────────────── */
+@media (max-width:980px){
+  .rv-head,.faq-head,.dir-head{grid-template-columns:1fr;gap:12px}
+  .rv-lead,.faq-lead,.dir-lead{justify-self:start}
+  .rv-grid{grid-template-columns:1fr;gap:22px;max-width:620px}
+  .faq-grid{grid-template-columns:1fr;max-width:620px}
+  .faq-card{min-height:0}
+  .c3-grid{grid-template-columns:1fr}
+  .dir-grid{grid-template-columns:1fr}
+  .dir-map{min-height:300px}
+  .dir-map-frame{min-height:300px}
+}
+@media (max-width:520px){
+  .review,.faq{padding:clamp(46px,11vw,64px) 0}
+  .ba-tag{left:7px;top:7px;font-size:9.5px;padding:4px 7px 3px}
+  .ba-tag em{font-size:7.5px}
+  .ba-arrow{width:28px;height:28px;font-size:12px}
+  .c3-card{padding:18px 16px}
+  .dir-info{padding:20px 16px}
+}
+
+/* 1:1 문의(상세 설문지) 모달로 이어지는 보조 링크 — 12-28 기존 기능 유지용 */
+.c3-alt{margin-top:clamp(14px,1.6vw,20px);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:12px;letter-spacing:.02em;color:var(--stone)}
+.c3-alt-btn{display:inline-flex;align-items:center;gap:6px;padding:0 0 3px;font:inherit;font-size:12.5px;letter-spacing:.04em;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--hair-strong);cursor:pointer;transition:color .25s var(--ease),border-color .25s var(--ease)}
+.c3-alt-btn span{font-family:var(--latin);font-size:12px;color:var(--stone);transition:transform .35s var(--ease)}
+.c3-alt-btn:hover{color:var(--terra);border-color:var(--terra)}
+.c3-alt-btn:hover span{transform:translateX(4px)}
+.c3-alt-btn:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
