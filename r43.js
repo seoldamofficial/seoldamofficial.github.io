@@ -16,7 +16,7 @@
     var grid = el('pj-grid'), bar = el('pj-filter'), more = el('pj-more');
     if (!grid) return;
     var cards = all('.pjg-card', grid);
-    var LIMIT = 6;
+    var LIMIT = 5;   /* r44: 피처드 1장(2×2) + 작은 컷 4장 = 5장 */
     var collapsed = true;
 
     function currentKey(){

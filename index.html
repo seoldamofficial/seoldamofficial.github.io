@@ -1652,6 +1652,7 @@
   </style>
 </noscript>
 <link rel="stylesheet" href="r43.css">
+<link rel="stylesheet" href="r44.css">
 </head>
 <body>
 
@@ -1897,17 +1898,15 @@
   <!-- ── 04 Projects (프로젝트별로 보기) ────────────────────── -->
   <section class="pj" id="work" data-sec="시공 사례">
     <div class="wrap">
+      <p class="sec-label2"><span class="n">03</span><span class="bar"></span>시공 사례</p>
       <div class="pj-head">
-        <div>
-          <p class="sec-label2"><span class="n">03</span><span class="bar"></span>시공 사례</p>
-          <h2 class="pj-title">시공 <em>사례</em></h2>
-        </div>
+        <h2 class="pj-title">시공 <em>사례</em></h2>
         <p class="pj-desc">설담이 완성한 공간을 만나보세요. 사진을 누르면 현장별 시공 사례가 이어집니다.</p>
       </div>
 
       <div class="pj-bar" id="pj-filter" role="group" aria-label="프로젝트 분류"></div>
 
-      <div class="pjg-grid" id="pj-grid" role="list" aria-label="시공 사례 현장 카드">
+      <div class="pjg-grid" id="pj-grid" data-view="mosaic" role="list" aria-label="시공 사례 현장 카드">
         <a class="pjg-card" href="portfolio.html#bukcheonan_xi" data-slide-more="bukcheonan_xi" data-kind="주거" data-id="bukcheonan_xi" aria-label="북천안자이포레스트 드레스룸 시스템행거 시공 사례 5컷 보기">
           <span class="pjg-ph"><img src="img/work/pjc-bukcheonan_xi.jpg" alt="화이트 시스템행거와 기존 서랍장을 나란히 맞춘 북천안자이포레스트 드레스룸" width="1200" height="1200" loading="lazy" decoding="async"></span>
           <span class="pjg-info">
@@ -2125,31 +2124,31 @@
     </div>
   </section>
 
-  <!-- ── 04 공간의 변화 (r43 시안) — 시공 전·후 분리 카드 ───────────
+  <!-- ── 04 공간의 변화 (r44) — 에디토리얼 무대 + 시공 전/후 전환 + 현장 탭 ──
        · 실제 Before·After 촬영이 확인된 현장 3곳의 실제 사진·실제 요약만 쓴다.
-       · 고객 후기 문구는 지어내지 않고 자리 표시만 둔다. 외부 인증 배지 없음. -->
+       · 고객 후기 문구는 지어내지 않고 자리 표시만 둔다. 외부 인증 배지 없음.
+       · 동작은 r44.js: .rv-sw(시공 전/후) · .rv-tab(현장) -->
   <section class="review" id="review" data-sec="공간의 변화">
     <div class="wrap">
       <p class="sec-label"><span class="num">04</span><span class="bar"></span>공간의 변화</p>
       <div class="rv-head">
         <h2 class="rv-title">시공 전, 그리고 <em>시공 후</em></h2>
-        <p class="rv-lead">같은 자리에서 달라진 공간을 사진으로 보여 드립니다. 왼쪽이 시공 전, 오른쪽이 시공 후입니다.</p>
+        <p class="rv-lead">같은 자리에서 달라진 공간을 사진으로 보여 드립니다. 아래 <b>시공 전 · 시공 후</b>를 눌러 같은 자리를 번갈아 보실 수 있습니다.</p>
       </div>
 
-      <div class="rv-grid">
-        <article class="rv-card">
-          <div class="ba">
-            <figure class="ba-fig ba-before">
-              <span class="ba-tag">시공 전 <em>BEFORE</em></span>
+      <div class="rv-deck" id="rv-deck" data-ba="after">
+        <article class="rv-case is-active" data-case="0">
+          <div class="rv-stage">
+            <figure class="rv-shot rv-before">
               <img src="img/work/dongwonvista-b03-kitchen-1.jpg" alt="동원비스타 시공 전 어두운 주방 전경" width="1200" height="1600" loading="lazy" decoding="async">
+              <figcaption class="rv-tag">시공 전 <em>BEFORE</em></figcaption>
             </figure>
-            <figure class="ba-fig ba-after">
-              <span class="ba-tag">시공 후 <em>AFTER</em></span>
+            <figure class="rv-shot rv-after">
               <img src="img/work/dongwonvista-a02-view-1.jpg" alt="아일랜드와 식탁, 주방이 한눈에 들어오는 동원비스타 시공 후 전경" width="1600" height="1200" loading="lazy" decoding="async">
+              <figcaption class="rv-tag">시공 후 <em>AFTER</em></figcaption>
             </figure>
-            <span class="ba-arrow" aria-hidden="true">→</span>
           </div>
-          <div class="rv-body">
+          <div class="rv-copy">
             <p class="rv-meta">주거 · 아파트</p>
             <h3 class="rv-name">동원비스타</h3>
             <p class="rv-sum">어두운 기존 주방을 밝은 화이트 수납과 아일랜드 중심의 주방·다이닝으로 바꾼 아파트 시공입니다.</p>
@@ -2157,20 +2156,18 @@
             <a class="rv-link" href="portfolio.html#dongwonvista">현장 사진 더 보기 <span aria-hidden="true">→</span></a>
           </div>
         </article>
-
-        <article class="rv-card">
-          <div class="ba">
-            <figure class="ba-fig ba-before">
-              <span class="ba-tag">시공 전 <em>BEFORE</em></span>
+        <article class="rv-case" data-case="1">
+          <div class="rv-stage">
+            <figure class="rv-shot rv-before">
               <img src="img/work/suwon-b01-kitchen-before.jpg" alt="수원 인계 푸르지오 시공 전 기존 주방" width="1600" height="1600" loading="lazy" decoding="async">
+              <figcaption class="rv-tag">시공 전 <em>BEFORE</em></figcaption>
             </figure>
-            <figure class="ba-fig ba-after">
-              <span class="ba-tag">시공 후 <em>AFTER</em></span>
+            <figure class="rv-shot rv-after">
               <img src="img/work/suwon-a02-front-1.jpg" alt="수원 인계 푸르지오 주방 정면 전경" width="1600" height="1600" loading="lazy" decoding="async">
+              <figcaption class="rv-tag">시공 후 <em>AFTER</em></figcaption>
             </figure>
-            <span class="ba-arrow" aria-hidden="true">→</span>
           </div>
-          <div class="rv-body">
+          <div class="rv-copy">
             <p class="rv-meta">수원 인계 · 주거 · 아파트</p>
             <h3 class="rv-name">수원 인계 푸르지오</h3>
             <p class="rv-sum">기존 주방을 철거하고 카운터형 아일랜드와 냉장고장, 세탁기 수납까지 한 벽으로 정리한 아파트 주방 시공입니다.</p>
@@ -2178,20 +2175,18 @@
             <a class="rv-link" href="portfolio.html#suwon">현장 사진 더 보기 <span aria-hidden="true">→</span></a>
           </div>
         </article>
-
-        <article class="rv-card">
-          <div class="ba">
-            <figure class="ba-fig ba-before">
-              <span class="ba-tag">시공 전 <em>BEFORE</em></span>
+        <article class="rv-case" data-case="2">
+          <div class="rv-stage">
+            <figure class="rv-shot rv-before">
               <img src="img/work/ygdongil-b02-kitchen-1.jpg" alt="용곡 동일하이빌 시공 전 주방 전경" width="1200" height="1600" loading="lazy" decoding="async">
+              <figcaption class="rv-tag">시공 전 <em>BEFORE</em></figcaption>
             </figure>
-            <figure class="ba-fig ba-after">
-              <span class="ba-tag">시공 후 <em>AFTER</em></span>
+            <figure class="rv-shot rv-after">
               <img src="img/work/ygdongil-a01-kitchen-1.jpg" alt="화이트 상부장과 ㄷ자 카운터로 마감한 용곡 동일하이빌 주방" width="1200" height="1600" loading="lazy" decoding="async">
+              <figcaption class="rv-tag">시공 후 <em>AFTER</em></figcaption>
             </figure>
-            <span class="ba-arrow" aria-hidden="true">→</span>
           </div>
-          <div class="rv-body">
+          <div class="rv-copy">
             <p class="rv-meta">용곡 · 주거 · 아파트</p>
             <h3 class="rv-name">용곡 동일하이빌</h3>
             <p class="rv-sum">기존 주방과 런드리룸을 화이트 수납으로 통일한 아파트 주방 시공입니다. 스툴을 놓은 ㄷ자 카운터로 조리와 식사를 한자리에서 할 수 있게 정리했습니다.</p>
@@ -2201,11 +2196,23 @@
         </article>
       </div>
 
+      <div class="rv-bar">
+        <div class="rv-switch" role="group" aria-label="시공 전후 보기 전환">
+          <button type="button" class="rv-sw" data-ba="before" aria-pressed="false"><em>BEFORE</em> 시공 전</button>
+          <button type="button" class="rv-sw is-on" data-ba="after" aria-pressed="true"><em>AFTER</em> 시공 후</button>
+        </div>
+        <div class="rv-tabs" role="group" aria-label="현장 선택">
+          <button type="button" class="rv-tab is-on" data-case="0" aria-pressed="true"><span class="no">01</span><span class="nm">동원비스타</span></button>
+          <button type="button" class="rv-tab" data-case="1" aria-pressed="false"><span class="no">02</span><span class="nm">수원 인계 푸르지오</span></button>
+          <button type="button" class="rv-tab" data-case="2" aria-pressed="false"><span class="no">03</span><span class="nm">용곡 동일하이빌</span></button>
+        </div>
+      </div>
+
       <p class="rv-note">※ 시공 전·후 사진은 각 현장의 실제 기록입니다. 후기 문구는 실제 고객 동의를 받은 뒤에만 반영합니다.</p>
     </div>
   </section>
 
-  <!-- ── 05 자주 묻는 질문 (r43 시안 틀) ──────────────────────────
+  <!-- ── 05 자주 묻는 질문 (r44: 아코디언 라인 리스트) ──────────────
        [초안 — 상의 후 확정] 질문·답변 문구는 설현우님과 상의해 확정한다.
        지금은 질문 제목 예시 3개와 '답변 준비 중' 자리만 둔다. -->
   <section class="faq" id="faq" data-sec="자주 묻는 질문">
@@ -2216,22 +2223,37 @@
         <p class="faq-lead">상담 전에 많이 묻는 질문을 모았습니다. 질문과 답변 내용은 준비 중인 초안입니다.</p>
       </div>
 
-      <div class="faq-grid">
-        <article class="faq-card">
-          <p class="faq-k"><b>Q</b>01</p>
-          <h3 class="faq-q">견적·실측 상담은 어떻게 진행되나요?</h3>
-          <p class="faq-a"><i>답변 준비 중</i> 확정 후 이 자리에 답변을 넣습니다.</p>
-        </article>
-        <article class="faq-card">
-          <p class="faq-k"><b>Q</b>02</p>
-          <h3 class="faq-q">시공 후 A/S 기준이 궁금합니다.</h3>
-          <p class="faq-a"><i>답변 준비 중</i> 확정 후 이 자리에 답변을 넣습니다.</p>
-        </article>
-        <article class="faq-card">
-          <p class="faq-k"><b>Q</b>03</p>
-          <h3 class="faq-q">주방·부분 시공만도 가능한가요?</h3>
-          <p class="faq-a"><i>답변 준비 중</i> 확정 후 이 자리에 답변을 넣습니다.</p>
-        </article>
+      <div class="faq-list" id="faq-list">
+        <details class="faq-row" name="seoldam-faq" open>
+          <summary class="faq-sum">
+            <span class="faq-n" aria-hidden="true">01</span>
+            <span class="faq-q">견적·실측 상담은 어떻게 진행되나요?</span>
+            <span class="faq-i" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-panel">
+            <p class="faq-a"><i>답변 준비 중</i> 답변 문구를 준비하고 있습니다. 확정되면 이 자리에 답변을 넣습니다.</p>
+          </div>
+        </details>
+        <details class="faq-row" name="seoldam-faq">
+          <summary class="faq-sum">
+            <span class="faq-n" aria-hidden="true">02</span>
+            <span class="faq-q">시공 후 A/S 기준이 궁금합니다.</span>
+            <span class="faq-i" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-panel">
+            <p class="faq-a"><i>답변 준비 중</i> 답변 문구를 준비하고 있습니다. 확정되면 이 자리에 답변을 넣습니다.</p>
+          </div>
+        </details>
+        <details class="faq-row" name="seoldam-faq">
+          <summary class="faq-sum">
+            <span class="faq-n" aria-hidden="true">03</span>
+            <span class="faq-q">주방·부분 시공만도 가능한가요?</span>
+            <span class="faq-i" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-panel">
+            <p class="faq-a"><i>답변 준비 중</i> 답변 문구를 준비하고 있습니다. 확정되면 이 자리에 답변을 넣습니다.</p>
+          </div>
+        </details>
       </div>
 
       <div class="faq-foot">
@@ -2341,7 +2363,7 @@
     </div>
   </section>
 
-  <!-- ── 07 오시는 길 (r43: 회사정보 + 지도 2단) ───────────────────── -->
+  <!-- ── 07 오시는 길 (r44: 설담 정중앙 지도 · 지도 중심 2단) ───────── -->
   <section class="dir" id="directions" data-sec="오시는 길">
     <div class="wrap">
       <p class="sec-label"><span class="num">07</span><span class="bar"></span>오시는 길</p>
@@ -2375,6 +2397,7 @@
           <div class="dir-act">
             <a class="dir-btn" href="https://www.instagram.com/reel/Db1x3kUBO5B/" target="_blank" rel="noopener">찾아오시는 길 영상 보기 <em aria-hidden="true">↗</em></a>
             <a class="dir-btn" href="https://map.naver.com/p/search/%EC%B6%A9%EB%82%A8%20%EC%95%84%EC%82%B0%EC%8B%9C%20%ED%83%95%EC%A0%95%EB%A9%B4%20%EC%9A%A9%EB%A8%B8%EB%A6%AC%EA%B8%B8%2010" target="_blank" rel="noopener">네이버 지도로 길찾기 <em aria-hidden="true">↗</em></a>
+            <a class="dir-btn" href="https://maps.google.com/?cid=16989194954910925058" target="_blank" rel="noopener">구글 지도로 길찾기 <em aria-hidden="true">↗</em></a>
           </div>
 
           <div class="dir-sns">
@@ -2385,15 +2408,23 @@
         </div>
 
         <div class="dir-map">
-          <!-- 지도: API 키 없이 바로 뜨는 구글 지도 임베드.
-               [나중에 교체] 네이버 클라우드 플랫폼에서 Maps API 키를 발급받으면 이 iframe 을
-               <div id="naver-map" style="position:absolute;inset:0"></div> 로 바꾸고
-               네이버 지도 JS(naver.maps.Map)로 주소 좌표를 찍으면 된다. 프레임과 버튼은 그대로 둔다. -->
+          <!-- 지도 (r44): 주소 검색(q=주소&z=16) 임베드는 주변 상가 핀이 먼저 몰려 보여
+               '설담'이 가운데 오지 않았다. 설담 정식 Google Maps 정보
+               (place_id ChIJZ93N9bjZejURAgFTg8y-xes, cid 16989194954910925058,
+                좌표 36.796308, 127.047190)로 q=설담 + ll=좌표 + z=18 을 못박아
+               설담 핀이 화면 정가운데에 오고 주변 라벨이 가장 적은 배율을 쓴다.
+               [나중에 교체] 네이버 지도 JS API 키가 생기면 이 iframe 을 <div id="naver-map"> 로 바꾼다. -->
           <div class="dir-map-frame">
             <div class="dir-map-fallback" aria-hidden="true"><span>충남 아산시 탕정면 용머리길 10<br>더콜럼버스2차 B104호</span></div>
-            <iframe title="설담 오시는 길 지도 — 충남 아산시 탕정면 용머리길 10" src="https://maps.google.com/maps?q=%EC%B6%A9%EB%82%A8+%EC%95%84%EC%82%B0%EC%8B%9C+%ED%83%95%EC%A0%95%EB%A9%B4+%EC%9A%A9%EB%A8%B8%EB%A6%AC%EA%B8%B8+10&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <iframe title="설담 오시는 길 지도 — 충남 아산시 탕정면 용머리길 10, 더콜럼버스2차 B104호" src="https://maps.google.com/maps?q=%EC%84%A4%EB%8B%B4&ll=36.796308,127.047190&z=18&hl=ko&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
-          <a class="dir-map-go" href="https://map.naver.com/p/search/%EC%B6%A9%EB%82%A8%20%EC%95%84%EC%82%B0%EC%8B%9C%20%ED%83%95%EC%A0%95%EB%A9%B4%20%EC%9A%A9%EB%A8%B8%EB%A6%AC%EA%B8%B8%2010" target="_blank" rel="noopener">네이버 지도로 길찾기 <span aria-hidden="true">↗</span></a>
+          <div class="dir-map-foot">
+            <p class="dir-map-cap"><b>지도 가운데</b> 표시가 설담입니다 · 충남 아산시 탕정면 용머리길 10</p>
+            <div class="dir-map-tools">
+              <a class="dir-map-go is-google" href="https://maps.google.com/?cid=16989194954910925058" target="_blank" rel="noopener">구글 지도 <span aria-hidden="true">↗</span></a>
+              <a class="dir-map-go is-naver" href="https://map.naver.com/p/search/%EC%B6%A9%EB%82%A8%20%EC%95%84%EC%82%B0%EC%8B%9C%20%ED%83%95%EC%A0%95%EB%A9%B4%20%EC%9A%A9%EB%A8%B8%EB%A6%AC%EA%B8%B8%2010" target="_blank" rel="noopener">네이버 지도 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -7694,5 +7725,6 @@
 })();
 </script>
 <script src="r43.js"></script>
+<script src="r44.js"></script>
 </body>
 </html>
